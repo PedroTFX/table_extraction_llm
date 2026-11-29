@@ -206,5 +206,11 @@ What labelling the columns showed:
   - Arnan2012 puts several numeric legends in one paragraph;
   - Guariento2020 has one 0/1 legend per variable.
 
-Scripts: `src/v24/decode_bench.py quotes | baseline | retrieval` (no model). Not run yet: the remote was
-unreachable on 2026-11-28 and 2026-11-29.
+Scripts: `src/v24/decode_bench.py quotes | baseline | retrieval` (no model).
+
+**Steps 0 and 1 ran on 2026-11-29.** Results: `output/decoding_bench/STEP0_STEP1_RESULTS_2026-11-29.md`.
+- **Step 0, production by meaning:** printed legends 83% of rows right, 15% still coded, 1.5% wrong; codes the
+  paper never defines, 46% of rows invented.
+- **Step 1, retrieval:** with header words used to rank and an abbreviation channel by letters, 8 passages / 6,000
+  characters carry the evidence for 97% of defined codes (99% of rows) and 94% of abbreviations. Those two variants
+  were designed after reading the proposal channel's misses on this benchmark.

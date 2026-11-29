@@ -1,0 +1,213 @@
+step 1: evidence coverage of the column bundles (code geometry only; no model)
+evidence = a unit whose shown text holds one of the code's gold quotes; set-aside codes (Chichorro's in-row keys) are counted apart
+
+channel 'codes': units that print a code; ranked by codes next to a word, codes printed, nearness (the proposal)
+  budget    4/3000 (passages/characters): codes 142/180 (79%), rows 5248/7442 (71%), complete columns 40/56 (71%); bundle characters median 1856, 90th pct 2987, max 3000 (approx. tokens / 4)
+  budget    8/6000 (passages/characters): codes 155/180 (86%), rows 5969/7442 (80%), complete columns 46/56 (82%); bundle characters median 2841, 90th pct 5835, max 5998 (approx. tokens / 4)
+  budget   12/9000 (passages/characters): codes 158/180 (88%), rows 6013/7442 (81%), complete columns 48/56 (86%); bundle characters median 3932, 90th pct 8587, max 8999 (approx. tokens / 4)
+  budget  20/15000 (passages/characters): codes 162/180 (90%), rows 6907/7442 (93%), complete columns 50/56 (89%); bundle characters median 4760, 90th pct 13360, max 14999 (approx. tokens / 4)
+  columns complete with no budget: 52 of 58; passages needed median 1, max 48; characters median 544, 90th pct 3970, max 9079
+  never complete: Chichorro2022 t9c41, Chichorro2022 t9c59, Forrest2015 t4c10, Noriega2023 t7c11, Normandin2017 t8c4, Vidal2023 t11c7
+
+channel 'codes+header': as 'codes', then units that only share an informative word with the header
+  budget    4/3000 (passages/characters): codes 142/180 (79%), rows 5248/7442 (71%), complete columns 40/56 (71%); bundle characters median 1996, 90th pct 2968, max 3000 (approx. tokens / 4)
+  budget    8/6000 (passages/characters): codes 155/180 (86%), rows 5969/7442 (80%), complete columns 46/56 (82%); bundle characters median 3277, 90th pct 5832, max 5998 (approx. tokens / 4)
+  budget   12/9000 (passages/characters): codes 160/180 (89%), rows 6133/7442 (82%), complete columns 49/56 (88%); bundle characters median 4797, 90th pct 8953, max 8999 (approx. tokens / 4)
+  budget  20/15000 (passages/characters): codes 164/180 (91%), rows 7027/7442 (94%), complete columns 51/56 (91%); bundle characters median 6083, 90th pct 14630, max 15000 (approx. tokens / 4)
+  columns complete with no budget: 54 of 58; passages needed median 1, max 180; characters median 544, 90th pct 4072, max 18765
+  never complete: Chichorro2022 t9c41, Chichorro2022 t9c59, Noriega2023 t7c11, Vidal2023 t11c7
+
+channel 'header-ranked': units that print a code; ranked first by informative header words shared, then as 'codes'
+  budget    4/3000 (passages/characters): codes 152/180 (84%), rows 6840/7442 (92%), complete columns 48/56 (86%); bundle characters median 2034, 90th pct 2906, max 2998 (approx. tokens / 4)
+  budget    8/6000 (passages/characters): codes 160/180 (89%), rows 6914/7442 (93%), complete columns 50/56 (89%); bundle characters median 3078, 90th pct 5832, max 5999 (approx. tokens / 4)
+  budget   12/9000 (passages/characters): codes 160/180 (89%), rows 6914/7442 (93%), complete columns 50/56 (89%); bundle characters median 3937, 90th pct 8587, max 9000 (approx. tokens / 4)
+  budget  20/15000 (passages/characters): codes 164/180 (91%), rows 6938/7442 (93%), complete columns 51/56 (91%); bundle characters median 4890, 90th pct 13360, max 14998 (approx. tokens / 4)
+  columns complete with no budget: 52 of 58; passages needed median 1, max 43; characters median 544, 90th pct 1407, max 10072
+  never complete: Chichorro2022 t9c41, Chichorro2022 t9c59, Forrest2015 t4c10, Noriega2023 t7c11, Normandin2017 t8c4, Vidal2023 t11c7
+
+channel 'header-ranked+abbrev': as 'header-ranked', plus units whose words the codes abbreviate (letters only: 'poly' the start of 'polylectic'; two one-letter codes the initials of two listed words), an abbreviation counting as a code next to a word
+  budget    4/3000 (passages/characters): codes 166/180 (92%), rows 7291/7442 (98%), complete columns 51/56 (91%); bundle characters median 2044, 90th pct 2906, max 2998 (approx. tokens / 4)
+  budget    8/6000 (passages/characters): codes 174/180 (97%), rows 7365/7442 (99%), complete columns 53/56 (95%); bundle characters median 3241, 90th pct 5832, max 5999 (approx. tokens / 4)
+  budget   12/9000 (passages/characters): codes 174/180 (97%), rows 7365/7442 (99%), complete columns 53/56 (95%); bundle characters median 4586, 90th pct 8725, max 9000 (approx. tokens / 4)
+  budget  20/15000 (passages/characters): codes 178/180 (99%), rows 7389/7442 (99%), complete columns 54/56 (96%); bundle characters median 5826, 90th pct 14444, max 14998 (approx. tokens / 4)
+  columns complete with no budget: 55 of 58; passages needed median 1, max 43; characters median 544, 90th pct 1784, max 10072
+  never complete: Chichorro2022 t9c41, Chichorro2022 t9c59, Vidal2023 t11c7
+
+every code whose evidence misses the largest budget, channel 'codes' (why; rank of its first evidence unit among the candidates; units that hold its quotes):
+  Chichorro2022 t9c41 '2.0' [set aside, 92 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r362', 't9r363', 't9r366', 't9r375', 't9r378', 't9r379']
+  Chichorro2022 t9c41 '1.0' [set aside, 63 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r362', 't9r363', 't9r366', 't9r375', 't9r378', 't9r379']
+  Chichorro2022 t9c41 '3.0' [set aside, 42 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r362', 't9r363', 't9r366', 't9r375', 't9r378', 't9r379']
+  Chichorro2022 t9c59 '2.0' [set aside, 174 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r422', 't9r423', 't9r424', 't9r425', 't9r426', 't9r427']
+  Chichorro2022 t9c59 '5.0' [set aside, 13 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r422', 't9r423', 't9r424', 't9r425', 't9r426', 't9r427']
+  Chichorro2022 t9c59 '4.0' [set aside, 31 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r422', 't9r423', 't9r424', 't9r425', 't9r426', 't9r427']
+  Chichorro2022 t9c59 '3.0' [set aside, 40 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r422', 't9r423', 't9r424', 't9r425', 't9r426', 't9r427']
+  Chichorro2022 t9c59 '1.0' [set aside, 189 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['t9r422', 't9r423', 't9r424', 't9r425', 't9r426', 't9r427']
+  Forrest2015 t4c10 'poly' [abbreviation, 89 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p219', 't0r6', 't1r5']
+  Forrest2015 t4c10 'oligo' [abbreviation, 31 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p175', 'p219', 't0r5', 't1r5']
+  Gathof2022 t6c4 '0' [defined, 18 rows]: ranked out (rank 48 of 71); holders ['t0r17']
+  Gathof2022 t6c4 '1' [defined, 13 rows]: ranked out (rank 48 of 71); holders ['t0r17']
+  Noriega2023 t7c11 'endo.sma' [abbreviation, 99 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'endo.med' [abbreviation, 7 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'para.sma' [abbreviation, 96 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'para.big' [abbreviation, 29 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'tele.big' [abbreviation, 7 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'tele.sma' [abbreviation, 9 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'tele.med' [abbreviation, 4 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'para.med' [abbreviation, 32 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'klep.sma' [abbreviation, 3 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Noriega2023 t7c11 'endo.big' [abbreviation, 1 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p77']
+  Normandin2017 t8c4 'P' [abbreviation, 34 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p84']
+  Normandin2017 t8c4 'O' [abbreviation, 10 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p84']
+  Tonelli2021 t7c14 '0' [defined, 34 rows]: ranked out (rank 31 of 103); holders ['p151']
+  Vidal2023 t11c7 'SD' [abbreviation, 19 rows]: its evidence does not print the code as a token (or is a body row of the column's own table); holders ['p67']
+
+channel 'codes+header' against 'codes' at 8/6000: recovers 0, loses 0
+
+channel 'codes+header' against 'codes' at 20/15000: recovers 2, loses 0
+  + Forrest2015 t4c10 'poly' (89 rows)
+  + Forrest2015 t4c10 'oligo' (31 rows)
+
+channel 'header-ranked' against 'codes' at 8/6000: recovers 9, loses 4
+  + Arnan2012 t5c4 '2' (22 rows)
+  + Arnan2012 t5c4 '1' (8 rows)
+  + Arnan2012 t6c1 '2' (14 rows)
+  + Gathof2022 t6c4 '0' (18 rows)
+  + Gathof2022 t6c4 '1' (13 rows)
+  + Guariento2020 t4c7 '0' (224 rows)
+  + Guariento2020 t4c7 '1' (223 rows)
+  + Guariento2020 t4c8 '1' (173 rows)
+  + Guariento2020 t4c8 '0' (274 rows)
+  - Tonelli2021 t7c13 '8' (5 rows)
+  - Tonelli2021 t7c13 '5' (5 rows)
+  - Tonelli2021 t7c13 '7' (13 rows)
+  - Tonelli2021 t7c13 '2' (1 rows)
+
+channel 'header-ranked' against 'codes' at 20/15000: recovers 2, loses 0
+  + Gathof2022 t6c4 '0' (18 rows)
+  + Gathof2022 t6c4 '1' (13 rows)
+
+channel 'header-ranked+abbrev' against 'codes' at 8/6000: recovers 23, loses 4
+  + Arnan2012 t5c4 '2' (22 rows)
+  + Arnan2012 t5c4 '1' (8 rows)
+  + Arnan2012 t6c1 '2' (14 rows)
+  + Forrest2015 t4c10 'poly' (89 rows)
+  + Forrest2015 t4c10 'oligo' (31 rows)
+  + Gathof2022 t6c4 '0' (18 rows)
+  + Gathof2022 t6c4 '1' (13 rows)
+  + Guariento2020 t4c7 '0' (224 rows)
+  + Guariento2020 t4c7 '1' (223 rows)
+  + Guariento2020 t4c8 '1' (173 rows)
+  + Guariento2020 t4c8 '0' (274 rows)
+  + Noriega2023 t7c11 'endo.sma' (99 rows)
+  + Noriega2023 t7c11 'endo.med' (7 rows)
+  + Noriega2023 t7c11 'para.sma' (96 rows)
+  + Noriega2023 t7c11 'para.big' (29 rows)
+  + Noriega2023 t7c11 'tele.big' (7 rows)
+  + Noriega2023 t7c11 'tele.sma' (9 rows)
+  + Noriega2023 t7c11 'tele.med' (4 rows)
+  + Noriega2023 t7c11 'para.med' (32 rows)
+  + Noriega2023 t7c11 'klep.sma' (3 rows)
+  + Noriega2023 t7c11 'endo.big' (1 rows)
+  + Normandin2017 t8c4 'P' (34 rows)
+  + Normandin2017 t8c4 'O' (10 rows)
+  - Tonelli2021 t7c13 '8' (5 rows)
+  - Tonelli2021 t7c13 '5' (5 rows)
+  - Tonelli2021 t7c13 '7' (13 rows)
+  - Tonelli2021 t7c13 '2' (1 rows)
+
+channel 'header-ranked+abbrev' against 'codes' at 20/15000: recovers 16, loses 0
+  + Forrest2015 t4c10 'poly' (89 rows)
+  + Forrest2015 t4c10 'oligo' (31 rows)
+  + Gathof2022 t6c4 '0' (18 rows)
+  + Gathof2022 t6c4 '1' (13 rows)
+  + Noriega2023 t7c11 'endo.sma' (99 rows)
+  + Noriega2023 t7c11 'endo.med' (7 rows)
+  + Noriega2023 t7c11 'para.sma' (96 rows)
+  + Noriega2023 t7c11 'para.big' (29 rows)
+  + Noriega2023 t7c11 'tele.big' (7 rows)
+  + Noriega2023 t7c11 'tele.sma' (9 rows)
+  + Noriega2023 t7c11 'tele.med' (4 rows)
+  + Noriega2023 t7c11 'para.med' (32 rows)
+  + Noriega2023 t7c11 'klep.sma' (3 rows)
+  + Noriega2023 t7c11 'endo.big' (1 rows)
+  + Normandin2017 t8c4 'P' (34 rows)
+  + Normandin2017 t8c4 'O' (10 rows)
+
+by column (channel 'codes', largest budget: codes covered / with evidence; candidates; complete at):
+  AmbspergTraun1991    t0c4    4/4  cand    7  complete at (1, 214)
+  AmbspergTraun1991    t0c5    5/5  cand   26  complete at (1, 214)
+  Arnan2012            t5c2    3/3  cand   75  complete at (3, 2935)
+  Arnan2012            t5c3    3/3  cand   75  complete at (3, 2935)
+  Arnan2012            t5c4    2/2  cand   65  complete at (6, 6475)
+  Arnan2012            t6c1    2/2  cand   65  complete at (6, 6475)
+  Arnan2012            t6c3    4/4  cand    3  complete at (1, 785)
+  Cao2024              t7c1    0/0  cand   11  complete at None
+  Cao2024              t7c2    5/5  cand   13  complete at (5, 1836)
+  Cappellari2022       t3c4    2/2  cand   16  complete at (2, 1231)
+  Chichorro2022        t9c41   0/3  cand   34  complete at None
+  Chichorro2022        t9c59   0/5  cand   37  complete at None
+  Derhe2016            t1c8    5/5  cand   23  complete at (1, 286)
+  Espinosa2023         t7c4    2/2  cand    2  complete at (1, 185)
+  Fiedler2021          t7c15   0/0  cand  614  complete at None
+  Fiedler2021          t7c2    0/0  cand  567  complete at None
+  Forrest2015          t4c10   0/2  cand    1  complete at None
+  Gathof2022           t6c4    0/2  cand   71  complete at (48, 9079)
+  Graf2021             t8c1    4/4  cand    1  complete at (1, 320)
+  Graf2021             t8c2    2/2  cand   11  complete at (1, 320)
+  Graf2021             t8c3    3/3  cand    3  complete at (1, 320)
+  Guariento2020        t4c17   2/2  cand  583  complete at (8, 1513)
+  Guariento2020        t4c7    2/2  cand  583  complete at (19, 3970)
+  Guariento2020        t4c8    2/2  cand  583  complete at (20, 4072)
+  Heiva2013            t0c1    4/4  cand    9  complete at (1, 1158)
+  Keller1998           t1c4    3/3  cand   39  complete at (1, 541)
+  Keller1998           t1c6    4/4  cand   40  complete at (1, 541)
+  Korosi2022           t5c2    4/4  cand   18  complete at (1, 472)
+  Kratschmer2019       t13c2   3/3  cand  153  complete at (1, 111)
+  Lizee2016            t6c4    4/4  cand   44  complete at (1, 790)
+  Lizee2016            t7c5    4/4  cand   15  complete at (1, 790)
+  McCune2023           t0c5    4/4  cand    5  complete at (1, 229)
+  Noriega2023          t7c11   0/10  cand    0  complete at None
+  Normandin2017        t8c4    0/2  cand  176  complete at None
+  Scalercio2020        t1c8    0/0  cand   70  complete at None
+  Schirmel2012         t1c8    0/0  cand    0  complete at None
+  Taillefer2018        t13c8   2/2  cand  197  complete at (1, 53)
+  Taillefer2018        t15c10  3/3  cand  249  complete at (1, 248)
+  Taillefer2018        t15c3   2/2  cand  180  complete at (1, 92)
+  Taillefer2018        t17c1   3/3  cand  238  complete at (1, 281)
+  Taillefer2018        t8c4    3/3  cand  241  complete at (1, 86)
+  Taillefer2018        t8c9    3/3  cand  228  complete at (1, 77)
+  Teder2020            t6c6    5/5  cand   17  complete at (1, 544)
+  Teder2020            t6c7    5/5  cand    4  complete at (1, 544)
+  Teder2020            t6c8    3/3  cand   11  complete at (1, 544)
+  Teder2020            t6c9    2/2  cand    4  complete at (1, 544)
+  Tonelli2021          t7c11   2/2  cand   71  complete at (1, 51)
+  Tonelli2021          t7c13   6/6  cand  100  complete at (5, 3998)
+  Tonelli2021          t7c14   5/6  cand  103  complete at (31, 7915)
+  Tonelli2021          t7c15   4/4  cand  102  complete at (1, 86)
+  Tonelli2021          t7c17   2/2  cand   71  complete at (4, 339)
+  Tonelli2021          t7c18   8/8  cand  135  complete at (1, 291)
+  Uemori2021           t10c6   3/3  cand  177  complete at (2, 1526)
+  Uemori2022           t3c1    3/3  cand   38  complete at (5, 3070)
+  Uemori2022           t3c5    2/2  cand   31  complete at (5, 2856)
+  Uemori2022           t3c6    2/2  cand   31  complete at (8, 3199)
+  Vidal2023            t11c10  0/0  cand  679  complete at None
+  Vidal2023            t11c11  0/0  cand  679  complete at None
+  Vidal2023            t11c14  0/0  cand  709  complete at None
+  Vidal2023            t11c7   0/1  cand    2  complete at None
+  Vidal2023            t11c8   0/0  cand  709  complete at None
+  Vidal2023            t11c9   0/0  cand  679  complete at None
+  Vidal2023            t12c4   0/0  cand  746  complete at None
+  Vidal2023            t12c5   0/0  cand  746  complete at None
+  Vidal2023            t12c6   0/0  cand  716  complete at None
+  Viza2023             t5c4    2/2  cand    3  complete at (2, 789)
+  Viza2023             t7c34   0/0  cand  103  complete at None
+  Viza2023             t7c7    0/0  cand  103  complete at None
+  Wallon2024           t24c14  2/2  cand  133  complete at (2, 1784)
+  Wallon2024           t28c10  2/2  cand  119  complete at (1, 686)
+  Wallon2024           t28c11  0/0  cand 1036  complete at None
+  Wallon2024           t28c5   0/0  cand 1036  complete at None
+  Wallon2024           t35c14  2/2  cand 1054  complete at (1, 934)
+  Wallon2024           t35c15  0/0  cand   62  complete at None
+  Wang2021             t1c4    2/2  cand    1  complete at (1, 353)
+  Wang2021             t1c5    2/2  cand    2  complete at (1, 353)
+  Wijas2021            t12c2   0/0  cand    0  complete at None
