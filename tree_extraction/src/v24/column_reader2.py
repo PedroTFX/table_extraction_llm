@@ -194,6 +194,8 @@ def cmd_checktest(papers):
     L.append(f"  {len(FORMATS) - bad} of {len(FORMATS)} as expected" if not papers else "")
     # the gold-derived challenge set, with v2
     orig = cr.check
+    sf = OUT / f"READER_SELFTEST_{time.strftime('%Y-%m-%d')}.txt"   # check v1's report name: put back what was there
+    before = sf.read_bytes() if sf.exists() else None
     cr.check = check_v2
     try:
         import io, contextlib
@@ -201,12 +203,14 @@ def cmd_checktest(papers):
         with contextlib.redirect_stdout(buf):
             cr.cmd_selftest(papers)
         L += ["", "the gold-derived challenge set with check v2:", "  " + buf.getvalue().splitlines()[-1] if buf.getvalue() else ""]
-        sf = OUT / f"READER_SELFTEST_{time.strftime('%Y-%m-%d')}.txt"
         rep = sf.read_text(encoding="utf-8").splitlines()
-        sf.unlink()                                      # that file is check v1's name; v2's result is kept here
         L += ["  " + x for x in rep[:1]] + rep[2:]
     finally:
         cr.check = orig
+        if before is None:
+            sf.unlink(missing_ok=True)
+        else:
+            sf.write_bytes(before)
     (OUT / f"READER_CHECK_V2_{time.strftime('%Y-%m-%d')}.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
