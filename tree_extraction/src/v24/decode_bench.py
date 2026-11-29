@@ -397,8 +397,9 @@ def abbreviated(codes, text):
 
 def candidates(P, k, c, codes, header, channel):
     res = {code: code_res(code) for code in codes}
-    words = lc.informative(header.split(" / ")[-1] if header else "")
-    out = []
+    name = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", header.split(" / ")[-1]) if header else ""
+    words = lc.informative(name)        # the column's name without bracketed remarks ('(see supplementary material
+    out = []                            # S1 for details)', units, a legend), whose words name no variable
     for u in P.units:
         if u["table"] == k and u["structure"] == "table row":
             continue                                     # a body row of the column's own table is data
