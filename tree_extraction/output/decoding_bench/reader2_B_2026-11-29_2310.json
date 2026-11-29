@@ -1,0 +1,5785 @@
+{
+ "model": "gemma4:e4b-it-qat",
+ "stamp": "B_2026-11-29_2310",
+ "prompt": "Below is one column of a table from a scientific paper, and passages from the same paper that print some of the column's codes.\n\nColumn: {header}\n{caption}Values in the column (with how many rows hold each): {values}\nExample rows: {examples}\n\nPassages:\n{passages}\n\nCodes to explain: {codes}\n\nFor each code, first decide which variable the passage you would use is about:\n- identity: \"this column\" if the passage's definitions are about what this column records; \"another variable\" if the passage defines the same code for a different variable or another table's column (for example a passage \"Diet: H, herbivore\" does not define a column \"Habitat\" that also uses H); \"cannot tell\" if nothing shows which variable it is\n- identity_evidence: words copied exactly from a passage, the column's header or the caption that show which variable the passage defines (\"\" if none)\nThen:\n- status: \"stated\" only if identity is \"this column\" and the passage says what this code means, else \"not stated\"\n- meaning: the words of the passage that give the meaning, copied exactly, WITHOUT the code itself: for \"rocky scree (RS)\" the meaning of RS is \"rocky scree\"; for \"K = karst slope\" the meaning of K is \"karst slope\" (\"\" if not stated)\n- quote: the piece of the passage that holds both the code and its meaning, copied character for character, e.g. \"rocky scree (RS)\", \"K = karst slope\" or \"3. three broods per season\" (\"\" if not stated)\n- passage: the passage's id, e.g. \"P2\" (\"\" if not stated)\n\nA code may abbreviate a category the passage names without printing the code: for a code \"subm\" and a passage \"growth form: emergent, submerged or floating\", the meaning is \"submerged\" and the quote is \"emergent, submerged or floating\".\nAnswer \"not stated\" when the passages only mention the code, give no meaning, or give a meaning for another variable or another table's column that happens to use the same code. Never guess a meaning from general knowledge.\n\nReply with JSON only.",
+ "budget": [
+  8,
+  6000
+ ],
+ "conditions": {
+  "B": "header-ranked+abbrev"
+ },
+ "runs": [
+  {
+   "paper": "AmbspergTraun1991",
+   "column": "t0c4",
+   "condition": "B",
+   "units": 7,
+   "chars": 3259,
+   "prompt_chars": 5825,
+   "usage": {
+    "prompt_eval_count": 1521,
+    "eval_count": 313,
+    "total_duration": 2460954559
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood",
+      "passage": "P1",
+      "quote": "W, wood",
+      "identity": "this column",
+      "identity_evidence": "Feeding group† / Mastotermitidae"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "soil",
+      "passage": "P1",
+      "quote": "S, soil",
+      "identity": "this column",
+      "identity_evidence": "Feeding group† / Mastotermitidae"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "W/S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood/soil interface",
+      "passage": "P1",
+      "quote": "W/S, wood/soil interface",
+      "identity": "this column",
+      "identity_evidence": "Feeding group† / Mastotermitidae"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "P": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P1",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p37",
+    "p22",
+    "p56",
+    "p57",
+    "p74",
+    "p84",
+    "t1r3"
+   ]
+  },
+  {
+   "paper": "AmbspergTraun1991",
+   "column": "t0c5",
+   "condition": "B",
+   "units": 8,
+   "chars": 4729,
+   "prompt_chars": 7358,
+   "usage": {
+    "prompt_eval_count": 1844,
+    "eval_count": 416,
+    "total_duration": 3206271558
+   },
+   "seconds": 3.2,
+   "reused": false,
+   "codes": {
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood",
+      "passage": "P1",
+      "quote": "W, wood",
+      "identity": "this column",
+      "identity_evidence": "Nesting group∗"
+     },
+     "check": false,
+     "pairing_ok": true,
+     "identity_ok": false,
+     "why": "identity: evidence not printed",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "mound",
+      "passage": "P1",
+      "quote": "M, mound",
+      "identity": "this column",
+      "identity_evidence": "Nesting group∗"
+     },
+     "check": false,
+     "pairing_ok": true,
+     "identity_ok": false,
+     "why": "identity: evidence not printed",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "H": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hypogeal",
+      "passage": "P1",
+      "quote": "H, hypogeal",
+      "identity": "this column",
+      "identity_evidence": "Nesting group∗"
+     },
+     "check": false,
+     "pairing_ok": true,
+     "identity_ok": false,
+     "why": "identity: evidence not printed",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "M(O)": {
+     "answer": {
+      "status": "stated",
+      "meaning": "found in mounds of other termites",
+      "passage": "P1",
+      "quote": "M(O), found in mounds of other termites",
+      "identity": "this column",
+      "identity_evidence": "Nesting group∗"
+     },
+     "check": false,
+     "pairing_ok": true,
+     "identity_ok": false,
+     "why": "identity: evidence not printed",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "arboreal",
+      "passage": "P1",
+      "quote": "A, arboreal",
+      "identity": "this column",
+      "identity_evidence": "Nesting group∗"
+     },
+     "check": false,
+     "pairing_ok": true,
+     "identity_ok": false,
+     "why": "identity: evidence not printed",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p37",
+    "p36",
+    "p10",
+    "p45",
+    "p57",
+    "p82",
+    "p47",
+    "p56"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 5987,
+   "prompt_chars": 8220,
+   "usage": {
+    "prompt_eval_count": 2107,
+    "eval_count": 703,
+    "total_duration": 5607775118
+   },
+   "seconds": 5.6,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monomorphism",
+      "passage": "P1",
+      "quote": "1, monomorphism",
+      "identity": "this column",
+      "identity_evidence": "Polymorphism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 15
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "low polymorphism",
+      "passage": "P1",
+      "quote": "2, low polymorphism",
+      "identity": "this column",
+      "identity_evidence": "Polymorphism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "high polymorphism",
+      "passage": "P1",
+      "quote": "3, high polymorphism",
+      "identity": "this column",
+      "identity_evidence": "Polymorphism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p86",
+    "p58",
+    "p63",
+    "t0r1",
+    "t3r1"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c3",
+   "condition": "B",
+   "units": 7,
+   "chars": 5989,
+   "prompt_chars": 8224,
+   "usage": {
+    "prompt_eval_count": 2066,
+    "eval_count": 242,
+    "total_duration": 2274080277
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "tens of thousands of workers",
+      "passage": "P2",
+      "quote": "3, tens of thousands of workers",
+      "identity": "this column",
+      "identity_evidence": "Colony population"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "thousands of workers",
+      "passage": "P2",
+      "quote": "2, thousands of workers",
+      "identity": "this column",
+      "identity_evidence": "Colony population"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 10
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hundred of workers",
+      "passage": "P2",
+      "quote": "1, hundreds of workers",
+      "identity": "this column",
+      "identity_evidence": "Colony population"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p58",
+    "p80",
+    "t1r8",
+    "p26"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 5570,
+   "prompt_chars": 7804,
+   "usage": {
+    "prompt_eval_count": 1927,
+    "eval_count": 204,
+    "total_duration": 2108625593
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae within the nests during the whole year (also in winter)",
+      "passage": "P2",
+      "quote": "2, larvae within the nests during the whole year (also in winter)",
+      "identity": "this column",
+      "identity_evidence": "Brood cycle"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 22
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae within the nests from March to September (foraging activity season)",
+      "passage": "P2",
+      "quote": "1, larvae within the nests from March to September (foraging activity season)",
+      "identity": "this column",
+      "identity_evidence": "Brood cycle"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p5",
+    "p26",
+    "p18",
+    "t0r1",
+    "t0r2"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t6c1",
+   "condition": "B",
+   "units": 6,
+   "chars": 5992,
+   "prompt_chars": 8150,
+   "usage": {
+    "prompt_eval_count": 1972,
+    "eval_count": 188,
+    "total_duration": 1967206809
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "defence of food or territory (foraging area)",
+      "passage": "P3",
+      "quote": "2, defence of food or territory (foraging area)",
+      "identity": "this column",
+      "identity_evidence": "7. Defence of resources:"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 14
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "none (only defence of the nest)",
+      "passage": "P3",
+      "quote": "1, none (only defence of the nest)",
+      "identity": "this column",
+      "identity_evidence": "7. Defence of resources:"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 16
+    }
+   },
+   "bundle": [
+    "p5",
+    "p31",
+    "p35",
+    "p93",
+    "p67",
+    "t3r5"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t6c3",
+   "condition": "B",
+   "units": 3,
+   "chars": 822,
+   "prompt_chars": 3001,
+   "usage": {
+    "prompt_eval_count": 776,
+    "eval_count": 332,
+    "total_duration": 2520765447
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "CN": {
+     "answer": {
+      "status": "stated",
+      "meaning": "continuous in spring and nocturnal in summer",
+      "passage": "P1",
+      "quote": "CN, continuous in spring and nocturnal in summer",
+      "identity": "this column",
+      "identity_evidence": "Daily activity rhythms"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "DC": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal in spring and continuous or with a midday drop in summer",
+      "passage": "P1",
+      "quote": "DC, diurnal in spring and continuous or with a midday drop in summer",
+      "identity": "this column",
+      "identity_evidence": "Daily activity rhythms"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "D": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal",
+      "passage": "P1",
+      "quote": "D, diurnal",
+      "identity": "this column",
+      "identity_evidence": "Daily activity rhythms"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "N": {
+     "answer": {
+      "status": "stated",
+      "meaning": "nocturnal",
+      "passage": "P1",
+      "quote": "N, nocturnal",
+      "identity": "this column",
+      "identity_evidence": "Daily activity rhythms"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p93",
+    "t5r0c5",
+    "t5r0c6"
+   ]
+  },
+  {
+   "paper": "Cao2024",
+   "column": "t7c1",
+   "condition": "B",
+   "units": 8,
+   "chars": 3078,
+   "prompt_chars": 5490,
+   "usage": {
+    "prompt_eval_count": 1460,
+    "eval_count": 878,
+    "total_duration": 6583139011
+   },
+   "seconds": 6.6,
+   "reused": false,
+   "codes": {
+    "M11": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 5
+    },
+    "M2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "M3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "reverse pattern",
+      "passage": "P3",
+      "quote": "M3 showed the reverse pattern",
+      "identity": "this column",
+      "identity_evidence": "Morphological type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 8
+    },
+    "M4": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 2
+    },
+    "M7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "M8": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M12": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "this column",
+      "identity_evidence": "Morphological type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 11
+    },
+    "M14": {
+     "answer": {
+      "status": "stated",
+      "meaning": "taxa preferring algal-rich conditions",
+      "passage": "P2",
+      "quote": "The M14 morphological type are mainly composed of taxa preferring algal-rich conditions",
+      "identity": "this column",
+      "identity_evidence": "Morphological type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M15": {
+     "answer": {
+      "status": "stated",
+      "meaning": "having narrow or foot-shaped ventromental plates and mainly consisted of collector-gatherers adapted to semi-terrestrial environments",
+      "passage": "P2",
+      "quote": "M15 is a morphological type having narrow or foot-shaped ventromental plates and mainly consisted of collector-gatherers adapted to semi-terrestrial environments",
+      "identity": "this column",
+      "identity_evidence": "Morphological type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "M13": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M1": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "t2r6",
+    "p112",
+    "p75",
+    "t5r0c7",
+    "t5r0c8",
+    "p395",
+    "p73",
+    "p363"
+   ]
+  },
+  {
+   "paper": "Cao2024",
+   "column": "t7c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 3700,
+   "prompt_chars": 5980,
+   "usage": {
+    "prompt_eval_count": 1419,
+    "eval_count": 384,
+    "total_duration": 3601359198
+   },
+   "seconds": 3.6,
+   "reused": false,
+   "codes": {
+    "Prd": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Predators",
+      "passage": "P3",
+      "quote": "Predators Prd",
+      "identity": "this column",
+      "identity_evidence": "Functional feeding guild"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 8
+    },
+    "Shr": {
+     "answer": {
+      "status": "stated",
+      "meaning": "shredders",
+      "passage": "P2",
+      "quote": "shredders (Shr)",
+      "identity": "this column",
+      "identity_evidence": "Functional feeding guild"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "CG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Collector-gatherers",
+      "passage": "P6",
+      "quote": "Collector-gatherers (CG)",
+      "identity": "this column",
+      "identity_evidence": "Functional feeding guild"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 38
+    },
+    "CF": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Collector-filterers",
+      "passage": "P3",
+      "quote": "Collector-filterers CF",
+      "identity": "this column",
+      "identity_evidence": "Functional feeding guild"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 18
+    },
+    "Scr": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Scrapers",
+      "passage": "P4",
+      "quote": "Scrapers Scr",
+      "identity": "this column",
+      "identity_evidence": "Functional feeding guild"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "t2r1",
+    "p75",
+    "p201",
+    "p208",
+    "p364",
+    "p73",
+    "p363",
+    "p19"
+   ]
+  },
+  {
+   "paper": "Cappellari2022",
+   "column": "t3c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 3888,
+   "prompt_chars": 6080,
+   "usage": {
+    "prompt_eval_count": 1531,
+    "eval_count": 344,
+    "total_duration": 2681011525
+   },
+   "seconds": 2.7,
+   "reused": false,
+   "codes": {
+    "NC": {
+     "answer": {
+      "status": "stated",
+      "meaning": "non-central-place forager",
+      "passage": "P1",
+      "quote": "NC non-central-place forager",
+      "identity": "this column",
+      "identity_evidence": "type of foraging range"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 177
+    },
+    "C": {
+     "answer": {
+      "status": "stated",
+      "meaning": "central-place forager",
+      "passage": "P1",
+      "quote": "C central-place forager",
+      "identity": "this column",
+      "identity_evidence": "type of foraging range"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 148
+    }
+   },
+   "bundle": [
+    "p124",
+    "p88",
+    "p43",
+    "p148",
+    "p125",
+    "p61",
+    "p76",
+    "p79"
+   ]
+  },
+  {
+   "paper": "Derhe2016",
+   "column": "t1c8",
+   "condition": "B",
+   "units": 8,
+   "chars": 4230,
+   "prompt_chars": 6722,
+   "usage": {
+    "prompt_eval_count": 1869,
+    "eval_count": 372,
+    "total_duration": 3181674476
+   },
+   "seconds": 3.2,
+   "reused": false,
+   "codes": {
+    "YR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "young restoration",
+      "passage": "P1",
+      "quote": "YR= young restoration",
+      "identity": "this column",
+      "identity_evidence": "habitat preference"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "MR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "mid-age restoration",
+      "passage": "P1",
+      "quote": "MR= mid-age restoration",
+      "identity": "this column",
+      "identity_evidence": "habitat preference"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 10
+    },
+    "OR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "old restoration",
+      "passage": "P1",
+      "quote": "OR= old restoration",
+      "identity": "this column",
+      "identity_evidence": "habitat preference"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "RF": {
+     "answer": {
+      "status": "stated",
+      "meaning": "rainforest",
+      "passage": "P1",
+      "quote": "RF = rainforest",
+      "identity": "this column",
+      "identity_evidence": "habitat preference"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 30
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pasture",
+      "passage": "P1",
+      "quote": "P= pasture",
+      "identity": "this column",
+      "identity_evidence": "habitat preference"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p150",
+    "p165",
+    "p167",
+    "p65",
+    "p92",
+    "p100",
+    "p160",
+    "p55"
+   ]
+  },
+  {
+   "paper": "Espinosa2023",
+   "column": "t7c4",
+   "condition": "B",
+   "units": 2,
+   "chars": 779,
+   "prompt_chars": 2861,
+   "usage": {
+    "prompt_eval_count": 711,
+    "eval_count": 178,
+    "total_duration": 1649632910
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "og": {
+     "answer": {
+      "status": "stated",
+      "meaning": "opercular gill",
+      "passage": "P1",
+      "quote": "opercular gill (og)",
+      "identity": "this column",
+      "identity_evidence": "opercular gill (og)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "nog": {
+     "answer": {
+      "status": "stated",
+      "meaning": "non-opercular gill size",
+      "passage": "P1",
+      "quote": "non-opercular gill size",
+      "identity": "this column",
+      "identity_evidence": "non-opercular gill size"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 20
+    }
+   },
+   "bundle": [
+    "p131",
+    "p136"
+   ]
+  },
+  {
+   "paper": "Fiedler2021",
+   "column": "t7c15",
+   "condition": "B",
+   "units": 8,
+   "chars": 5997,
+   "prompt_chars": 8303,
+   "usage": {
+    "prompt_eval_count": 2409,
+    "eval_count": 248,
+    "total_duration": 2185242398
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 54
+    },
+    "1": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 331
+    },
+    "5": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 22
+    },
+    "3": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 40
+    }
+   },
+   "bundle": [
+    "p33",
+    "p99",
+    "p36",
+    "p37",
+    "p38",
+    "p47",
+    "p53",
+    "t6r27"
+   ]
+  },
+  {
+   "paper": "Fiedler2021",
+   "column": "t7c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 3095,
+   "prompt_chars": 5259,
+   "usage": {
+    "prompt_eval_count": 1484,
+    "eval_count": 230,
+    "total_duration": 2015205303
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "facultative myrmecophiles",
+      "passage": "P1",
+      "quote": "All other butterfly species with ant associations were categorized as facultative myrmecophiles.",
+      "identity": "this column",
+      "identity_evidence": "Palaearctic"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 400
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "obligate myrmecophiles",
+      "passage": "P1",
+      "quote": "Butterflies were scored as obligate myrmecophiles if their early stages are (almost) continually accompanied by ants, often with larger numbers of worker ants around, and especially if the females are known to oviposit only in the presence of their host ants.",
+      "identity": "this column",
+      "identity_evidence": "Palaearctic"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 123
+    }
+   },
+   "bundle": [
+    "p28",
+    "p78",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4",
+    "t6r5",
+    "t6r7"
+   ]
+  },
+  {
+   "paper": "Forrest2015",
+   "column": "t4c10",
+   "condition": "B",
+   "units": 8,
+   "chars": 5704,
+   "prompt_chars": 8272,
+   "usage": {
+    "prompt_eval_count": 1968,
+    "eval_count": 155,
+    "total_duration": 1243201521
+   },
+   "seconds": 1.2,
+   "reused": false,
+   "codes": {
+    "poly": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polylectic",
+      "passage": "P1",
+      "quote": "poly",
+      "identity": "this column",
+      "identity_evidence": "Lecty"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 89
+    },
+    "oligo": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligolectic",
+      "passage": "P1",
+      "quote": "oligo",
+      "identity": "this column",
+      "identity_evidence": "Lecty"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 31
+    }
+   },
+   "bundle": [
+    "p219",
+    "p488",
+    "t1r5",
+    "p44",
+    "p194",
+    "t0r5",
+    "p23",
+    "p62"
+   ]
+  },
+  {
+   "paper": "Gathof2022",
+   "column": "t6c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 4317,
+   "prompt_chars": 6512,
+   "usage": {
+    "prompt_eval_count": 1718,
+    "eval_count": 173,
+    "total_duration": 1893434562
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "endogeic species that nest exclusively belowground",
+      "passage": "P1",
+      "quote": "endogeic species that nest exclusively belowground",
+      "identity": "this column",
+      "identity_evidence": "Migratory status"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 18
+    },
+    "1": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P1",
+      "quote": "not stated",
+      "identity": "this column",
+      "identity_evidence": "Migratory status"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 13
+    }
+   },
+   "bundle": [
+    "p69",
+    "t0r17",
+    "p39",
+    "p58",
+    "p31",
+    "p52",
+    "t5r1",
+    "t5r4"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c1",
+   "condition": "B",
+   "units": 1,
+   "chars": 320,
+   "prompt_chars": 2506,
+   "usage": {
+    "prompt_eval_count": 699,
+    "eval_count": 318,
+    "total_duration": 2879826339
+   },
+   "seconds": 2.9,
+   "reused": false,
+   "codes": {
+    "SO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "solitary",
+      "passage": "P1",
+      "quote": "(SO) solitary",
+      "identity": "this column",
+      "identity_evidence": "Behavior"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 198
+    },
+    "P_E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "primitively eussocial",
+      "passage": "P1",
+      "quote": "(P_E) primitively eussocial",
+      "identity": "this column",
+      "identity_evidence": "Behavior"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 40
+    },
+    "A_E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "highly eusocial",
+      "passage": "P1",
+      "quote": "(A_E) highly eusocial",
+      "identity": "this column",
+      "identity_evidence": "Behavior"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "CL": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cleptoparasitic",
+      "passage": "P1",
+      "quote": "(CL) cleptoparasitic",
+      "identity": "this column",
+      "identity_evidence": "Behavior"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 35
+    }
+   },
+   "bundle": [
+    "p141"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 4573,
+   "prompt_chars": 6864,
+   "usage": {
+    "prompt_eval_count": 1685,
+    "eval_count": 166,
+    "total_duration": 1231540327
+   },
+   "seconds": 1.2,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "ground",
+      "passage": "P2",
+      "quote": "Nidification: (G) ground",
+      "identity": "this column",
+      "identity_evidence": "Nidification"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 161
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "above ground",
+      "passage": "P2",
+      "quote": "Nidification: (A) above ground",
+      "identity": "this column",
+      "identity_evidence": "Nidification"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 94
+    }
+   },
+   "bundle": [
+    "p74",
+    "p141",
+    "p120",
+    "p119",
+    "p129",
+    "p48",
+    "p68",
+    "p71"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c3",
+   "condition": "B",
+   "units": 3,
+   "chars": 2188,
+   "prompt_chars": 4387,
+   "usage": {
+    "prompt_eval_count": 1171,
+    "eval_count": 230,
+    "total_duration": 2042738638
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "GE": {
+     "answer": {
+      "status": "stated",
+      "meaning": "generalist",
+      "passage": "P1",
+      "quote": "(GE) generalist",
+      "identity": "this column",
+      "identity_evidence": "Trophic specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 195
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "specialist",
+      "passage": "P1",
+      "quote": "(S) specialist",
+      "identity": "this column",
+      "identity_evidence": "Trophic specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 59
+    },
+    "NA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "not specified",
+      "passage": "P1",
+      "quote": "(NA) not specified",
+      "identity": "this column",
+      "identity_evidence": "Trophic specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 35
+    }
+   },
+   "bundle": [
+    "p141",
+    "p46",
+    "p51"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c17",
+   "condition": "B",
+   "units": 8,
+   "chars": 919,
+   "prompt_chars": 3104,
+   "usage": {
+    "prompt_eval_count": 869,
+    "eval_count": 222,
+    "total_duration": 1917723379
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult moths known to regularly visit rotting fruits an related non-floral nutrient sources",
+      "passage": "P1",
+      "quote": "0 – adults feed on flower nectar",
+      "identity": "this column",
+      "identity_evidence": "Imago_on_non-nectar_food-sources"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 378
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult moths known to regularly visit rotting fruits an related non-floral nutrient sources",
+      "passage": "P1",
+      "quote": "1 – adult moths known to regularly visit rotting fruits an related non-floral nutrient sources",
+      "identity": "this column",
+      "identity_evidence": "Imago_on_non-nectar_food-sources"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 69
+    }
+   },
+   "bundle": [
+    "p186",
+    "p185",
+    "p179",
+    "p184",
+    "t1r11",
+    "t1r15",
+    "p170",
+    "p174"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c7",
+   "condition": "B",
+   "units": 8,
+   "chars": 1090,
+   "prompt_chars": 3256,
+   "usage": {
+    "prompt_eval_count": 904,
+    "eval_count": 178,
+    "total_duration": 1274929440
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no hibernation in larval stage recorded",
+      "passage": "P1",
+      "quote": "0 – no hibernation in larval stage recorded",
+      "identity": "this column",
+      "identity_evidence": "Hibernation_Larva"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 224
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hibernation in larval stage recorded",
+      "passage": "P1",
+      "quote": "1 – hibernation in larval stage recorded",
+      "identity": "this column",
+      "identity_evidence": "Hibernation_Larva"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 223
+    }
+   },
+   "bundle": [
+    "p176",
+    "t1r8",
+    "p180",
+    "p189",
+    "p177",
+    "p178",
+    "p179",
+    "t1r10"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c8",
+   "condition": "B",
+   "units": 8,
+   "chars": 1498,
+   "prompt_chars": 3668,
+   "usage": {
+    "prompt_eval_count": 979,
+    "eval_count": 183,
+    "total_duration": 1714638374
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hibernation in pupal stage recorded",
+      "passage": "P1",
+      "quote": "1 – hibernation in pupal stage recorded",
+      "identity": "this column",
+      "identity_evidence": "Hibernation_Pupa"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 173
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no hibernation in pupal stage recorded",
+      "passage": "P1",
+      "quote": "0 – no hibernation in pupal stage recorded",
+      "identity": "this column",
+      "identity_evidence": "Hibernation_Pupa"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 274
+    }
+   },
+   "bundle": [
+    "p177",
+    "t1r9",
+    "p182",
+    "p176",
+    "p178",
+    "p179",
+    "t1r10",
+    "p109"
+   ]
+  },
+  {
+   "paper": "Heiva2013",
+   "column": "t0c1",
+   "condition": "B",
+   "units": 8,
+   "chars": 2828,
+   "prompt_chars": 5428,
+   "usage": {
+    "prompt_eval_count": 1393,
+    "eval_count": 347,
+    "total_duration": 3388943019
+   },
+   "seconds": 3.4,
+   "reused": false,
+   "codes": {
+    "CCS/SH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cold-climate specialists and/or shade habitats",
+      "passage": "P2",
+      "quote": "CCS/SH cold-climate specialists and/or shade habitats",
+      "identity": "this column",
+      "identity_evidence": "functional groups (FG)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "C": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cryptic",
+      "passage": "P2",
+      "quote": "C cryptic",
+      "identity": "this column",
+      "identity_evidence": "functional groups (FG)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "GO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "generalists and/or opportunistic",
+      "passage": "P2",
+      "quote": "GO generalists and/or opportunistic",
+      "identity": "this column",
+      "identity_evidence": "functional groups (FG)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "HCS/OH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hot climate specialists and/or open habitats",
+      "passage": "P2",
+      "quote": "HCS/OH hot climate specialists and/or open habitats",
+      "identity": "this column",
+      "identity_evidence": "functional groups (FG)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p43",
+    "p66",
+    "p71",
+    "p33",
+    "p106",
+    "t1r0c1",
+    "t1r0c2",
+    "t1r0c3"
+   ]
+  },
+  {
+   "paper": "Keller1998",
+   "column": "t1c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 2395,
+   "prompt_chars": 4657,
+   "usage": {
+    "prompt_eval_count": 1255,
+    "eval_count": 277,
+    "total_duration": 2308230542
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that are primarily monogynous",
+      "passage": "P1",
+      "quote": "M: species that are primarily monogynous",
+      "identity": "this column",
+      "identity_evidence": "queen number"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that are primarily polygynous",
+      "passage": "P1",
+      "quote": "P: species that are primarily polygynous",
+      "identity": "this column",
+      "identity_evidence": "queen number"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "M, P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Species that commonly have both monogyne and polygyne colonies",
+      "passage": "P1",
+      "quote": "Species that commonly have both monogyne and polygyne colonies are referred as M, P",
+      "identity": "this column",
+      "identity_evidence": "queen number"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 6
+    }
+   },
+   "bundle": [
+    "p18",
+    "p52",
+    "p31",
+    "t0r16",
+    "t0r21",
+    "t2r8",
+    "p17",
+    "t0r1"
+   ]
+  },
+  {
+   "paper": "Keller1998",
+   "column": "t1c6",
+   "condition": "B",
+   "units": 8,
+   "chars": 5029,
+   "prompt_chars": 7337,
+   "usage": {
+    "prompt_eval_count": 1774,
+    "eval_count": 363,
+    "total_duration": 2987409555
+   },
+   "seconds": 3.0,
+   "reused": false,
+   "codes": {
+    "I": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that found new colonies primarily through independent colony founding",
+      "passage": "P1",
+      "quote": "I: species that found new colonies primarily through independent colony founding",
+      "identity": "this column",
+      "identity_evidence": "mode of colony founding"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "D": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that generally use a dependent colony founding",
+      "passage": "P1",
+      "quote": "D : species that generally use a dependent colony founding",
+      "identity": "this column",
+      "identity_evidence": "mode of colony founding"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "I, D": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that found new colonies independently and dependently",
+      "passage": "P1",
+      "quote": "Similarly, species that found new colonies independently and dependently are referred as I, D",
+      "identity": "this column",
+      "identity_evidence": "mode of colony founding"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "I, D^b": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P1",
+      "quote": "I, D^b",
+      "identity": "this column",
+      "identity_evidence": "mode of colony founding"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p18",
+    "p35",
+    "p8",
+    "p14",
+    "p52",
+    "p58",
+    "t0r16",
+    "t2r8"
+   ]
+  },
+  {
+   "paper": "Korosi2022",
+   "column": "t5c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 5280,
+   "prompt_chars": 7728,
+   "usage": {
+    "prompt_eval_count": 2138,
+    "eval_count": 319,
+    "total_duration": 2572637231
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monophagous",
+      "passage": "P1",
+      "quote": "M: monophagous",
+      "identity": "this column",
+      "identity_evidence": "Diet: larval diet"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligophagous",
+      "passage": "P1",
+      "quote": "O: oligophagous",
+      "identity": "this column",
+      "identity_evidence": "Diet: larval diet"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 53
+    },
+    "NO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "narrow oligophagous",
+      "passage": "P1",
+      "quote": "NO: narrowly oligophagous",
+      "identity": "this column",
+      "identity_evidence": "Diet: larval diet"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 23
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polyphagous",
+      "passage": "P1",
+      "quote": "P: polyphagous",
+      "identity": "this column",
+      "identity_evidence": "Diet: larval diet"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p62",
+    "p68",
+    "p109",
+    "t2r5",
+    "t1r5",
+    "p47",
+    "p84",
+    "p105"
+   ]
+  },
+  {
+   "paper": "Kratschmer2019",
+   "column": "t13c2",
+   "condition": "B",
+   "units": 8,
+   "chars": 3241,
+   "prompt_chars": 5512,
+   "usage": {
+    "prompt_eval_count": 1521,
+    "eval_count": 304,
+    "total_duration": 2694638920
+   },
+   "seconds": 2.7,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Ground-nesting",
+      "passage": "P1",
+      "quote": "G= Ground-nesting",
+      "identity": "this column",
+      "identity_evidence": "Nesting type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 24
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Above-ground nesting",
+      "passage": "P1",
+      "quote": "A= Above-ground nesting",
+      "identity": "this column",
+      "identity_evidence": "Nesting type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Parasitic",
+      "passage": "P1",
+      "quote": "P= Parasitic",
+      "identity": "this column",
+      "identity_evidence": "Nesting type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "t8r11",
+    "p161",
+    "p18",
+    "p36",
+    "p10",
+    "p165",
+    "t8r2",
+    "t9r2"
+   ]
+  },
+  {
+   "paper": "Lizee2016",
+   "column": "t6c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 2594,
+   "prompt_chars": 4969,
+   "usage": {
+    "prompt_eval_count": 1328,
+    "eval_count": 506,
+    "total_duration": 3684468929
+   },
+   "seconds": 3.7,
+   "reused": false,
+   "codes": {
+    "TG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "SeG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "RS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p43",
+    "p77",
+    "p130",
+    "t7r1",
+    "t7r2",
+    "t7r3",
+    "t7r4",
+    "t7r5"
+   ]
+  },
+  {
+   "paper": "Lizee2016",
+   "column": "t7c5",
+   "condition": "B",
+   "units": 8,
+   "chars": 2655,
+   "prompt_chars": 4978,
+   "usage": {
+    "prompt_eval_count": 1374,
+    "eval_count": 510,
+    "total_duration": 4293744699
+   },
+   "seconds": 4.3,
+   "reused": false,
+   "codes": {
+    "TG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "identity": "this column",
+      "identity_evidence": "Larval diet"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "RS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "identity": "this column",
+      "identity_evidence": "Larval diet"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "SeG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "identity": "this column",
+      "identity_evidence": "Larval diet"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "identity": "this column",
+      "identity_evidence": "Larval diet"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p43",
+    "p77",
+    "p130",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4",
+    "t6r5"
+   ]
+  },
+  {
+   "paper": "McCune2023",
+   "column": "t0c5",
+   "condition": "B",
+   "units": 5,
+   "chars": 2841,
+   "prompt_chars": 5202,
+   "usage": {
+    "prompt_eval_count": 1375,
+    "eval_count": 319,
+    "total_duration": 2564227233
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "I": {
+     "answer": {
+      "status": "stated",
+      "meaning": "insectivores",
+      "passage": "P1",
+      "quote": "insectivores (I)",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "AS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "aquatic saprophagous",
+      "passage": "P1",
+      "quote": "aquatic saprophagous (AS)",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "terrestrial saprophagous",
+      "passage": "P1",
+      "quote": "terrestrial saprophagous (TS)",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 14
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "phytophagous",
+      "passage": "P1",
+      "quote": "phytophagous (P)",
+      "identity": "this column",
+      "identity_evidence": "Functional group"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p96",
+    "p90",
+    "p122",
+    "p88",
+    "p42"
+   ]
+  },
+  {
+   "paper": "Noriega2023",
+   "column": "t7c11",
+   "condition": "B",
+   "units": 8,
+   "chars": 1537,
+   "prompt_chars": 4050,
+   "usage": {
+    "prompt_eval_count": 1236,
+    "eval_count": 788,
+    "total_duration": 6179334117
+   },
+   "seconds": 6.2,
+   "reused": false,
+   "codes": {
+    "endo.sma": {
+     "answer": {
+      "status": "stated",
+      "meaning": "endocoprids",
+      "passage": "P1",
+      "quote": "endocoprids",
+      "identity": "this column",
+      "identity_evidence": "endocoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 99
+    },
+    "endo.med": {
+     "answer": {
+      "status": "stated",
+      "meaning": "endocoprids",
+      "passage": "P1",
+      "quote": "endocoprids",
+      "identity": "this column",
+      "identity_evidence": "endocoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "para.sma": {
+     "answer": {
+      "status": "stated",
+      "meaning": "paracoprids",
+      "passage": "P1",
+      "quote": "paracoprids",
+      "identity": "this column",
+      "identity_evidence": "paracoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 96
+    },
+    "para.big": {
+     "answer": {
+      "status": "stated",
+      "meaning": "paracoprids",
+      "passage": "P1",
+      "quote": "paracoprids",
+      "identity": "this column",
+      "identity_evidence": "paracoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 29
+    },
+    "tele.big": {
+     "answer": {
+      "status": "stated",
+      "meaning": "telecoprids",
+      "passage": "P1",
+      "quote": "telecoprids",
+      "identity": "this column",
+      "identity_evidence": "telecoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "tele.sma": {
+     "answer": {
+      "status": "stated",
+      "meaning": "telecoprids",
+      "passage": "P1",
+      "quote": "telecoprids",
+      "identity": "this column",
+      "identity_evidence": "telecoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "tele.med": {
+     "answer": {
+      "status": "stated",
+      "meaning": "telecoprids",
+      "passage": "P1",
+      "quote": "telecoprids",
+      "identity": "this column",
+      "identity_evidence": "telecoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "para.med": {
+     "answer": {
+      "status": "stated",
+      "meaning": "paracoprids",
+      "passage": "P1",
+      "quote": "paracoprids",
+      "identity": "this column",
+      "identity_evidence": "paracoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 32
+    },
+    "klep.sma": {
+     "answer": {
+      "status": "stated",
+      "meaning": "kleptocoprids",
+      "passage": "P1",
+      "quote": "kleptoparasites",
+      "identity": "this column",
+      "identity_evidence": "kleptoparasites"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "endo.big": {
+     "answer": {
+      "status": "stated",
+      "meaning": "endocoprids",
+      "passage": "P1",
+      "quote": "endocoprids",
+      "identity": "this column",
+      "identity_evidence": "endocoprids"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p77",
+    "t8r1005",
+    "t8r1006",
+    "t8r1007",
+    "t8r1008",
+    "t8r1009",
+    "t8r1010",
+    "t8r1011"
+   ]
+  },
+  {
+   "paper": "Normandin2017",
+   "column": "t8c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 4589,
+   "prompt_chars": 6856,
+   "usage": {
+    "prompt_eval_count": 2120,
+    "eval_count": 166,
+    "total_duration": 1401490137
+   },
+   "seconds": 1.4,
+   "reused": false,
+   "codes": {
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pollen specialization (oligolectic, polylectic)",
+      "passage": "P1",
+      "quote": "pollen specialization (oligolectic, polylectic)",
+      "identity": "this column",
+      "identity_evidence": "Pollen specificity"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 34
+    },
+    "O": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P1",
+      "quote": "",
+      "identity": "this column",
+      "identity_evidence": "Pollen specificity"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p84",
+    "p45",
+    "p92",
+    "p93",
+    "p99",
+    "t0r15",
+    "t7r1",
+    "t7r2"
+   ]
+  },
+  {
+   "paper": "Scalercio2020",
+   "column": "t1c8",
+   "condition": "B",
+   "units": 8,
+   "chars": 4438,
+   "prompt_chars": 6708,
+   "usage": {
+    "prompt_eval_count": 1600,
+    "eval_count": 438,
+    "total_duration": 3493508433
+   },
+   "seconds": 3.5,
+   "reused": false,
+   "codes": {
+    "6": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P4",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Vlad Dincă 6"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 18
+    },
+    "3": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P6",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "3. We analysed the mitochondrial COI gene of 84 butterfly species out of 90 documented in Sicily"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 10
+    },
+    "4": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P4",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Simona Bonelli 4"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 17
+    },
+    "5": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P5",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "## 5 | CONCLUSIONS"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 20
+    },
+    "2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P4",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Alessandro Cini 2,3"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P4",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Roger Vila 7"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p46",
+    "p129",
+    "p144",
+    "p8",
+    "p154",
+    "p23",
+    "p89",
+    "p50"
+   ]
+  },
+  {
+   "paper": "Schirmel2012",
+   "column": "t1c8",
+   "condition": "B",
+   "units": 0,
+   "chars": 0,
+   "prompt_chars": 2203,
+   "usage": {
+    "prompt_eval_count": 578,
+    "eval_count": 70,
+    "total_duration": 1471373554
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "collembola": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 9
+    }
+   },
+   "bundle": []
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t13c8",
+   "condition": "B",
+   "units": 8,
+   "chars": 613,
+   "prompt_chars": 2860,
+   "usage": {
+    "prompt_eval_count": 881,
+    "eval_count": 172,
+    "total_duration": 1453490123
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "U": {
+     "answer": {
+      "status": "stated",
+      "meaning": "univoltine",
+      "passage": "P1",
+      "quote": "U: univoltine",
+      "identity": "this column",
+      "identity_evidence": "Voltinism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "bivoltine/ multivoltine",
+      "passage": "P1",
+      "quote": "M: bivoltine/ multivoltine",
+      "identity": "this column",
+      "identity_evidence": "Voltinism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 7
+    }
+   },
+   "bundle": [
+    "p157",
+    "p153",
+    "t8r25",
+    "t8r26",
+    "t8r27",
+    "t10r30",
+    "t10r31",
+    "t10r32"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t15c10",
+   "condition": "B",
+   "units": 8,
+   "chars": 3004,
+   "prompt_chars": 5274,
+   "usage": {
+    "prompt_eval_count": 1332,
+    "eval_count": 294,
+    "total_duration": 2619795910
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "F": {
+     "answer": {
+      "status": "stated",
+      "meaning": "facultative (occasionally found in wetlands for water or food)",
+      "passage": "P1",
+      "quote": "F: facultative (occasionally found in wetlands for water or food)",
+      "identity": "this column",
+      "identity_evidence": "Specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "obligate (specialist found exclusively in wetlands)",
+      "passage": "P1",
+      "quote": "O: obligate (specialist found exclusively in wetlands)",
+      "identity": "this column",
+      "identity_evidence": "Specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system)",
+      "passage": "P1",
+      "quote": "A: amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system)",
+      "identity": "this column",
+      "identity_evidence": "Specialization"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p159",
+    "p46",
+    "p44",
+    "p29",
+    "p53",
+    "p73",
+    "p92",
+    "p107"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t15c3",
+   "condition": "B",
+   "units": 8,
+   "chars": 1799,
+   "prompt_chars": 4063,
+   "usage": {
+    "prompt_eval_count": 1153,
+    "eval_count": 176,
+    "total_duration": 1496885739
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Generalist",
+      "passage": "P2",
+      "quote": "G",
+      "identity": "this column",
+      "identity_evidence": "Spe/Gen"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "feed on one genus/type of plant, animal or substrate",
+      "passage": "P2",
+      "quote": "S: feed on one genus/type of plant, animal or substrate",
+      "identity": "this column",
+      "identity_evidence": "Spe/Gen"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "p35",
+    "p152",
+    "p58",
+    "t7r3",
+    "t8r1",
+    "t8r2",
+    "t8r3",
+    "t8r4"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t17c1",
+   "condition": "B",
+   "units": 8,
+   "chars": 740,
+   "prompt_chars": 3054,
+   "usage": {
+    "prompt_eval_count": 910,
+    "eval_count": 234,
+    "total_duration": 2118617746
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "SA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "saprophage",
+      "passage": "P2",
+      "quote": "SA: saprophage",
+      "identity": "this column",
+      "identity_evidence": "SA"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "PA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "parasite/parasitoid",
+      "passage": "P2",
+      "quote": "PA: parasite/parasitoid",
+      "identity": "this column",
+      "identity_evidence": "PA"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "PH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "phytophage",
+      "passage": "P2",
+      "quote": "PH : phytophage",
+      "identity": "this column",
+      "identity_evidence": "PH"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p105",
+    "p150",
+    "t17r0c1",
+    "t7r2",
+    "t7r3",
+    "t7r7",
+    "t7r9",
+    "t7r10"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t8c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 2052,
+   "prompt_chars": 4284,
+   "usage": {
+    "prompt_eval_count": 1231,
+    "eval_count": 226,
+    "total_duration": 2068793959
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "lentic",
+      "passage": "P2",
+      "quote": "L: lentic",
+      "identity": "this column",
+      "identity_evidence": "Habitat pref"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "T": {
+     "answer": {
+      "status": "stated",
+      "meaning": "terrestrial",
+      "passage": "P2",
+      "quote": "T: terrestrial",
+      "identity": "this column",
+      "identity_evidence": "Habitat pref"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "moist",
+      "passage": "P2",
+      "quote": "M: moist",
+      "identity": "this column",
+      "identity_evidence": "Habitat pref"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p107",
+    "p153",
+    "p40",
+    "p157",
+    "p158",
+    "t11r15",
+    "t11r22",
+    "t12r6"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t8c9",
+   "condition": "B",
+   "units": 8,
+   "chars": 2863,
+   "prompt_chars": 5105,
+   "usage": {
+    "prompt_eval_count": 1409,
+    "eval_count": 294,
+    "total_duration": 2570302145
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult",
+      "passage": "P3",
+      "quote": "A: adults",
+      "identity": "this column",
+      "identity_evidence": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae",
+      "passage": "P3",
+      "quote": "L: larvae",
+      "identity": "this column",
+      "identity_evidence": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pupae",
+      "passage": "P3",
+      "quote": "P: pupae",
+      "identity": "this column",
+      "identity_evidence": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "p55",
+    "p107",
+    "p158",
+    "p29",
+    "p53",
+    "p73",
+    "p92",
+    "p110"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c6",
+   "condition": "B",
+   "units": 6,
+   "chars": 5859,
+   "prompt_chars": 8100,
+   "usage": {
+    "prompt_eval_count": 2175,
+    "eval_count": 540,
+    "total_duration": 4399530199
+   },
+   "seconds": 4.4,
+   "reused": false,
+   "codes": {
+    "E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "egg",
+      "passage": "P1",
+      "quote": "E = egg",
+      "identity": "this column",
+      "identity_evidence": "overwintering stage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 125
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pupa",
+      "passage": "P1",
+      "quote": "P = pupa",
+      "identity": "this column",
+      "identity_evidence": "overwintering stage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 273
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larva",
+      "passage": "P1",
+      "quote": "L = larva",
+      "identity": "this column",
+      "identity_evidence": "overwintering stage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 276
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult",
+      "passage": "P1",
+      "quote": "A = adult",
+      "identity": "this column",
+      "identity_evidence": "overwintering stage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 27
+    },
+    "LP": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P1",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "EL": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P1",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "AP": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult within pupal case (classified as adult overwinterers in the analysis)",
+      "passage": "P1",
+      "quote": "AP = adult within pupal case (classified as adult overwinterers in the analysis)",
+      "identity": "this column",
+      "identity_evidence": "overwintering stage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 28
+    }
+   },
+   "bundle": [
+    "p103",
+    "p34",
+    "p56",
+    "p45",
+    "p80",
+    "p98"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c7",
+   "condition": "B",
+   "units": 4,
+   "chars": 4890,
+   "prompt_chars": 7063,
+   "usage": {
+    "prompt_eval_count": 2097,
+    "eval_count": 562,
+    "total_duration": 4424330008
+   },
+   "seconds": 4.4,
+   "reused": false,
+   "codes": {
+    "F": {
+     "answer": {
+      "status": "stated",
+      "meaning": "forbs",
+      "passage": "P1",
+      "quote": "F = forbs",
+      "identity": "this column",
+      "identity_evidence": "host type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 300
+    },
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "grasses",
+      "passage": "P1",
+      "quote": "G = grasses",
+      "identity": "this column",
+      "identity_evidence": "host type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 57
+    },
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "woody plants",
+      "passage": "P1",
+      "quote": "W = woody plants",
+      "identity": "this column",
+      "identity_evidence": "host type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 220
+    },
+    "WH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "woody + herbaceous plants",
+      "passage": "P1",
+      "quote": "WH = woody + herbaceous plants",
+      "identity": "this column",
+      "identity_evidence": "host type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 94
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "lichens",
+      "passage": "P1",
+      "quote": "L = lichens",
+      "identity": "this column",
+      "identity_evidence": "host type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 20
+    }
+   },
+   "bundle": [
+    "p103",
+    "p82",
+    "p93",
+    "p98"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c8",
+   "condition": "B",
+   "units": 7,
+   "chars": 5947,
+   "prompt_chars": 8137,
+   "usage": {
+    "prompt_eval_count": 2344,
+    "eval_count": 241,
+    "total_duration": 2058048296
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monophagous",
+      "passage": "P1",
+      "quote": "M = monophagous",
+      "identity": "this column",
+      "identity_evidence": "larval diet breadth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 130
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligophagous",
+      "passage": "P1",
+      "quote": "O = oligophagous",
+      "identity": "this column",
+      "identity_evidence": "larval diet breadth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 260
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polyphagous",
+      "passage": "P1",
+      "quote": "P = polyphagous",
+      "identity": "this column",
+      "identity_evidence": "larval diet breadth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 326
+    }
+   },
+   "bundle": [
+    "p103",
+    "p63",
+    "p82",
+    "p93",
+    "p30",
+    "p97",
+    "p86"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c9",
+   "condition": "B",
+   "units": 8,
+   "chars": 5039,
+   "prompt_chars": 7219,
+   "usage": {
+    "prompt_eval_count": 1795,
+    "eval_count": 164,
+    "total_duration": 1311531329
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "U": {
+     "answer": {
+      "status": "stated",
+      "meaning": "univoltine",
+      "passage": "P1",
+      "quote": "U = univoltine",
+      "identity": "this column",
+      "identity_evidence": "voltinism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 344
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine",
+      "passage": "P1",
+      "quote": "M = multivoltine",
+      "identity": "this column",
+      "identity_evidence": "voltinism"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 387
+    }
+   },
+   "bundle": [
+    "p103",
+    "p12",
+    "p48",
+    "p71",
+    "p93",
+    "p47",
+    "p54",
+    "p69"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c11",
+   "condition": "B",
+   "units": 8,
+   "chars": 2428,
+   "prompt_chars": 4748,
+   "usage": {
+    "prompt_eval_count": 1271,
+    "eval_count": 155,
+    "total_duration": 1596318594
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "developed",
+      "passage": "P1",
+      "quote": "2: developed",
+      "identity": "this column",
+      "identity_evidence": "Zigum"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 41
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "underdeveloped",
+      "passage": "P1",
+      "quote": "1: underdeveloped",
+      "identity": "this column",
+      "identity_evidence": "Zigum"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "t7r0c11",
+    "t7r0c15",
+    "t7r0c16",
+    "t7r0c17",
+    "p75",
+    "p134",
+    "p139",
+    "p152"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c13",
+   "condition": "B",
+   "units": 8,
+   "chars": 2996,
+   "prompt_chars": 5350,
+   "usage": {
+    "prompt_eval_count": 1343,
+    "eval_count": 597,
+    "total_duration": 5273146741
+   },
+   "seconds": 5.3,
+   "reused": false,
+   "codes": {
+    "11": {
+     "answer": {
+      "status": "stated",
+      "meaning": "No-nest building: eggs are laid within dung pat without brood ball construction",
+      "passage": "P1",
+      "quote": "11. No-nest building: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.)",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 33
+    },
+    "8": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several isolated brood balls located underground in a simple nest",
+      "passage": "P4",
+      "quote": "8. Nest composed of several isolated brood balls located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": false,
+     "rows": 5
+    },
+    "5": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several isolated brood masses located underground in a compound nest",
+      "passage": "P4",
+      "quote": "5. Nest composed of several isolated brood masses located underground in a compound nest",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": false,
+     "rows": 5
+    },
+    "7": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of a single brood ball located underground in a simple nest",
+      "passage": "P4",
+      "quote": "7. Nest composed of a single brood ball located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": false,
+     "rows": 13
+    },
+    "10": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several isolated brood balls located underground in a compound nest",
+      "passage": "P4",
+      "quote": "10. Nest composed of several isolated brood balls located underground in a compound nest",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Telecoprid medium-little sized",
+      "passage": "P7",
+      "quote": "Nesting patterns 2 (Telecoprid medium-little sized)",
+      "identity": "this column",
+      "identity_evidence": "Nesting patterns"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": false,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p162",
+    "p157",
+    "t5r19",
+    "p152",
+    "p154",
+    "p56",
+    "t5r17",
+    "t5r18"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c14",
+   "condition": "B",
+   "units": 8,
+   "chars": 2226,
+   "prompt_chars": 4598,
+   "usage": {
+    "prompt_eval_count": 1172,
+    "eval_count": 569,
+    "total_duration": 4340155994
+   },
+   "seconds": 4.4,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of a single brood mass located within the excrement",
+      "passage": "P1",
+      "quote": "1. Nest composed of a single brood mass located within the excrement",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": false,
+     "rows": 34
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several isolated brood masses located underground in a simple nest",
+      "passage": "P1",
+      "quote": "1. Nest composed of several isolated brood masses located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of a single brood mass located underground in a simple nest",
+      "passage": "P1",
+      "quote": "3. Nest composed of a single brood mass located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "5": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several brood masses located within the excrement",
+      "passage": "P1",
+      "quote": "2. Nest composed of several brood masses located within the excrement",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 17
+    },
+    "9": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of several brood balls per chamber located underground in a simple nest",
+      "passage": "P1",
+      "quote": "9. Nest composed of several brood balls per chamber located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "7": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Nest composed of a single brood ball located underground in a simple nest",
+      "passage": "P1",
+      "quote": "7. Nest composed of a single brood ball located underground in a simple nest",
+      "identity": "this column",
+      "identity_evidence": "Nest type"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p152",
+    "t7r0c15",
+    "t7r0c16",
+    "p154",
+    "p156",
+    "p153",
+    "p157",
+    "p162"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c15",
+   "condition": "B",
+   "units": 8,
+   "chars": 3820,
+   "prompt_chars": 6208,
+   "usage": {
+    "prompt_eval_count": 1619,
+    "eval_count": 410,
+    "total_duration": 3040320566
+   },
+   "seconds": 3.0,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "within excrement",
+      "passage": "P1",
+      "quote": "0=within excrement",
+      "identity": "this column",
+      "identity_evidence": "Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 33
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "dung soil interphase",
+      "passage": "P1",
+      "quote": "1=dung soil interphase",
+      "identity": "this column",
+      "identity_evidence": "Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "great depth",
+      "passage": "P1",
+      "quote": "3=great depth",
+      "identity": "this column",
+      "identity_evidence": "Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "little depth",
+      "passage": "P1",
+      "quote": "2=little depth",
+      "identity": "this column",
+      "identity_evidence": "Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "t7r0c15",
+    "p154",
+    "p153",
+    "p56",
+    "t5r13",
+    "t7r0c16",
+    "p152",
+    "p159"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c17",
+   "condition": "B",
+   "units": 8,
+   "chars": 2034,
+   "prompt_chars": 4329,
+   "usage": {
+    "prompt_eval_count": 1212,
+    "eval_count": 200,
+    "total_duration": 2091982940
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal",
+      "passage": "P1",
+      "quote": "1: diurnal",
+      "identity": "this column",
+      "identity_evidence": "Daily activity (1: diurnal; 2: crepuscolar/nocturnal)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 49
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "crepuscolar/nocturnal",
+      "passage": "P1",
+      "quote": "2: crepuscolar/nocturnal",
+      "identity": "this column",
+      "identity_evidence": "Daily activity (1: diurnal; 2: crepuscolar/nocturnal)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "t7r0c17",
+    "p162",
+    "t7r0c11",
+    "t7r0c15",
+    "t7r0c16",
+    "p75",
+    "p134",
+    "p139"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c18",
+   "condition": "B",
+   "units": 8,
+   "chars": 2914,
+   "prompt_chars": 5267,
+   "usage": {
+    "prompt_eval_count": 1467,
+    "eval_count": 601,
+    "total_duration": 4716351187
+   },
+   "seconds": 4.7,
+   "reused": false,
+   "codes": {
+    "7": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Spring, summer and autumn",
+      "passage": "P6",
+      "quote": "7. Spring, summer and autumn",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Winter and spring",
+      "passage": "P6",
+      "quote": "2. Winter and spring",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Autumn, winter and spring",
+      "passage": "P6",
+      "quote": "1. Autumn, winter and spring",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "5": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Spring and summer",
+      "passage": "P6",
+      "quote": "5. Spring and summer",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 20
+    },
+    "14": {
+     "answer": {
+      "status": "stated",
+      "meaning": "All year",
+      "passage": "P6",
+      "quote": "14. All year",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Spring",
+      "passage": "P6",
+      "quote": "3. Spring",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "8": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Summer and autumn",
+      "passage": "P6",
+      "quote": "8. Summer and autumn",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "11": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Autumn",
+      "passage": "P6",
+      "quote": "11. Autumn",
+      "identity": "this column",
+      "identity_evidence": "Phenology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p164",
+    "p57",
+    "t5r21",
+    "t5r22",
+    "t5r23",
+    "p165",
+    "p152",
+    "p159"
+   ]
+  },
+  {
+   "paper": "Uemori2021",
+   "column": "t10c6",
+   "condition": "B",
+   "units": 8,
+   "chars": 3220,
+   "prompt_chars": 5571,
+   "usage": {
+    "prompt_eval_count": 1503,
+    "eval_count": 276,
+    "total_duration": 2252002543
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "herbivores (pollinator bees)",
+      "passage": "P1",
+      "quote": "(1) herbivores (pollinator bees)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 24
+    },
+    "2.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "primary predators (predators and parasitoids of herbivores)",
+      "passage": "P1",
+      "quote": "(2) primary predators (predators and parasitoids of herbivores)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 43
+    },
+    "3.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "secondary predators (predators and parasitoids of predators)",
+      "passage": "P1",
+      "quote": "(3) secondary predators (predators and parasitoids of predators)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 40
+    }
+   },
+   "bundle": [
+    "p54",
+    "p97",
+    "p98",
+    "t13r6",
+    "t13r12",
+    "p35",
+    "p55",
+    "p9"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c1",
+   "condition": "B",
+   "units": 8,
+   "chars": 5319,
+   "prompt_chars": 7628,
+   "usage": {
+    "prompt_eval_count": 1842,
+    "eval_count": 295,
+    "total_duration": 2412821793
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenoptera",
+      "passage": "P1",
+      "quote": "Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenoptera (rank 2)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 15
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hyper predators feeding Araneae, Diptera, and predator Hymenoptera",
+      "passage": "P1",
+      "quote": "hyper predators feeding Araneae, Diptera, and predator Hymenoptera (rank 3)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 25
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pollinator bees",
+      "passage": "P4",
+      "quote": "pollinator bees (rank 1)",
+      "identity": "this column",
+      "identity_evidence": "Trophic level"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 22
+    }
+   },
+   "bundle": [
+    "p63",
+    "p80",
+    "t1r1",
+    "p57",
+    "p98",
+    "p97",
+    "p73",
+    "p65"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c5",
+   "condition": "B",
+   "units": 8,
+   "chars": 5323,
+   "prompt_chars": 7591,
+   "usage": {
+    "prompt_eval_count": 1844,
+    "eval_count": 164,
+    "total_duration": 1543837558
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "below-ground",
+      "passage": "P2",
+      "quote": "1. below-ground",
+      "identity": "this column",
+      "identity_evidence": "Nesting position"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 45
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "above-ground",
+      "passage": "P2",
+      "quote": "2. above-ground",
+      "identity": "this column",
+      "identity_evidence": "Nesting position"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p57",
+    "t1r5",
+    "p63",
+    "p97",
+    "p64",
+    "p8",
+    "p65",
+    "p80"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c6",
+   "condition": "B",
+   "units": 8,
+   "chars": 3980,
+   "prompt_chars": 6257,
+   "usage": {
+    "prompt_eval_count": 1517,
+    "eval_count": 305,
+    "total_duration": 2723264585
+   },
+   "seconds": 2.7,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2) as a food resource for their young.",
+      "passage": "P3",
+      "quote": "Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2)",
+      "identity": "this column",
+      "identity_evidence": "Soil dependence"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 50
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1) and below-ground nesting (including parasitoids of soil insects; rank 1).",
+      "passage": "P3",
+      "quote": "Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1) and below-ground nesting (including parasitoids of soil insects; rank 1)",
+      "identity": "this column",
+      "identity_evidence": "Soil dependence"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 12
+    }
+   },
+   "bundle": [
+    "p80",
+    "p57",
+    "p64",
+    "t1r6",
+    "p97",
+    "p8",
+    "p65",
+    "t1r1"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c10",
+   "condition": "B",
+   "units": 8,
+   "chars": 5044,
+   "prompt_chars": 7265,
+   "usage": {
+    "prompt_eval_count": 3151,
+    "eval_count": 600,
+    "total_duration": 4716997109
+   },
+   "seconds": 4.7,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "another variable",
+      "identity_evidence": "1.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 37
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "another variable",
+      "identity_evidence": "0.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 24
+    }
+   },
+   "bundle": [
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c11",
+   "condition": "B",
+   "units": 8,
+   "chars": 5044,
+   "prompt_chars": 7265,
+   "usage": {
+    "prompt_eval_count": 3151,
+    "eval_count": 149,
+    "total_duration": 1183169319
+   },
+   "seconds": 1.2,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P5",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "0.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 23
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P5",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "1.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 38
+    }
+   },
+   "bundle": [
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c14",
+   "condition": "B",
+   "units": 8,
+   "chars": 5832,
+   "prompt_chars": 8123,
+   "usage": {
+    "prompt_eval_count": 2067,
+    "eval_count": 268,
+    "total_duration": 2202465139
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "another variable",
+      "identity_evidence": "category 1: fire occurred 0 to 4 years ago"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 38
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "another variable",
+      "identity_evidence": "category 2: fire occurred 7 to 12 years ago"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 13
+    },
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P5",
+      "quote": "not stated",
+      "identity": "another variable",
+      "identity_evidence": "category 3: fire occurred 15 to 41 years ago"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p123",
+    "p72",
+    "t8r19",
+    "t8r23"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c7",
+   "condition": "B",
+   "units": 2,
+   "chars": 5,
+   "prompt_chars": 2109,
+   "usage": {
+    "prompt_eval_count": 560,
+    "eval_count": 153,
+    "total_duration": 1257120449
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "NSD": {
+     "answer": {
+      "status": "stated",
+      "meaning": "not stated",
+      "passage": "P1",
+      "quote": "NSD",
+      "identity": "this column",
+      "identity_evidence": "NSD"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": null,
+     "rows": 41
+    },
+    "SD": {
+     "answer": {
+      "status": "stated",
+      "meaning": "not stated",
+      "passage": "P2",
+      "quote": "SD",
+      "identity": "this column",
+      "identity_evidence": "SD"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": false,
+     "rows": 19
+    }
+   },
+   "bundle": [
+    "t6r0c40",
+    "t6r0c41"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c8",
+   "condition": "B",
+   "units": 8,
+   "chars": 5832,
+   "prompt_chars": 8163,
+   "usage": {
+    "prompt_eval_count": 2080,
+    "eval_count": 292,
+    "total_duration": 3178177003
+   },
+   "seconds": 3.2,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 0 to 4 years ago",
+      "passage": "P5",
+      "quote": "category 1: fire occurred 0 to 4 years ago",
+      "identity": "this column",
+      "identity_evidence": "time since fire"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 14
+    },
+    "2.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 7 to 12 years ago",
+      "passage": "P5",
+      "quote": "category 2: fire occurred 7 to 12 years ago",
+      "identity": "this column",
+      "identity_evidence": "time since fire"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 28
+    },
+    "3.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 15 to 41 years ago",
+      "passage": "P5",
+      "quote": "category 3: fire occurred 15 to 41 years ago",
+      "identity": "this column",
+      "identity_evidence": "time since fire"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 18
+    }
+   },
+   "bundle": [
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p123",
+    "p72",
+    "t8r19",
+    "t8r23"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c9",
+   "condition": "B",
+   "units": 8,
+   "chars": 5044,
+   "prompt_chars": 7264,
+   "usage": {
+    "prompt_eval_count": 3152,
+    "eval_count": 195,
+    "total_duration": 1700568008
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 15 to 41 years ago",
+      "passage": "P2",
+      "quote": "category 3—fire occurred 15 to 41 years ago",
+      "identity": "this column",
+      "identity_evidence": "seeds"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 45
+    },
+    "1.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 0 to 4 years ago",
+      "passage": "P2",
+      "quote": "category 1—fire occurred 0 to 4 years ago",
+      "identity": "this column",
+      "identity_evidence": "seeds"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 16
+    }
+   },
+   "bundle": [
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c4",
+   "condition": "B",
+   "units": 8,
+   "chars": 5999,
+   "prompt_chars": 8295,
+   "usage": {
+    "prompt_eval_count": 1960,
+    "eval_count": 304,
+    "total_duration": 2505092896
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 25
+    },
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 2
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p80",
+    "p23",
+    "p40",
+    "p38",
+    "p123",
+    "t1r52",
+    "t1r55",
+    "t0r0c6"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c5",
+   "condition": "B",
+   "units": 8,
+   "chars": 3573,
+   "prompt_chars": 5870,
+   "usage": {
+    "prompt_eval_count": 1693,
+    "eval_count": 311,
+    "total_duration": 2543745818
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P4",
+      "quote": "2.0",
+      "identity": "another variable",
+      "identity_evidence": "NSD"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 12
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P4",
+      "quote": "1.0",
+      "identity": "another variable",
+      "identity_evidence": "cam.cru"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 12
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P4",
+      "quote": "3.0",
+      "identity": "another variable",
+      "identity_evidence": "3.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "P4",
+      "quote": "0.0",
+      "identity": "another variable",
+      "identity_evidence": "0.0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p40",
+    "p60",
+    "p123",
+    "t11r6",
+    "t11r7",
+    "t11r9",
+    "t11r10",
+    "t11r27"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c6",
+   "condition": "B",
+   "units": 8,
+   "chars": 5995,
+   "prompt_chars": 8249,
+   "usage": {
+    "prompt_eval_count": 2116,
+    "eval_count": 160,
+    "total_duration": 2011663767
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 23
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not stated",
+      "passage": "not stated",
+      "quote": "not stated",
+      "identity": "cannot tell",
+      "identity_evidence": "not stated"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p72",
+    "p123",
+    "t11r12",
+    "t11r27"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t5c4",
+   "condition": "B",
+   "units": 3,
+   "chars": 1097,
+   "prompt_chars": 3184,
+   "usage": {
+    "prompt_eval_count": 785,
+    "eval_count": 189,
+    "total_duration": 1799193529
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "x2 + x": {
+     "answer": {
+      "status": "stated",
+      "meaning": "quadratic regression",
+      "passage": "P2",
+      "quote": "x2 + x =: quadratic regression",
+      "identity": "this column",
+      "identity_evidence": "Columns of predictor variables showed variables selected and the corresponded distribution for each model."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 52
+    },
+    "x": {
+     "answer": {
+      "status": "stated",
+      "meaning": "linear regression",
+      "passage": "P2",
+      "quote": "x =: linear regression",
+      "identity": "this column",
+      "identity_evidence": "Columns of predictor variables showed variables selected and the corresponded distribution for each model."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 15
+    }
+   },
+   "bundle": [
+    "p66",
+    "t5r87",
+    "p164"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t7c34",
+   "condition": "B",
+   "units": 8,
+   "chars": 5577,
+   "prompt_chars": 7815,
+   "usage": {
+    "prompt_eval_count": 2075,
+    "eval_count": 206,
+    "total_duration": 1950985203
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P8",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Axis X ϵ [10, +∞), axis Y ∈ [ 1 0 , + ∞ )"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 65
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "P8",
+      "quote": "",
+      "identity": "another variable",
+      "identity_evidence": "Axis X ∈ (-10, +10) , axis Y ≥ = 1 0"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 19
+    }
+   },
+   "bundle": [
+    "p7",
+    "p55",
+    "p17",
+    "p35",
+    "p47",
+    "p149",
+    "p67",
+    "p70"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t7c7",
+   "condition": "B",
+   "units": 8,
+   "chars": 5577,
+   "prompt_chars": 7809,
+   "usage": {
+    "prompt_eval_count": 2073,
+    "eval_count": 135,
+    "total_duration": 1125171381
+   },
+   "seconds": 1.1,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 34
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 50
+    }
+   },
+   "bundle": [
+    "p7",
+    "p55",
+    "p17",
+    "p35",
+    "p47",
+    "p149",
+    "p67",
+    "p70"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t24c14",
+   "condition": "B",
+   "units": 8,
+   "chars": 5133,
+   "prompt_chars": 7317,
+   "usage": {
+    "prompt_eval_count": 1822,
+    "eval_count": 169,
+    "total_duration": 1655727296
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "Hdisp": {
+     "answer": {
+      "status": "stated",
+      "meaning": "high dispersal ability",
+      "passage": "P1",
+      "quote": "Hdisp: high dispersal ability",
+      "identity": "this column",
+      "identity_evidence": "Dispersaldisp"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "Ldisp": {
+     "answer": {
+      "status": "stated",
+      "meaning": "low dispersal ability",
+      "passage": "P1",
+      "quote": "Ldisp: low dispersal ability",
+      "identity": "this column",
+      "identity_evidence": "Dispersaldisp"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "p93",
+    "p190",
+    "p199",
+    "t1r2",
+    "p220",
+    "p229",
+    "t6r13",
+    "t6r17"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c10",
+   "condition": "B",
+   "units": 8,
+   "chars": 2477,
+   "prompt_chars": 4638,
+   "usage": {
+    "prompt_eval_count": 1255,
+    "eval_count": 173,
+    "total_duration": 1849007198
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "CC": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Chewing and cutting",
+      "passage": "P1",
+      "quote": "Chewing and cutting (CC)",
+      "identity": "this column",
+      "identity_evidence": "Chewing and cutting (CC)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 17
+    },
+    "PS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Piercing and sucking",
+      "passage": "P1",
+      "quote": "Piercing and sucking (PS)",
+      "identity": "this column",
+      "identity_evidence": "Piercing and sucking (PS)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "p190",
+    "p199",
+    "t28r0c10",
+    "p15",
+    "t25r5",
+    "t25r6",
+    "t25r7",
+    "t25r8"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c11",
+   "condition": "B",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3853,
+   "usage": {
+    "prompt_eval_count": 1219,
+    "eval_count": 224,
+    "total_duration": 1841230592
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Presence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 21
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "absence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c5",
+   "condition": "B",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3853,
+   "usage": {
+    "prompt_eval_count": 1219,
+    "eval_count": 224,
+    "total_duration": 1967413744
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Presence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 20
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "absence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": null,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t35c14",
+   "condition": "B",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3852,
+   "usage": {
+    "prompt_eval_count": 1218,
+    "eval_count": 206,
+    "total_duration": 1706793373
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Presence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "absence",
+      "passage": "P1",
+      "quote": "absence (0)",
+      "identity": "this column",
+      "identity_evidence": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t35c15",
+   "condition": "B",
+   "units": 8,
+   "chars": 4555,
+   "prompt_chars": 6772,
+   "usage": {
+    "prompt_eval_count": 1551,
+    "eval_count": 101,
+    "total_duration": 1132117480
+   },
+   "seconds": 1.1,
+   "reused": false,
+   "codes": {
+    "ReddishBrown": {
+     "answer": {
+      "status": "stated",
+      "meaning": "a main tendency orange/brown",
+      "passage": "P8",
+      "quote": "reddish-brown (Color_ReddishBrown)",
+      "identity": "this column",
+      "identity_evidence": "Color of beetle cuticle"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": true,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": null,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "t35r0c15",
+    "t30r1",
+    "p97",
+    "p127",
+    "p154",
+    "p220",
+    "p229",
+    "t1r4"
+   ]
+  },
+  {
+   "paper": "Wang2021",
+   "column": "t1c4",
+   "condition": "B",
+   "units": 2,
+   "chars": 1719,
+   "prompt_chars": 3813,
+   "usage": {
+    "prompt_eval_count": 980,
+    "eval_count": 158,
+    "total_duration": 1895939465
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "C": {
+     "answer": {
+      "status": "stated",
+      "meaning": "carnivorous",
+      "passage": "P2",
+      "quote": "carnivorous (C)",
+      "identity": "this column",
+      "identity_evidence": "functional traits"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "omnivorous",
+      "passage": "P2",
+      "quote": "omnivorous (O)",
+      "identity": "this column",
+      "identity_evidence": "functional traits"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p39",
+    "p117"
+   ]
+  },
+  {
+   "paper": "Wang2021",
+   "column": "t1c5",
+   "condition": "B",
+   "units": 2,
+   "chars": 1398,
+   "prompt_chars": 3496,
+   "usage": {
+    "prompt_eval_count": 914,
+    "eval_count": 165,
+    "total_duration": 1156155665
+   },
+   "seconds": 1.2,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "macropterous",
+      "passage": "P1",
+      "quote": "macropterous (M)",
+      "identity": "this column",
+      "identity_evidence": "Wing Morphology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "B": {
+     "answer": {
+      "status": "stated",
+      "meaning": "brachypterous",
+      "passage": "P1",
+      "quote": "brachypterous (B)",
+      "identity": "this column",
+      "identity_evidence": "Wing Morphology"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "identity_ok": true,
+     "why": "identity: this column",
+     "evidence_in_bundle": true,
+     "rows": 4
+    }
+   },
+   "bundle": [
+    "p117",
+    "p50"
+   ]
+  },
+  {
+   "paper": "Wijas2021",
+   "column": "t12c2",
+   "condition": "B",
+   "units": 0,
+   "chars": 0,
+   "prompt_chars": 2461,
+   "usage": {
+    "prompt_eval_count": 667,
+    "eval_count": 68,
+    "total_duration": 576604399
+   },
+   "seconds": 0.6,
+   "reused": false,
+   "codes": {
+    "NA": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": "",
+      "identity": "cannot tell",
+      "identity_evidence": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "identity_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 153
+    }
+   },
+   "bundle": []
+  }
+ ]
+}

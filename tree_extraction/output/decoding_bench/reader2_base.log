@@ -1,0 +1,62 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/ptrindade/table_extraction_llm/.venv, got /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/ptrindade/table_extraction_llm/.venv, got /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/../../../.venv
+reader revision base+v2_2026-11-29_2233, gemma4:e4b-it-qat, combined bundles [8, 6000]; criteria C1–C4 of column_reader.py (unchanged)
+
+condition 'base+v2':
+  accepted outputs, defined / abbreviation: 180 codes, 7442 rows
+      right                                       135 codes    6384 rows
+      review                                       26 codes     902 rows
+      grounding: check refused a right answer      16 codes     134 rows
+      reading failure                               2 codes       3 rows
+      retrieval failure                             1 codes      19 rows
+  raw readings, defined / abbreviation: right 151 codes / 6518 rows, review 26 codes / 902 rows, not stated 3 codes / 22 rows
+  accepted outputs, no printed meaning: 57 codes, 1945 rows
+      correctly unresolved                         30 codes     999 rows
+      caught by the check                          20 codes     702 rows
+      hallucination                                 7 codes     244 rows
+  raw readings, no printed meaning: not stated 30 codes / 999 rows, review 27 codes / 946 rows
+  C1's denominator: 174 of the 180 defined / abbreviation codes have their gold evidence in the bundle; left out: Tonelli2021 t7c13 '8', Tonelli2021 t7c13 '5', Tonelli2021 t7c13 '7', Tonelli2021 t7c13 '2', Tonelli2021 t7c14 '0', Vidal2023 t11c7 'SD'
+  FAIL  C1 reading: right >= 90% of codes with evidence in the bundle: 135/174 (cases still to judge by eye)
+  PASS  C2 disambiguation: wrong <= 3% of codes and <= 1.5% of rows: 0/180 codes, 0/7442 rows (cases still to judge by eye)
+  FAIL  C3 hallucination: <= 2 codes with no printed meaning decoded: 7 (cases still to judge by eye)
+  PASS  C4 rows right >= 83% (production 6,192 / 7,444): 6384/7442 (cases still to judge by eye)
+  calls 75: seconds median 1.1, max 4.9, total 88; prompt tokens median 1346, max 2995
+
+every code not right (or not correctly unresolved), with the raw reading:
+  [base+v2] AmbspergTraun1991 t0c4 'P' (defined; gold 'polyphagous'; evidence in) -> reading failure; raw not stated: 'not stated' quote 'not stated' id None [not stated]
+  [base+v2] Arnan2012 t5c3 '2' (defined; gold 'thousands'; evidence in) -> grounding: check refused a right answer; raw right: 'thousands of workers' quote '2, thousands' id None [meaning not in the quote]
+  [base+v2] Arnan2012 t5c3 '1' (defined; gold 'hundreds'; evidence in) -> review; raw review: 'hundred of workers' quote '1, hundreds' id None [meaning not in the quote]
+  [base+v2] Arnan2012 t5c4 '2' (defined; gold 'larvae in the nests during the whole year'; evidence in) -> grounding: check refused a right answer; raw right: 'larvae within the nests during the whole year (also in winte' quote '2, larvae in the nests during the whole year' id None [meaning not in the quote]
+  [base+v2] Arnan2012 t5c4 '1' (defined; gold 'larvae in the nests from March to September'; evidence in) -> grounding: check refused a right answer; raw right: 'larvae within the nests from March to September (foraging ac' quote '1, larvae in the nests from March to September' id None [meaning not in the quote]
+  [base+v2] Cao2024 t7c1 'M3' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'M3 showed the reverse pattern' quote 'M3 showed the reverse pattern' id None [code and meaning not linked in the quote]
+  [base+v2] Cao2024 t7c1 'M14' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'The M14 morphological type are mainly composed of taxa prefe' quote 'The M14 morphological type are mainly composed of taxa prefe' id None [code and meaning not linked in the quote]
+  [base+v2] Cao2024 t7c1 'M15' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'M15 is a morphological type having narrow or foot-shaped ven' quote 'M15 is a morphological type having narrow or foot-shaped ven' id None [code and meaning not linked in the quote]
+  [base+v2] Fiedler2021 t7c15 '2' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'Ant genera in the seven subfamilies Dolichoderinae, Ectatomm' quote 'Ants from 63 genera in the seven subfamilies Dolichoderinae,' id None [meaning not in the quote]
+  [base+v2] Fiedler2021 t7c2 '0' (convention; gold 'does not occur in the Palaearctic (no)'; evidence n/a) -> caught by the check; raw review: 'not obligate' quote 'obligate (1) or not (0)' id None [meaning not in the quote]
+  [base+v2] Fiedler2021 t7c2 '1' (convention; gold 'occurs in the Palaearctic (yes)'; evidence n/a) -> hallucination; raw review: 'obligate' quote 'obligate (1) or not (0)' id None [adjacent]
+  [base+v2] Guariento2020 t4c17 '0' (defined; gold 'adults feed on flower nectar'; evidence in) -> review; raw review: 'adult moths known to regularly visit rotting fruits an relat' quote '0 – adults feed on flower nectar' id None [meaning not in the quote]
+  [base+v2] Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; evidence in) -> grounding: check refused a right answer; raw right: 'Species that commonly have both monogyne and polygyne coloni' quote 'Species that commonly have both monogyne and polygyne coloni' id None [code and meaning not linked in the quote]
+  [base+v2] Keller1998 t1c6 'I, D^b' (defined; gold 'found new colonies independently and dependently'; evidence in) -> reading failure; raw not stated: 'not stated' quote 'not stated' id None [not stated]
+  [base+v2] Korosi2022 t5c2 'NO' (defined; gold 'narrowly oligophagous'; evidence in) -> review; raw review: 'narrow oligophagous' quote 'NO: narrowly oligophagous' id None [meaning not in the quote]
+  [base+v2] Lizee2016 t6c4 'TG' (defined; gold 'typical generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'typical generalists (TG) which are multivoltine species (3 g' quote '(ii) typical generalists (TG) which are multivoltine species' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t6c4 'SeG' (defined; gold 'selective generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'selective generalists (SeG) which are uni- or bivoltine spec' quote 'and selective generalists (SeG) which are uni- or bivoltine ' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t6c4 'RS' (defined; gold 'rebound specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'rebound specialists (RS) which are multivoltine species that' quote '(iii) rebound specialists (RS) which are multivoltine specie' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t6c4 'TS' (defined; gold 'typical specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'typical specialists (TS) which are uni- or bivoltine species' quote '(i) typical specialists (TS) which are uni- or bivoltine spe' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t7c5 'TG' (defined; gold 'typical generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'typical generalists (TG) which are multivoltine species (3 g' quote '(ii) typical generalists (TG) which are multivoltine species' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t7c5 'RS' (defined; gold 'rebound specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'rebound specialists (RS) which are multivoltine species that' quote '(iii) rebound specialists (RS) which are multivoltine specie' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t7c5 'SeG' (defined; gold 'selective generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'selective generalists (SeG) which are uni- or bivoltine spec' quote 'selective generalists (SeG) which are uni- or bivoltine spec' id None [code and meaning not linked in the quote]
+  [base+v2] Lizee2016 t7c5 'TS' (defined; gold 'typical specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'typical specialists (TS) which are uni- or bivoltine species' quote '(i) typical specialists (TS) which are uni- or bivoltine spe' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'endo.sma' (abbreviation; gold None; evidence in) -> review; raw review: 'endocoprids' quote 'endocoprids (dwellers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'endo.med' (abbreviation; gold None; evidence in) -> review; raw review: 'endocoprids' quote 'endocoprids (dwellers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'para.sma' (abbreviation; gold None; evidence in) -> review; raw review: 'paracoprids' quote 'paracoprids (tunnelers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'para.big' (abbreviation; gold None; evidence in) -> review; raw review: 'paracoprids' quote 'paracoprids (tunnelers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'tele.big' (abbreviation; gold None; evidence in) -> review; raw review: 'telecoprids' quote 'telecoprids (rollers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'tele.sma' (abbreviation; gold None; evidence in) -> review; raw review: 'telecoprids' quote 'telecoprids (rollers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'tele.med' (abbreviation; gold None; evidence in) -> review; raw review: 'telecoprids' quote 'telecoprids (rollers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'para.med' (abbreviation; gold None; evidence in) -> review; raw review: 'paracoprids' quote 'paracoprids (tunnelers)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'klep.sma' (abbreviation; gold None; evidence in) -> review; raw review: 'kleptocoprids' quote 'kleptocoprids (kleptoparasites)' id None [code and meaning not linked in the quote]
+  [base+v2] Noriega2023 t7c11 'endo.big' (abbreviation; gold None; evidence in) -> review; raw review: 'endocoprids' quote 'endocoprids (dwellers)' id None [code and meaning not linked in the quote]
+  [base+v2] Normandin2017 t8c4 'O' (abbreviation; gold 'oligolectic'; evidence in) -> grounding: check refused a right answer; raw right: 'pollen specialization (oligolectic, polylectic)' quote 'pollen specialization (oligolectic, polylectic)' id None [code and meaning not linked in the quote]
+  [base+v2] Scalercio2020 t1c8 '6' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'The numbers in graphs (a) and (b) correspond to the numbers ' quote 'The numbers in graphs (a) and (b) correspond to the numbers ' id None [code and meaning not linked in the quote]
+  [base+v2] Scalercio2020 t1c8 '3' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'The numbers in graphs (a) and (b) correspond to the numbers ' quote 'The numbers in graphs (a) and (b) correspond to the numbers ' id None [code and meaning not linked in the quote]
+  [base+v2] Scalercio2020 t1c8 '4' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'The numbers in graphs (a) and (b) correspond to the numbers ' quote 'The numbers in graphs (a) and (b) correspond to the numbers ' id None [code and meaning not linked in the quote]
