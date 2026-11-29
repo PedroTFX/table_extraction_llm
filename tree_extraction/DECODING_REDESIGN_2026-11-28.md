@@ -143,7 +143,68 @@ route. The only parameters are the bundle's size and character budget. They are 
   the rest (mine, for you to check).
 - **Cost:** one gemma call per coded column, plus QK as today. It runs on the local PC too (one request at a time).
 
-## 7. Decisions for you
+## 7. Decisions (2026-11-29, after review)
 
-1. **A code the paper never defines:** drop the value, or write it with a flag (e.g. "G [undecoded]")?
-2. **May step 0 and step 1 run** (no model) once the remote is reachable again? It wasn't reachable on 2026-11-28.
+1. **A code the paper never defines is flagged, never dropped and never written as the value.** The row keeps:
+   - the decoded value: empty (unavailable);
+   - a status: undecoded;
+   - the original code as provenance ("G"), in its own field, not in the value field.
+2. **Steps 0 and 1 are approved** (no model). held_b stays untouched. The production decoder is neither built nor
+   switched; another model is considered only after the retrieval results and the column test with gemma.
+
+**Refinements adopted from the review:**
+- **Step 1 is measured as evidence coverage, at three levels:**
+  - per code: is the passage that pairs this code with its meaning, for this column, in the bundle? A passage that
+    merely prints the symbol does not count;
+  - per column: the share of columns with evidence for every defined code;
+  - cost: passages and characters (approximate tokens) per bundle, with the median and the high tail.
+
+  Every code whose evidence misses the bundle is listed and read by eye. A code left out by the budget is not
+  evidence that the paper never defined it.
+- **Grounding checks the pairing, not the presence of two strings.** Every mapping comes with a minimal supporting
+  quote, and the check verifies that the quote keeps the local link between this code and this meaning: its
+  enumeration marker ("1. below-ground" supports 1 = below-ground, not 2), its "=" or ":" or brackets, or its row or
+  cell. An abbreviation mapping must quote the category being abbreviated. The model still decides the relation;
+  the check only refuses a claimed relation the quote doesn't show.
+- **Three statuses, kept apart:**
+  - decoded (with its quote);
+  - **unresolved**: the passages shown did not settle it, which says nothing about the paper;
+  - **not defined in the paper**: only after the evidence search for that code has been checked, e.g. against the
+    benchmark's full-paper labels.
+- **Reporting:** by paper and by column as well as by row, so a good total can't hide one paper's legend structure
+  failing. Runtime and tokens per column are reported for the gemma step.
+
+The benchmark's gold per code is a minimal supporting quote from the paper's text with the meaning it states, or
+one of: abbreviation of a named category (quoted), convention (v18), readable as printed, not defined in the paper.
+Quotes rather than unit ids, so the gold does not depend on how the text is cut into units.
+
+**Gold written (2026-11-29):** `output/decoding_bench/gold_2026-11-29.json`, Claude's labels by eye from the paper
+files, for you to check. It covers 77 columns and 247 codes:
+
+| Status | Codes |
+|---|---|
+| defined, with a pairing quote | 164 |
+| abbreviation of a named category | 16 |
+| compound of defined codes | 2 |
+| convention (two-valued or one-hot) | 16 |
+| readable as printed | 13 |
+| not defined in the paper | 28 |
+| set aside (Chichorro2022's in-row keys) | 8 |
+
+Every quote is printed in its paper; the local check is plain text, and the remote check against the units is
+authoritative. Each quote records how it pairs code and meaning: separator, bracket, enumeration, dictionary row,
+the column's own header cell, parallel list ("0/1 (no/yes)") or sentence ("are referred as M, P").
+
+What labelling the columns showed:
+- **The GT-wording check hides printed legends.** Uemori2022's "1. below-ground2. above-ground", Wallon2024's
+  "Presence ( 1 ) or absence (0) of Iridescence" and Gathof2022's "0/1 (no/yes)" were all classed as not printed.
+- **The GT key also has artefacts.** Fiedler2021's count column, Viza2023's model-term column and Lizee2016's
+  functional groups were keyed to the GT by chance, so they are scored against the paper's meaning.
+- **Hard identity cases are frequent:**
+  - Teder2020 prints four legends in one paragraph, where M, P and L each mean two things;
+  - Tonelli2021 has four numbered lists that all start at "1.";
+  - Arnan2012 puts several numeric legends in one paragraph;
+  - Guariento2020 has one 0/1 legend per variable.
+
+Scripts: `src/v24/decode_bench.py quotes | baseline | retrieval` (no model). Not run yet: the remote was
+unreachable on 2026-11-28 and 2026-11-29.
