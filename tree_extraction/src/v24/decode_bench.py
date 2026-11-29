@@ -37,8 +37,10 @@ check). It holds the 77 GT-coded columns of the decoding key on the tuning paper
                the budget at which each column becomes complete.
              - Misses: every code whose evidence misses the bundle is listed, with why (its evidence never prints
                the code, it ranked out, or the quote fell outside the window).
-             - Two channels: codes only (the proposal); codes, then units sharing an informative header word
-               (abbreviation evidence names the category without its code).
+             - Channels (CHANNELS): codes only, as the proposal designs it; header-only units added; header words
+               used to rank (never to gate); and an abbreviation channel by letters (abbreviation evidence names
+               the category without its code). The variants after the first were added after its run, to test
+               the mechanism behind each group of misses (numeric codes crowded out; abbreviations unreachable).
 
     python decode_bench.py quotes|baseline|retrieval [papers]
 -> TREE_OUTPUT/decoding_bench/{QUOTES,BASELINE,RETRIEVAL}_<date>.txt and .json
@@ -361,6 +363,38 @@ def shown(u, res):
     return t[a:a + WINDOW + 300]
 
 
+WORD = re.compile(r"[A-Za-z][A-Za-z'’-]+")
+LISTED = re.compile(r"([A-Za-z]{6,})\s*(?:[,/;]|\bor\b|\band\b)\s*([A-Za-z]{6,})")
+CHANNELS = {
+    "codes": "units that print a code; ranked by codes next to a word, codes printed, nearness (the proposal)",
+    "codes+header": "as 'codes', then units that only share an informative word with the header",
+    "header-ranked": "units that print a code; ranked first by informative header words shared, then as 'codes'",
+    "header-ranked+abbrev": "as 'header-ranked', plus units whose words the codes abbreviate (letters only: 'poly' "
+                            "the start of 'polylectic'; two one-letter codes the initials of two listed words), "
+                            "an abbreviation counting as a code next to a word",
+}
+
+
+def abbreviated(codes, text):
+    """The codes a unit's words abbreviate (geometry of letters, nothing judged): a code whose letter parts are each
+    3+ letters, every part the start of a longer word ('poly'; 'endo.sma'); one-letter codes, two or more of them the
+    initials of words listed together ('(oligolectic, polylectic)' for O, P)."""
+    words = {w.lower() for w in WORD.findall(text)}
+    out = []
+    for code in codes:
+        parts = re.sub(r"[^A-Za-z]+", " ", code).split()
+        if parts and all(len(p) >= 3 for p in parts) and not re.fullmatch(r"[A-Z]{3,}", code):
+            if all(any(w.startswith(p.lower()) and len(w) > len(p) + 1 for w in words) for p in parts):
+                out.append(code)
+    singles = {code.upper() for code in codes if re.fullmatch(r"[A-Za-z]", code)}
+    if len(singles) >= 2:
+        for m in LISTED.finditer(text):
+            ini = {m.group(1)[0].upper(), m.group(2)[0].upper()}
+            if len(ini & singles) == 2:
+                out += [code for code in codes if code.upper() in ini and code not in out]
+    return out
+
+
 def candidates(P, k, c, codes, header, channel):
     res = {code: code_res(code) for code in codes}
     words = lc.informative(header.split(" / ")[-1] if header else "")
@@ -369,16 +403,21 @@ def candidates(P, k, c, codes, header, channel):
         if u["table"] == k and u["structure"] == "table row":
             continue                                     # a body row of the column's own table is data
         printed = [code for code, rs in res.items() if any(rx.search(u["flat"]) for rx in rs)]
-        tier = 1 if printed else 0
-        if not printed:
-            if channel != "codes+header" or not words or not (lc.informative(u["flat"]) & words):
+        abbrev = abbreviated(codes, u["flat"]) if channel == "header-ranked+abbrev" else []
+        overlap = len(lc.informative(u["flat"]) & words) if words else 0
+        if not printed and not abbrev:
+            if channel != "codes+header" or not overlap:
                 continue
         explicit = [code for code in printed if next_to_word(code, u["flat"])]
         nr = lid.near(u, P.raw, P.spans)
         near = 2 if u["table"] == k else 1 if lid.own(nr, k) else 0
-        out.append({"u": u, "printed": printed, "explicit": explicit, "near": near, "tier": tier,
-                    "text": shown(u, res)})
-    out.sort(key=lambda x: (-x["tier"], -len(x["explicit"]), -len(x["printed"]), -x["near"], x["u"]["id"]))
+        out.append({"u": u, "printed": sorted(set(printed) | set(abbrev)), "explicit": sorted(set(explicit) | set(abbrev)),
+                    "near": near, "tier": 1 if printed or abbrev else 0, "overlap": overlap, "text": shown(u, res)})
+    if channel.startswith("header-ranked"):
+        out.sort(key=lambda x: (-x["tier"], -x["overlap"], -len(x["explicit"]), -len(x["printed"]), -x["near"],
+                                x["u"]["id"]))
+    else:
+        out.sort(key=lambda x: (-x["tier"], -len(x["explicit"]), -len(x["printed"]), -x["near"], x["u"]["id"]))
     return out
 
 
@@ -419,7 +458,7 @@ def cmd_retrieval(papers):
             codes = column_codes(P, k, c, col)
             ev = {code: e["quotes"] for code, e in col["codes"].items() if e["status"] in EVIDENCE and e.get("quotes")}
             rows = {code: len(P.cells_with(k, c, code, set(col["codes"]))) for code in ev}
-            for channel in ("codes", "codes+header"):
+            for channel in CHANNELS:
                 cands = candidates(P, k, c, codes, header, channel)
                 r = {"paper": p, "column": col["column"], "channel": channel, "codes": len(codes),
                      "evidence_codes": len(ev), "candidates": len(cands), "budgets": {}, "codes_detail": {}}
@@ -462,9 +501,9 @@ def report_retrieval(recs):
     L = ["step 1: evidence coverage of the column bundles (code geometry only; no model)",
          "evidence = a unit whose shown text holds one of the code's gold quotes; set-aside codes (Chichorro's in-row "
          "keys) are counted apart", ""]
-    for channel in ("codes", "codes+header"):
+    for channel in CHANNELS:
         rs = [r for r in recs if r["channel"] == channel]
-        L.append(f"channel '{channel}':")
+        L.append(f"channel '{channel}': {CHANNELS[channel]}")
         for b in [f"{u}/{c}" for u, c in BUDGETS]:
             codes = rows_c = rows_t = n_c = 0
             cols_c = cols_t = 0
@@ -508,12 +547,17 @@ def report_retrieval(recs):
                    "the quote falls outside the unit's shown window" if not d["quote_shown"] else
                    f"ranked out (rank {d['rank']} of {r['candidates']})")
             L.append(f"  {r['paper']} {r['column']} {code!r} [{d['status']}, {d['rows']} rows]: {why}; holders {d['holders']}")
-    L += ["", "the same misses with the header-word channel added (which it recovers):"]
-    for r in (x for x in recs if x["channel"] == "codes+header"):
-        rc = next(x for x in recs if x["channel"] == "codes" and (x["paper"], x["column"]) == (r["paper"], r["column"]))
-        for code, v in r["budgets"][big]["covered"].items():
-            if v and not rc["budgets"][big]["covered"][code]:
-                L.append(f"  recovered: {r['paper']} {r['column']} {code!r}")
+    for channel in [x for x in CHANNELS if x != "codes"]:
+        for b in ("8/6000", big):
+            gain, loss = [], []
+            for r in (x for x in recs if x["channel"] == channel):
+                rc = next(x for x in recs if x["channel"] == "codes" and (x["paper"], x["column"]) == (r["paper"], r["column"]))
+                for code, v in r["budgets"][b]["covered"].items():
+                    w = rc["budgets"][b]["covered"][code]
+                    if v != w:
+                        (gain if v else loss).append(f"{r['paper']} {r['column']} {code!r} ({r['codes_detail'][code]['rows']} rows)")
+            L += ["", f"channel '{channel}' against 'codes' at {b}: recovers {len(gain)}, loses {len(loss)}"]
+            L += [f"  + {g}" for g in gain] + [f"  - {x}" for x in loss]
     L += ["", "by column (channel 'codes', largest budget: codes covered / with evidence; candidates; complete at):"]
     for r in (x for x in recs if x["channel"] == "codes"):
         cov = r["budgets"][big]["covered"]
