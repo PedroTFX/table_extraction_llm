@@ -219,7 +219,8 @@ def names_of(p, head):
     except Exception:
         return {}, {}
     names = {}
-    for t in tables:
+    for item in tables:
+        t = item[0] if isinstance(item, tuple) else item          # build_tables gives (table, ...) pairs
         for col in t.columns:
             names[(t.table_index, col.index)] = col.name
     return names, {}
