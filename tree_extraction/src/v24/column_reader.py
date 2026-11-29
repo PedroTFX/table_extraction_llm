@@ -189,21 +189,28 @@ def prompt_for(P, k, c, col, take):
 
 # --- the pairing check -----------------------------------------------------------------------------------------------
 
-def _pos_code(code, q):
-    return [(m.start(), m.end()) for rx in db.code_res(code) for m in rx.finditer(q)]
+def _pos_code(code, q, others=()):
+    """The code's printed occurrences in q, except those inside an occurrence of a longer code of the same column
+    (the 'S' of 'W/S', the 'x' of 'x2 + x')."""
+    own = [(m.start(), m.end()) for rx in db.code_res(code) for m in rx.finditer(q)]
+    longer = [(m.start(), m.end()) for o in others if len(o) > len(code) and code in o
+              for rx in db.code_res(o) for m in rx.finditer(q)]
+    return [(s, e) for s, e in own if not any(ls <= s and e <= le for ls, le in longer)]
 
 
 def _pos_text(t, q):
-    """Positions of t in q, case and whitespace forgiven (q's own characters)."""
+    """Positions of t in q at word boundaries ('opercular gill' is not found inside 'non-opercular gill'), case and
+    whitespace forgiven (q's own characters)."""
     words = re.findall(r"\S+", t)
     if not words:
         return []
-    rx = re.compile(r"\s*".join(map(re.escape, words)), re.I)
+    rx = re.compile(r"(?<![\w-])" + r"\s*".join(map(re.escape, words)) + r"(?!\w)", re.I)
     return [(m.start(), m.end()) for m in rx.finditer(q)]
 
 
-def check(a, take):
-    """-> (ok, kind or reason). The relation the answer claims must be shown by the quote's structure."""
+def check(a, take, others=()):
+    """-> (ok, kind or reason). The relation the answer claims must be shown by the quote's structure. others: the
+    column's other codes."""
     code, meaning, quote = a.get("code", ""), db.flat(a.get("meaning")), db.flat(a.get("quote"))
     if a.get("status") != "stated":
         return False, "not stated"
@@ -222,15 +229,17 @@ def check(a, take):
     for n in (3, 2):                                     # a long meaning: its first words are what the quote links
         if not pm and len(words) > n:
             pm = _pos_text(" ".join(words[:n]), quote)
-    pc = _pos_code(code, quote)
+    pc = _pos_code(code, quote, others)
     if not pm:
         return False, "meaning not in the quote"
     fwd, bwd = re.compile(rf"^{FORWARD}$"), re.compile(rf"^{BACKWARD}$")
     for cs, ce in pc:
+        forward_only = bool(re.match(r"\s*(?:[=:–—]|\.\s)", quote[ce:]))    # 'A= ...', '3. ...': its own meaning follows
         for ms, me in pm:
-            if ms >= ce and fwd.match(quote[ce:ms]):
-                return True, "adjacent"
-            if cs >= me and bwd.match(quote[me:cs]):
+            gap = quote[ce:ms]
+            if ms >= ce and fwd.match(gap) and not re.search(r"\)\s*[,;]", gap):
+                return True, "adjacent"                  # not across '), ': 'insectivores (I), terrestrial ...'
+            if not forward_only and cs >= me and bwd.match(quote[me:cs]):
                 return True, "adjacent"
     if parallel(code, meaning, quote):
         return True, "parallel"
@@ -300,13 +309,14 @@ def cmd_selftest(papers):
                 for y in codes[i + 1:]:
                     for ux, sx, tx, mx in spots[x][:2]:
                         for uy, sy, ty, my in spots[y][:2]:
-                            if ux is not uy or db.norm(mx) == db.norm(my):
-                                continue
+                            if ux is not uy or db.norm(mx) == db.norm(my) or db.norm(mx).startswith(db.norm(my))                                     or db.norm(my).startswith(db.norm(mx)):
+                                continue                  # one meaning the start of the other: a truncation, which the
+                                                          # scoring by meaning judges, not a pairing
                             span = ux["flat"][min(sx, sy):max(tx, ty)]
                             take = [{"text": ux["flat"], "u": ux}]
                             for code, mean, good in ((x, mx, True), (y, my, True), (x, my, False), (y, mx, False)):
                                 ok, why = check({"code": code, "status": "stated", "meaning": mean, "quote": span,
-                                                 "passage": "P1"}, take)
+                                                 "passage": "P1"}, take, list(col["codes"]))
                                 if good:
                                     pos_n += 1
                                     pos_ok += ok
@@ -366,7 +376,7 @@ def cmd_run(papers):
                 for code, e in col["codes"].items():
                     a = next((x for x in entries if str(x.get("code", "")).strip() == code), None) or \
                         next((x for x in entries if v1.same_form(str(x.get("code", "")), code)), None) or {}
-                    ok, why = check(a, take) if a else (False, "no answer")
+                    ok, why = check(a, take, list(col["codes"])) if a else (False, "no answer")
                     evidence = db.covered(take, e["quotes"]) if e.get("quotes") and e["status"] in DEFINED else None
                     per[code] = {"answer": {k2: db.flat(a.get(k2)) for k2 in ("status", "meaning", "passage", "quote")},
                                  "check": ok, "why": why, "evidence_in_bundle": evidence,
@@ -387,12 +397,14 @@ def cmd_run(papers):
 # --- score -----------------------------------------------------------------------------------------------------------
 
 def right_meaning(meaning, e):
-    v = db.norm(meaning)
+    """The answer covers the gold meaning (or a GT term): all its words, or at least 60% of them when the answer is a
+    shorter wording. A truncated meaning ('Spring' for 'Spring, summer and autumn') is not right."""
+    v = set(db.norm(meaning).split())
     if not v:
         return False
     for ref in [e.get("meaning")] + list(e.get("gt") or []):
-        r = db.norm(ref)
-        if r and (r == v or (len(r) >= 3 and (r in v or (len(v) >= 3 and v in r)))):
+        r = set(db.norm(ref).split())
+        if r and (r <= v or len(r & v) >= 0.6 * len(r)):
             return True
     return False
 
