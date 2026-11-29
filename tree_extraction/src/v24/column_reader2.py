@@ -119,8 +119,10 @@ def check_v2(a, take, others=()):
             if m and me + m.start(1) <= cs and ce <= me + m.end(1) and not quote[ce:me + m.end(1)].strip():
                 return True, "meaning (... code)"
             if cs >= me and re.fullmatch(r"\s+(?:[a-z]+\s+){1,4}", quote[me:cs]) \
-                    and re.match(r"\s*(?:[.;,)]|$)", quote[ce:]):
-                return True, "naming clause"
+                    and re.match(r"\s*(?:$|[;,]|\.(?:\s*$|\s+[A-Z]))", quote[ce:]):
+                return True, "naming clause"            # the code closes the clause: never '3)', '3.' + a lowercase
+                                                        # word, '=' or ':', which open the next item ('2) little
+                                                        # depth and 3) great depth')
     return False, why
 
 
