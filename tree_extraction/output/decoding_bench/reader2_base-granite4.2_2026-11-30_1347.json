@@ -1,0 +1,5073 @@
+{
+ "model": "granite4.2:8b",
+ "stamp": "base-granite4.2_2026-11-30_1347",
+ "prompt": "Below is one column of a table from a scientific paper, and passages from the same paper that print some of the column's codes.\n\nColumn: {header}\n{caption}Values in the column (with how many rows hold each): {values}\nExample rows: {examples}\n\nPassages:\n{passages}\n\nCodes to explain: {codes}\n\nFor each code, say what it means IN THIS COLUMN, using only the passages:\n- status: \"stated\" if a passage says what this code means for this column's variable, else \"not stated\"\n- meaning: the meaning copied exactly from the passage, the paper's own words (\"\" if not stated)\n- passage: the passage's id, e.g. \"P2\" (\"\" if not stated)\n- quote: the shortest piece of that passage that shows the code with its meaning, copied character for character, e.g. \"K = karst slope\", \"rocky scree (RS)\" or \"3. three broods per season\" (\"\" if not stated)\n\nA code may abbreviate a category the passage names without printing the code: for a code \"subm\" and a passage \"growth form: emergent, submerged or floating\", the meaning is \"submerged\" and the quote is \"emergent, submerged or floating\".\nAnswer \"not stated\" when the passages only mention the code, give no meaning, or give a meaning for another variable or another table's column that happens to use the same code. Never guess a meaning from general knowledge.\n\nReply with JSON only.",
+ "budget": [
+  8,
+  6000
+ ],
+ "gold": "gold_2026-11-30.json",
+ "conditions": {
+  "base-granite4.2": "header-ranked+abbrev"
+ },
+ "runs": [
+  {
+   "paper": "AmbspergTraun1991",
+   "column": "t0c4",
+   "condition": "base-granite4.2",
+   "units": 7,
+   "chars": 3259,
+   "prompt_chars": 5174,
+   "usage": {
+    "prompt_eval_count": 1423,
+    "eval_count": 222,
+    "total_duration": 10633282218
+   },
+   "seconds": 10.6,
+   "reused": false,
+   "codes": {
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood",
+      "passage": "P1",
+      "quote": "W, wood"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "soil",
+      "passage": "P1",
+      "quote": "S, soil"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "W/S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood/soil interface",
+      "passage": "P1",
+      "quote": "W/S, wood/soil interface"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "P": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p37",
+    "p22",
+    "p56",
+    "p57",
+    "p74",
+    "p84",
+    "t1r3"
+   ]
+  },
+  {
+   "paper": "AmbspergTraun1991",
+   "column": "t0c5",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4729,
+   "prompt_chars": 6707,
+   "usage": {
+    "prompt_eval_count": 1742,
+    "eval_count": 294,
+    "total_duration": 3185141951
+   },
+   "seconds": 3.2,
+   "reused": false,
+   "codes": {
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "wood",
+      "passage": "P1",
+      "quote": "W, wood"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "mound",
+      "passage": "P1",
+      "quote": "M, mound"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "H": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hypogeal",
+      "passage": "P1",
+      "quote": "H, hypogeal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "M(O)": {
+     "answer": {
+      "status": "stated",
+      "meaning": "found in mounds of other termites",
+      "passage": "P1",
+      "quote": "M(O), found in mounds of other termites"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "arboreal",
+      "passage": "P1",
+      "quote": "A, arboreal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p37",
+    "p36",
+    "p10",
+    "p45",
+    "p57",
+    "p82",
+    "p47",
+    "p56"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5987,
+   "prompt_chars": 7569,
+   "usage": {
+    "prompt_eval_count": 1990,
+    "eval_count": 213,
+    "total_duration": 2393354615
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monomorphism",
+      "passage": "P1",
+      "quote": "1, monomorphism (e.g. Linepithema humile)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 15
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "low polymorphism",
+      "passage": "P1",
+      "quote": "2, low polymorphism (e.g. Tapinoma nigerrimum)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "high polymorphism",
+      "passage": "P1",
+      "quote": "3, high polymorphism (e.g. Camponotus cruentatus)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p86",
+    "p58",
+    "p63",
+    "t0r1",
+    "t3r1"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c3",
+   "condition": "base-granite4.2",
+   "units": 7,
+   "chars": 5989,
+   "prompt_chars": 7573,
+   "usage": {
+    "prompt_eval_count": 1954,
+    "eval_count": 186,
+    "total_duration": 2131323907
+   },
+   "seconds": 2.1,
+   "reused": false,
+   "codes": {
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "tens of thousands of workers",
+      "passage": "P1",
+      "quote": "3, tens of thousands of workers"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "thousands of workers",
+      "passage": "P1",
+      "quote": "2, thousands of workers"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 10
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hundreds of workers",
+      "passage": "P1",
+      "quote": "1, hundreds of workers"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p58",
+    "p80",
+    "t1r8",
+    "p26"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t5c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5570,
+   "prompt_chars": 7153,
+   "usage": {
+    "prompt_eval_count": 1813,
+    "eval_count": 155,
+    "total_duration": 1816817988
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae within the nests during the whole year (also in winter)",
+      "passage": "P2",
+      "quote": "2, larvae in the nests during the whole year"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 22
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae within the nests from March to September (foraging activity season)",
+      "passage": "P2",
+      "quote": "1, larvae in the nests from March to September"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "p34",
+    "p93",
+    "p67",
+    "p5",
+    "p26",
+    "p18",
+    "t0r1",
+    "t0r2"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t6c1",
+   "condition": "base-granite4.2",
+   "units": 6,
+   "chars": 5992,
+   "prompt_chars": 7499,
+   "usage": {
+    "prompt_eval_count": 1857,
+    "eval_count": 184,
+    "total_duration": 2186829717
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "defence of food or territory (foraging area)",
+      "passage": "P3",
+      "quote": "7. Defence of resources: 1, none (only defence of the nest); 2, defence of food or territory (foraging area)."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 14
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "none (only defence of the nest)",
+      "passage": "P3",
+      "quote": "7. Defence of resources: 1, none (only defence of the nest); 2, defence of food or territory (foraging area)."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 16
+    }
+   },
+   "bundle": [
+    "p5",
+    "p31",
+    "p35",
+    "p93",
+    "p67",
+    "t3r5"
+   ]
+  },
+  {
+   "paper": "Arnan2012",
+   "column": "t6c3",
+   "condition": "base-granite4.2",
+   "units": 3,
+   "chars": 822,
+   "prompt_chars": 2350,
+   "usage": {
+    "prompt_eval_count": 642,
+    "eval_count": 263,
+    "total_duration": 2483194367
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "CN": {
+     "answer": {
+      "status": "stated",
+      "meaning": "continuous in spring and nocturnal in summer",
+      "passage": "P1",
+      "quote": "CN, continuous in spring and nocturnal in summer"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "DC": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal in spring and continuous or with a midday drop in summer",
+      "passage": "P1",
+      "quote": "DC, diurnal in spring and continuous or with a midday drop in summer"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "D": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal",
+      "passage": "P1",
+      "quote": "D, diurnal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "N": {
+     "answer": {
+      "status": "stated",
+      "meaning": "nocturnal",
+      "passage": "P1",
+      "quote": "N, nocturnal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p93",
+    "t5r0c5",
+    "t5r0c6"
+   ]
+  },
+  {
+   "paper": "Cao2024",
+   "column": "t7c1",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3078,
+   "prompt_chars": 4839,
+   "usage": {
+    "prompt_eval_count": 1309,
+    "eval_count": 484,
+    "total_duration": 4421752855
+   },
+   "seconds": 4.4,
+   "reused": false,
+   "codes": {
+    "M11": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 5
+    },
+    "M2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "M3": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 8
+    },
+    "M4": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 2
+    },
+    "M7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "M8": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M12": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 11
+    },
+    "M14": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M15": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "M13": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 3
+    },
+    "M1": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "t2r6",
+    "p112",
+    "p75",
+    "t5r0c7",
+    "t5r0c8",
+    "p395",
+    "p73",
+    "p363"
+   ]
+  },
+  {
+   "paper": "Cao2024",
+   "column": "t7c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3700,
+   "prompt_chars": 5329,
+   "usage": {
+    "prompt_eval_count": 1301,
+    "eval_count": 292,
+    "total_duration": 2772048540
+   },
+   "seconds": 2.8,
+   "reused": false,
+   "codes": {
+    "Prd": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Predators",
+      "passage": "P3",
+      "quote": "Predators Prd"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 8
+    },
+    "Shr": {
+     "answer": {
+      "status": "stated",
+      "meaning": "shredders",
+      "passage": "P2",
+      "quote": "shredders (Shr)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "CG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Collector-gatherers",
+      "passage": "P1",
+      "quote": "Collector-gatherers | CG"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 38
+    },
+    "CF": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Collector-filterers",
+      "passage": "P3",
+      "quote": "Collector-filterers CF"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 18
+    },
+    "Scr": {
+     "answer": {
+      "status": "stated",
+      "meaning": "scrapers",
+      "passage": "P4",
+      "quote": "Scrapers Scr"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "t2r1",
+    "p75",
+    "p201",
+    "p208",
+    "p364",
+    "p73",
+    "p363",
+    "p19"
+   ]
+  },
+  {
+   "paper": "Cappellari2022",
+   "column": "t3c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3888,
+   "prompt_chars": 5429,
+   "usage": {
+    "prompt_eval_count": 1405,
+    "eval_count": 162,
+    "total_duration": 1953611038
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "NC": {
+     "answer": {
+      "status": "stated",
+      "meaning": "non-central-place forager",
+      "passage": "P1",
+      "quote": "type of foraging range (C central-place forager, NC non-central-place forager)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 177
+    },
+    "C": {
+     "answer": {
+      "status": "stated",
+      "meaning": "central-place forager",
+      "passage": "P1",
+      "quote": "type of foraging range (C central-place forager, NC non-central-place forager)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 148
+    }
+   },
+   "bundle": [
+    "p124",
+    "p88",
+    "p43",
+    "p148",
+    "p125",
+    "p61",
+    "p76",
+    "p79"
+   ]
+  },
+  {
+   "paper": "Derhe2016",
+   "column": "t1c8",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4230,
+   "prompt_chars": 6071,
+   "usage": {
+    "prompt_eval_count": 1721,
+    "eval_count": 284,
+    "total_duration": 3098853972
+   },
+   "seconds": 3.1,
+   "reused": false,
+   "codes": {
+    "YR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "young restoration",
+      "passage": "P2",
+      "quote": "YR = young restoration"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "MR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "mid-age restoration",
+      "passage": "P2",
+      "quote": "MR = mid-age restoration"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 10
+    },
+    "OR": {
+     "answer": {
+      "status": "stated",
+      "meaning": "old restoration",
+      "passage": "P2",
+      "quote": "OR = old restoration"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "RF": {
+     "answer": {
+      "status": "stated",
+      "meaning": "rainforest",
+      "passage": "P1",
+      "quote": "RF = rainforest"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 30
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pasture",
+      "passage": "P1",
+      "quote": "P= pasture"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p150",
+    "p165",
+    "p167",
+    "p65",
+    "p92",
+    "p100",
+    "p160",
+    "p55"
+   ]
+  },
+  {
+   "paper": "Espinosa2023",
+   "column": "t7c4",
+   "condition": "base-granite4.2",
+   "units": 2,
+   "chars": 779,
+   "prompt_chars": 2210,
+   "usage": {
+    "prompt_eval_count": 588,
+    "eval_count": 139,
+    "total_duration": 1625869451
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "og": {
+     "answer": {
+      "status": "stated",
+      "meaning": "opercular gill",
+      "passage": "P1",
+      "quote": "opercular gill (og)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "nog": {
+     "answer": {
+      "status": "stated",
+      "meaning": "non-opercular gill size",
+      "passage": "P1",
+      "quote": "nog: non-opercular gill size"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 20
+    }
+   },
+   "bundle": [
+    "p131",
+    "p136"
+   ]
+  },
+  {
+   "paper": "Fiedler2021",
+   "column": "t7c15",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5997,
+   "prompt_chars": 7652,
+   "usage": {
+    "prompt_eval_count": 2234,
+    "eval_count": 282,
+    "total_duration": 2949981868
+   },
+   "seconds": 3.0,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 54
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "just 1‒3 lycaenid species",
+      "passage": "P3",
+      "quote": "Most ant genera newly recorded since 2001 are known to attend larvae of just 1‒3 lycaenid species and thus play only a very minor role."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 331
+    },
+    "5": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 22
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "just 1‒3 lycaenid species",
+      "passage": "P3",
+      "quote": "Most ant genera newly recorded since 2001 are known to attend larvae of just 1‒3 lycaenid species and thus play only a very minor role."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 40
+    }
+   },
+   "bundle": [
+    "p33",
+    "p99",
+    "p36",
+    "p37",
+    "p38",
+    "p47",
+    "p53",
+    "t6r27"
+   ]
+  },
+  {
+   "paper": "Fiedler2021",
+   "column": "t7c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3095,
+   "prompt_chars": 4608,
+   "usage": {
+    "prompt_eval_count": 1356,
+    "eval_count": 120,
+    "total_duration": 1683024604
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "not",
+      "passage": "P2",
+      "quote": "not (0)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 400
+    },
+    "1": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "obligate",
+      "passage": "P2",
+      "quote": "obligate (1)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 123
+    }
+   },
+   "bundle": [
+    "p28",
+    "p78",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4",
+    "t6r5",
+    "t6r7"
+   ]
+  },
+  {
+   "paper": "Forrest2015",
+   "column": "t4c10",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5704,
+   "prompt_chars": 7621,
+   "usage": {
+    "prompt_eval_count": 1827,
+    "eval_count": 134,
+    "total_duration": 1689956510
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "poly": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polylectic",
+      "passage": "P2",
+      "quote": "Lecty (oligolectic or polylectic)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 89
+    },
+    "oligo": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligolectic",
+      "passage": "P2",
+      "quote": "Lecty (oligolectic or polylectic)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 31
+    }
+   },
+   "bundle": [
+    "p219",
+    "p488",
+    "t1r5",
+    "p44",
+    "p194",
+    "t0r5",
+    "p23",
+    "p62"
+   ]
+  },
+  {
+   "paper": "Gathof2022",
+   "column": "t6c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4317,
+   "prompt_chars": 5861,
+   "usage": {
+    "prompt_eval_count": 1571,
+    "eval_count": 140,
+    "total_duration": 1595638704
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no/yes",
+      "passage": "P2",
+      "quote": "migratory status | 0/1 (no/yes)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 18
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no/yes",
+      "passage": "P2",
+      "quote": "migratory status | 0/1 (no/yes)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "code (meaning)",
+     "evidence_in_bundle": true,
+     "rows": 13
+    }
+   },
+   "bundle": [
+    "p69",
+    "t0r17",
+    "p39",
+    "p58",
+    "p31",
+    "p52",
+    "t5r1",
+    "t5r4"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c1",
+   "condition": "base-granite4.2",
+   "units": 1,
+   "chars": 320,
+   "prompt_chars": 1855,
+   "usage": {
+    "prompt_eval_count": 551,
+    "eval_count": 252,
+    "total_duration": 2397370752
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "SO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "solitary",
+      "passage": "P1",
+      "quote": "(SO) solitary"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 198
+    },
+    "P_E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "primitively eussocial",
+      "passage": "P1",
+      "quote": "(P_E) primitively eussocial"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 40
+    },
+    "A_E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "highly eusocial",
+      "passage": "P1",
+      "quote": "(A_E) highly eusocial"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "CL": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cleptoparasitic",
+      "passage": "P1",
+      "quote": "(CL) cleptoparasitic"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 35
+    }
+   },
+   "bundle": [
+    "p141"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4573,
+   "prompt_chars": 6213,
+   "usage": {
+    "prompt_eval_count": 1556,
+    "eval_count": 118,
+    "total_duration": 1312886519
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "ground",
+      "passage": "P2",
+      "quote": "(G) ground"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 161
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "above ground",
+      "passage": "P2",
+      "quote": "(A) above ground"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 94
+    }
+   },
+   "bundle": [
+    "p74",
+    "p141",
+    "p120",
+    "p119",
+    "p129",
+    "p48",
+    "p68",
+    "p71"
+   ]
+  },
+  {
+   "paper": "Graf2021",
+   "column": "t8c3",
+   "condition": "base-granite4.2",
+   "units": 3,
+   "chars": 2188,
+   "prompt_chars": 3736,
+   "usage": {
+    "prompt_eval_count": 1011,
+    "eval_count": 182,
+    "total_duration": 2322318235
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "GE": {
+     "answer": {
+      "status": "stated",
+      "meaning": "generalist",
+      "passage": "P1",
+      "quote": "Trophic specialization: (GE) generalist."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 195
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "specialist",
+      "passage": "P1",
+      "quote": "Trophic specialization: (S) specialist."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 59
+    },
+    "NA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "not specified",
+      "passage": "P1",
+      "quote": "(NA) not specified."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 35
+    }
+   },
+   "bundle": [
+    "p141",
+    "p46",
+    "p51"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c17",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 919,
+   "prompt_chars": 2453,
+   "usage": {
+    "prompt_eval_count": 719,
+    "eval_count": 191,
+    "total_duration": 1805298471
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adults feed on flower nectar",
+      "passage": "P1",
+      "quote": "Imago_on_non-nectar_food-sources: 0 – adults feed on flower nectar"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 378
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult moths known to regularly visit rotting fruits and related non-floral nutrient sources",
+      "passage": "P1",
+      "quote": "Imago_on_non-nectar_food-sources: 1 – adult moths known to regularly visit rotting fruits an related non-floral nutrient sources."
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 69
+    }
+   },
+   "bundle": [
+    "p186",
+    "p185",
+    "p179",
+    "p184",
+    "t1r11",
+    "t1r15",
+    "p170",
+    "p174"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c7",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1090,
+   "prompt_chars": 2605,
+   "usage": {
+    "prompt_eval_count": 780,
+    "eval_count": 164,
+    "total_duration": 1536751748
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no hibernation in larval stage recorded",
+      "passage": "P1",
+      "quote": "Hibernation_Larva: 0 – no hibernation in larval stage recorded"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 224
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hibernation in larval stage recorded",
+      "passage": "P1",
+      "quote": "Hibernation_Larva: 1 – hibernation in larval stage recorded"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 223
+    }
+   },
+   "bundle": [
+    "p176",
+    "t1r8",
+    "p180",
+    "p189",
+    "p177",
+    "p178",
+    "p179",
+    "t1r10"
+   ]
+  },
+  {
+   "paper": "Guariento2020",
+   "column": "t4c8",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1498,
+   "prompt_chars": 3017,
+   "usage": {
+    "prompt_eval_count": 845,
+    "eval_count": 146,
+    "total_duration": 1618472438
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hibernation in pupal stage recorded",
+      "passage": "P1",
+      "quote": "1 – hibernation in pupal stage recorded"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 173
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "no hibernation in pupal stage recorded",
+      "passage": "P1",
+      "quote": "0 – no hibernation in pupal stage recorded"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 274
+    }
+   },
+   "bundle": [
+    "p177",
+    "t1r9",
+    "p182",
+    "p176",
+    "p178",
+    "p179",
+    "t1r10",
+    "p109"
+   ]
+  },
+  {
+   "paper": "Heiva2013",
+   "column": "t0c1",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2828,
+   "prompt_chars": 4777,
+   "usage": {
+    "prompt_eval_count": 1260,
+    "eval_count": 270,
+    "total_duration": 3107162491
+   },
+   "seconds": 3.1,
+   "reused": false,
+   "codes": {
+    "CCS/SH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cold-climate specialists and/or shade habitats",
+      "passage": "P2",
+      "quote": "CCS/SH cold-climate specialists and/or shade habitats"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "C": {
+     "answer": {
+      "status": "stated",
+      "meaning": "cryptic",
+      "passage": "P2",
+      "quote": "C cryptic"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "GO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "generalists and/or opportunistic",
+      "passage": "P2",
+      "quote": "GO generalists and/or opportunistic"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "HCS/OH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hot climate specialists and/or open habitats",
+      "passage": "P2",
+      "quote": "HCS/OH hot climate specialists and/or open habitats"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p43",
+    "p66",
+    "p71",
+    "p33",
+    "p106",
+    "t1r0c1",
+    "t1r0c2",
+    "t1r0c3"
+   ]
+  },
+  {
+   "paper": "Keller1998",
+   "column": "t1c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2395,
+   "prompt_chars": 4006,
+   "usage": {
+    "prompt_eval_count": 1105,
+    "eval_count": 222,
+    "total_duration": 2214865714
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that are primarily monogynous",
+      "passage": "P1",
+      "quote": "M: species that are primarily monogynous."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that are primarily polygynous",
+      "passage": "P1",
+      "quote": "P: species that are primarily polygynous."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "M, P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that commonly have both monogyne and polygyne colonies",
+      "passage": "P1",
+      "quote": "Species that commonly have both monogyne and polygyne colonies are referred as M, P."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "naming clause",
+     "evidence_in_bundle": true,
+     "rows": 6
+    }
+   },
+   "bundle": [
+    "p18",
+    "p52",
+    "p31",
+    "t0r16",
+    "t0r21",
+    "t2r8",
+    "p17",
+    "t0r1"
+   ]
+  },
+  {
+   "paper": "Keller1998",
+   "column": "t1c6",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5029,
+   "prompt_chars": 6686,
+   "usage": {
+    "prompt_eval_count": 1604,
+    "eval_count": 238,
+    "total_duration": 2439510546
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "I": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that found new colonies primarily through independent colony founding",
+      "passage": "P1",
+      "quote": "I: species that found new colonies primarily through independent colony founding"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "D": {
+     "answer": {
+      "status": "stated",
+      "meaning": "species that generally use a dependent colony founding",
+      "passage": "P1",
+      "quote": "D : species that generally use a dependent colony founding"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "I, D": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "I, D^b": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p18",
+    "p35",
+    "p8",
+    "p14",
+    "p52",
+    "p58",
+    "t0r16",
+    "t2r8"
+   ]
+  },
+  {
+   "paper": "Korosi2022",
+   "column": "t5c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5280,
+   "prompt_chars": 7077,
+   "usage": {
+    "prompt_eval_count": 1967,
+    "eval_count": 362,
+    "total_duration": 3996293108
+   },
+   "seconds": 4.0,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monophagous",
+      "passage": "P1",
+      "quote": "Diet: larval diet (M: monophagous, NO: narrowly oligophagous, O: oligophagous, P: polyphagous)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligophagous",
+      "passage": "P1",
+      "quote": "Diet: larval diet (M: monophagous, NO: narrowly oligophagous, O: oligophagous, P: polyphagous)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 53
+    },
+    "NO": {
+     "answer": {
+      "status": "stated",
+      "meaning": "narrowly oligophagous",
+      "passage": "P1",
+      "quote": "Diet: larval diet (M: monophagous, NO: narrowly oligophagous, O: oligophagous, P: polyphagous)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 23
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polyphagous",
+      "passage": "P1",
+      "quote": "Diet: larval diet (M: monophagous, NO: narrowly oligophagous, O: oligophagous, P: polyphagous)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p62",
+    "p68",
+    "p109",
+    "t2r5",
+    "t1r5",
+    "p47",
+    "p84",
+    "p105"
+   ]
+  },
+  {
+   "paper": "Kratschmer2019",
+   "column": "t13c2",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3241,
+   "prompt_chars": 4861,
+   "usage": {
+    "prompt_eval_count": 1350,
+    "eval_count": 182,
+    "total_duration": 1972065675
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Ground-nesting",
+      "passage": "P1",
+      "quote": "G= Ground-nesting"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 24
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Above-ground nesting",
+      "passage": "P1",
+      "quote": "A= Above-ground nesting"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Parasitic",
+      "passage": "P1",
+      "quote": "P= Parasitic"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "t8r11",
+    "p161",
+    "p18",
+    "p36",
+    "p10",
+    "p165",
+    "t8r2",
+    "t9r2"
+   ]
+  },
+  {
+   "paper": "Lizee2016",
+   "column": "t6c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2594,
+   "prompt_chars": 4318,
+   "usage": {
+    "prompt_eval_count": 1156,
+    "eval_count": 412,
+    "total_duration": 3763771143
+   },
+   "seconds": 3.8,
+   "reused": false,
+   "codes": {
+    "TG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "SeG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "RS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p43",
+    "p77",
+    "p130",
+    "t7r1",
+    "t7r2",
+    "t7r3",
+    "t7r4",
+    "t7r5"
+   ]
+  },
+  {
+   "paper": "Lizee2016",
+   "column": "t7c5",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2655,
+   "prompt_chars": 4327,
+   "usage": {
+    "prompt_eval_count": 1194,
+    "eval_count": 412,
+    "total_duration": 4241399529
+   },
+   "seconds": 4.3,
+   "reused": false,
+   "codes": {
+    "TG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "typical generalists (TG) which are multivoltine species (3 generations or more per year) that feed on hostplants belonging to 2 or more plant families"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "RS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "rebound specialists (RS) which are multivoltine species that feed on host-plants belonging to 1 plant family only"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "SeG": {
+     "answer": {
+      "status": "stated",
+      "meaning": "uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families",
+      "passage": "P1",
+      "quote": "selective generalists (SeG) which are uni- or bivoltine species that feed on host-plants belonging to 2 or more plant families"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "uni- or bivoltine species that feed on host-plants belonging to 1 plant family only",
+      "passage": "P1",
+      "quote": "typical specialists (TS) which are uni- or bivoltine species that feed on host-plants belonging to 1 plant family only"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p43",
+    "p77",
+    "p130",
+    "t6r1",
+    "t6r2",
+    "t6r3",
+    "t6r4",
+    "t6r5"
+   ]
+  },
+  {
+   "paper": "McCune2023",
+   "column": "t0c5",
+   "condition": "base-granite4.2",
+   "units": 5,
+   "chars": 2841,
+   "prompt_chars": 4551,
+   "usage": {
+    "prompt_eval_count": 1234,
+    "eval_count": 367,
+    "total_duration": 3857775076
+   },
+   "seconds": 3.9,
+   "reused": false,
+   "codes": {
+    "I": {
+     "answer": {
+      "status": "stated",
+      "meaning": "insectivores",
+      "passage": "P1",
+      "quote": "Functional groups consist of insectivores (I), terrestrial saprophagous (TS), aquatic saprophagous (AS), or phytophagous (P) species"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "AS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "aquatic saprophagous",
+      "passage": "P1",
+      "quote": "Functional groups consist of insectivores (I), terrestrial saprophagous (TS), aquatic saprophagous (AS), or phytophagous (P) species"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 16
+    },
+    "TS": {
+     "answer": {
+      "status": "stated",
+      "meaning": "terrestrial saprophagous",
+      "passage": "P1",
+      "quote": "Functional groups consist of insectivores (I), terrestrial saprophagous (TS), aquatic saprophagous (AS), or phytophagous (P) species"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 14
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "phytophagous",
+      "passage": "P1",
+      "quote": "Functional groups consist of insectivores (I), terrestrial saprophagous (TS), aquatic saprophagous (AS), or phytophagous (P) species"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p96",
+    "p90",
+    "p122",
+    "p88",
+    "p42"
+   ]
+  },
+  {
+   "paper": "Noriega2023",
+   "column": "t7c11",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1537,
+   "prompt_chars": 3399,
+   "usage": {
+    "prompt_eval_count": 1122,
+    "eval_count": 438,
+    "total_duration": 4168386506
+   },
+   "seconds": 4.2,
+   "reused": false,
+   "codes": {
+    "endo.sma": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 99
+    },
+    "endo.med": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "para.sma": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 96
+    },
+    "para.big": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 29
+    },
+    "tele.big": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 7
+    },
+    "tele.sma": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "tele.med": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "para.med": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 32
+    },
+    "klep.sma": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "endo.big": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p77",
+    "t8r1005",
+    "t8r1006",
+    "t8r1007",
+    "t8r1008",
+    "t8r1009",
+    "t8r1010",
+    "t8r1011"
+   ]
+  },
+  {
+   "paper": "Normandin2017",
+   "column": "t8c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4589,
+   "prompt_chars": 6205,
+   "usage": {
+    "prompt_eval_count": 1939,
+    "eval_count": 97,
+    "total_duration": 1513853760
+   },
+   "seconds": 1.5,
+   "reused": false,
+   "codes": {
+    "P": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 34
+    },
+    "O": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p84",
+    "p45",
+    "p92",
+    "p93",
+    "p99",
+    "t0r15",
+    "t7r1",
+    "t7r2"
+   ]
+  },
+  {
+   "paper": "Scalercio2020",
+   "column": "t1c8",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4438,
+   "prompt_chars": 6057,
+   "usage": {
+    "prompt_eval_count": 1491,
+    "eval_count": 263,
+    "total_duration": 2637210907
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "6": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 18
+    },
+    "3": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 10
+    },
+    "4": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 17
+    },
+    "5": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 20
+    },
+    "2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 6
+    },
+    "7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 2
+    }
+   },
+   "bundle": [
+    "p46",
+    "p129",
+    "p144",
+    "p8",
+    "p154",
+    "p23",
+    "p89",
+    "p50"
+   ]
+  },
+  {
+   "paper": "Schirmel2012",
+   "column": "t1c8",
+   "condition": "base-granite4.2",
+   "units": 0,
+   "chars": 0,
+   "prompt_chars": 1552,
+   "usage": {
+    "prompt_eval_count": 437,
+    "eval_count": 57,
+    "total_duration": 665549445
+   },
+   "seconds": 0.7,
+   "reused": false,
+   "codes": {
+    "collembola": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 9
+    }
+   },
+   "bundle": []
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t13c8",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 613,
+   "prompt_chars": 2209,
+   "usage": {
+    "prompt_eval_count": 736,
+    "eval_count": 138,
+    "total_duration": 1629842327
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "U": {
+     "answer": {
+      "status": "stated",
+      "meaning": "univoltine",
+      "passage": "P1",
+      "quote": "U: univoltine"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "bivoltine/ multivoltine",
+      "passage": "P1",
+      "quote": "M: bivoltine/ multivoltine"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 7
+    }
+   },
+   "bundle": [
+    "p157",
+    "p153",
+    "t8r25",
+    "t8r26",
+    "t8r27",
+    "t10r30",
+    "t10r31",
+    "t10r32"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t15c10",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3004,
+   "prompt_chars": 4623,
+   "usage": {
+    "prompt_eval_count": 1209,
+    "eval_count": 247,
+    "total_duration": 2553781947
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "F": {
+     "answer": {
+      "status": "stated",
+      "meaning": "facultative (occasionally found in wetlands for water or food)",
+      "passage": "P1",
+      "quote": "F: facultative (occasionally found in wetlands for water or food)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "obligate (specialist found exclusively in wetlands)",
+      "passage": "P1",
+      "quote": "O: obligate (specialist found exclusively in wetlands)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system)",
+      "passage": "P1",
+      "quote": "A: amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p159",
+    "p46",
+    "p44",
+    "p29",
+    "p53",
+    "p73",
+    "p92",
+    "p107"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t15c3",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1799,
+   "prompt_chars": 3412,
+   "usage": {
+    "prompt_eval_count": 1009,
+    "eval_count": 162,
+    "total_duration": 2370196610
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Generalist",
+      "passage": "P2",
+      "quote": "Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, animal or substrate, G"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "S": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Specialist",
+      "passage": "P2",
+      "quote": "Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, animal or substrate, G"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "p35",
+    "p152",
+    "p58",
+    "t7r3",
+    "t8r1",
+    "t8r2",
+    "t8r3",
+    "t8r4"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t17c1",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 740,
+   "prompt_chars": 2403,
+   "usage": {
+    "prompt_eval_count": 777,
+    "eval_count": 180,
+    "total_duration": 2194631529
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "SA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "saprophage",
+      "passage": "P2",
+      "quote": "SA: saprophage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "PA": {
+     "answer": {
+      "status": "stated",
+      "meaning": "parasite/parasitoid",
+      "passage": "P2",
+      "quote": "PA: parasite/parasitoid"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "PH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "phytophage",
+      "passage": "P2",
+      "quote": "PH : phytophage"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p105",
+    "p150",
+    "t17r0c1",
+    "t7r2",
+    "t7r3",
+    "t7r7",
+    "t7r9",
+    "t7r10"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t8c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2052,
+   "prompt_chars": 3633,
+   "usage": {
+    "prompt_eval_count": 1118,
+    "eval_count": 171,
+    "total_duration": 1997882766
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "lentic",
+      "passage": "P2",
+      "quote": "L: lentic"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "T": {
+     "answer": {
+      "status": "stated",
+      "meaning": "terrestrial",
+      "passage": "P2",
+      "quote": "T: terrestrial"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 6
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "moist",
+      "passage": "P2",
+      "quote": "M: moist"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p107",
+    "p153",
+    "p40",
+    "p157",
+    "p158",
+    "t11r15",
+    "t11r22",
+    "t12r6"
+   ]
+  },
+  {
+   "paper": "Taillefer2018",
+   "column": "t8c9",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2863,
+   "prompt_chars": 4454,
+   "usage": {
+    "prompt_eval_count": 1317,
+    "eval_count": 230,
+    "total_duration": 2567805368
+   },
+   "seconds": 2.6,
+   "reused": false,
+   "codes": {
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adults",
+      "passage": "P3",
+      "quote": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larvae",
+      "passage": "P3",
+      "quote": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pupae",
+      "passage": "P3",
+      "quote": "Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults."
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "p55",
+    "p107",
+    "p158",
+    "p29",
+    "p53",
+    "p73",
+    "p92",
+    "p110"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c6",
+   "condition": "base-granite4.2",
+   "units": 6,
+   "chars": 5859,
+   "prompt_chars": 7449,
+   "usage": {
+    "prompt_eval_count": 2075,
+    "eval_count": 410,
+    "total_duration": 4119588223
+   },
+   "seconds": 4.2,
+   "reused": false,
+   "codes": {
+    "E": {
+     "answer": {
+      "status": "stated",
+      "meaning": "egg",
+      "passage": "P1",
+      "quote": "overwintering stage: E = egg"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 125
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "pupa",
+      "passage": "P1",
+      "quote": "overwintering stage: P = pupa"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 273
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "larva",
+      "passage": "P1",
+      "quote": "overwintering stage: L = larva"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 276
+    },
+    "A": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult",
+      "passage": "P1",
+      "quote": "overwintering stage: A = adult"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 27
+    },
+    "LP": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "EL": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 1
+    },
+    "AP": {
+     "answer": {
+      "status": "stated",
+      "meaning": "adult within pupal case (classified as adult overwinterers in the analysis)",
+      "passage": "P1",
+      "quote": "overwintering stage: AP = adult within pupal case (classified as adult overwinterers in the analysis)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": true,
+     "rows": 28
+    }
+   },
+   "bundle": [
+    "p103",
+    "p34",
+    "p56",
+    "p45",
+    "p80",
+    "p98"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c7",
+   "condition": "base-granite4.2",
+   "units": 4,
+   "chars": 4890,
+   "prompt_chars": 6412,
+   "usage": {
+    "prompt_eval_count": 1948,
+    "eval_count": 354,
+    "total_duration": 3576545315
+   },
+   "seconds": 3.6,
+   "reused": false,
+   "codes": {
+    "F": {
+     "answer": {
+      "status": "stated",
+      "meaning": "forbs",
+      "passage": "P1",
+      "quote": "F = forbs"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 300
+    },
+    "G": {
+     "answer": {
+      "status": "stated",
+      "meaning": "grasses (endophagous grass-feeders are indicated by G(i))",
+      "passage": "P1",
+      "quote": "G = grasses (endophagous grass-feeders are indicated by G(i))"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 57
+    },
+    "W": {
+     "answer": {
+      "status": "stated",
+      "meaning": "woody plants (species feeding exclusively on coniferous trees are indicated by W(c))",
+      "passage": "P1",
+      "quote": "W = woody plants (species feeding exclusively on coniferous trees are indicated by W(c))"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 220
+    },
+    "WH": {
+     "answer": {
+      "status": "stated",
+      "meaning": "woody + herbaceous plants",
+      "passage": "P1",
+      "quote": "WH = woody + herbaceous plants"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 94
+    },
+    "L": {
+     "answer": {
+      "status": "stated",
+      "meaning": "lichens",
+      "passage": "P1",
+      "quote": "L = lichens"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 20
+    }
+   },
+   "bundle": [
+    "p103",
+    "p82",
+    "p93",
+    "p98"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c8",
+   "condition": "base-granite4.2",
+   "units": 7,
+   "chars": 5947,
+   "prompt_chars": 7486,
+   "usage": {
+    "prompt_eval_count": 2221,
+    "eval_count": 229,
+    "total_duration": 3186179246
+   },
+   "seconds": 3.2,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "monophagous",
+      "passage": "P1",
+      "quote": "larval diet breadth: M = monophagous"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 130
+    },
+    "O": {
+     "answer": {
+      "status": "stated",
+      "meaning": "oligophagous",
+      "passage": "P1",
+      "quote": "larval diet breadth: M = monophagous, O = oligophagous, P = polyphagous"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 260
+    },
+    "P": {
+     "answer": {
+      "status": "stated",
+      "meaning": "polyphagous",
+      "passage": "P1",
+      "quote": "larval diet breadth: M = monophagous, O = oligophagous, P = polyphagous"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 326
+    }
+   },
+   "bundle": [
+    "p103",
+    "p63",
+    "p82",
+    "p93",
+    "p30",
+    "p97",
+    "p86"
+   ]
+  },
+  {
+   "paper": "Teder2020",
+   "column": "t6c9",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5039,
+   "prompt_chars": 6568,
+   "usage": {
+    "prompt_eval_count": 1663,
+    "eval_count": 150,
+    "total_duration": 1866537878
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "U": {
+     "answer": {
+      "status": "stated",
+      "meaning": "univoltine",
+      "passage": "P1",
+      "quote": "voltinism: U = univoltine, M = multivoltine"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 344
+    },
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "multivoltine",
+      "passage": "P1",
+      "quote": "voltinism: U = univoltine, M = multivoltine"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 387
+    }
+   },
+   "bundle": [
+    "p103",
+    "p12",
+    "p48",
+    "p71",
+    "p93",
+    "p47",
+    "p54",
+    "p69"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c11",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2428,
+   "prompt_chars": 4097,
+   "usage": {
+    "prompt_eval_count": 1177,
+    "eval_count": 118,
+    "total_duration": 1307044279
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "developed",
+      "passage": "P6",
+      "quote": "2) developed"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 41
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "underdeveloped",
+      "passage": "P6",
+      "quote": "1) underdeveloped"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "t7r0c11",
+    "t7r0c15",
+    "t7r0c16",
+    "t7r0c17",
+    "p75",
+    "p134",
+    "p139",
+    "p152"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c13",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2996,
+   "prompt_chars": 4699,
+   "usage": {
+    "prompt_eval_count": 1227,
+    "eval_count": 441,
+    "total_duration": 4648545523
+   },
+   "seconds": 4.7,
+   "reused": false,
+   "codes": {
+    "11": {
+     "answer": {
+      "status": "stated",
+      "meaning": "No-nest building: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.)",
+      "passage": "P1",
+      "quote": "11. No-nest building: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 33
+    },
+    "8": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass",
+      "passage": "P3",
+      "quote": "8 (Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "code (meaning)",
+     "evidence_in_bundle": false,
+     "rows": 5
+    },
+    "5": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Paracoprid with large body size",
+      "passage": "P8",
+      "quote": "5 (Paracoprid with large body size)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "code (meaning)",
+     "evidence_in_bundle": false,
+     "rows": 5
+    },
+    "7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 13
+    },
+    "10": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Telecoprid medium-little sized",
+      "passage": "P7",
+      "quote": "2 (Telecoprid medium-little sized)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "code (meaning)",
+     "evidence_in_bundle": false,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p162",
+    "p157",
+    "t5r19",
+    "p152",
+    "p154",
+    "p56",
+    "t5r17",
+    "t5r18"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c14",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2226,
+   "prompt_chars": 3947,
+   "usage": {
+    "prompt_eval_count": 1054,
+    "eval_count": 307,
+    "total_duration": 2997608358
+   },
+   "seconds": 3.0,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "within excrement",
+      "passage": "P2",
+      "quote": "0=within excrement"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": false,
+     "rows": 34
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "dung soil interphase",
+      "passage": "P2",
+      "quote": "1=dung soil interphase"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "great depth",
+      "passage": "P4",
+      "quote": "3) great depth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 4
+    },
+    "5": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 17
+    },
+    "9": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    },
+    "7": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 1
+    }
+   },
+   "bundle": [
+    "p152",
+    "t7r0c15",
+    "t7r0c16",
+    "p154",
+    "p156",
+    "p153",
+    "p157",
+    "p162"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c15",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3820,
+   "prompt_chars": 5557,
+   "usage": {
+    "prompt_eval_count": 1538,
+    "eval_count": 235,
+    "total_duration": 2514373112
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "within excrement",
+      "passage": "P2",
+      "quote": "0) within excrement"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 33
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "dungsoil interphase",
+      "passage": "P2",
+      "quote": "1) dungsoil interphase"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "great depth",
+      "passage": "P2",
+      "quote": "3) great depth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "little depth",
+      "passage": "P2",
+      "quote": "2) little depth"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 8
+    }
+   },
+   "bundle": [
+    "t7r0c15",
+    "p154",
+    "p153",
+    "p56",
+    "t5r13",
+    "t7r0c16",
+    "p152",
+    "p159"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c17",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2034,
+   "prompt_chars": 3678,
+   "usage": {
+    "prompt_eval_count": 1118,
+    "eval_count": 161,
+    "total_duration": 1905360238
+   },
+   "seconds": 1.9,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "diurnal",
+      "passage": "P2",
+      "quote": "we categorized the species as either 1) diurnal or 2) crepuscular/nocturnal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 49
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "crepuscular/nocturnal",
+      "passage": "P2",
+      "quote": "we categorized the species as either 1) diurnal or 2) crepuscular/nocturnal"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "t7r0c17",
+    "p162",
+    "t7r0c11",
+    "t7r0c15",
+    "t7r0c16",
+    "p75",
+    "p134",
+    "p139"
+   ]
+  },
+  {
+   "paper": "Tonelli2021",
+   "column": "t7c18",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2914,
+   "prompt_chars": 4616,
+   "usage": {
+    "prompt_eval_count": 1368,
+    "eval_count": 461,
+    "total_duration": 4371011536
+   },
+   "seconds": 4.4,
+   "reused": false,
+   "codes": {
+    "7": {
+     "answer": {
+      "status": "stated",
+      "meaning": "higher in cow dung",
+      "passage": "P2",
+      "quote": "the phenology of species actives throughout the year was higher in cow dung"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Winter and spring",
+      "passage": "P6",
+      "quote": "2. Winter and spring"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Autumn, winter and spring",
+      "passage": "P6",
+      "quote": "1. Autumn, winter and spring"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 9
+    },
+    "5": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Spring and summer",
+      "passage": "P6",
+      "quote": "5. Spring and summer"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 20
+    },
+    "14": {
+     "answer": {
+      "status": "stated",
+      "meaning": "All year",
+      "passage": "P6",
+      "quote": "14. All year"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Spring",
+      "passage": "P6",
+      "quote": "3. Spring"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "8": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Summer and autumn",
+      "passage": "P6",
+      "quote": "8. Summer and autumn"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    },
+    "11": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Autumn",
+      "passage": "P6",
+      "quote": "11. Autumn"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p164",
+    "p57",
+    "t5r21",
+    "t5r22",
+    "t5r23",
+    "p165",
+    "p152",
+    "p159"
+   ]
+  },
+  {
+   "paper": "Uemori2021",
+   "column": "t10c6",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3220,
+   "prompt_chars": 4920,
+   "usage": {
+    "prompt_eval_count": 1325,
+    "eval_count": 225,
+    "total_duration": 2430401428
+   },
+   "seconds": 2.4,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "herbivores (pollinator bees)",
+      "passage": "P1",
+      "quote": "herbivores (pollinator bees)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 24
+    },
+    "2.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "primary predators (predators and parasitoids of herbivores)",
+      "passage": "P1",
+      "quote": "primary predators (predators and parasitoids of herbivores)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 43
+    },
+    "3.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "secondary predators (predators and parasitoids of predators)",
+      "passage": "P1",
+      "quote": "secondary predators (predators and parasitoids of predators)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 40
+    }
+   },
+   "bundle": [
+    "p54",
+    "p97",
+    "p98",
+    "t13r6",
+    "t13r12",
+    "p35",
+    "p55",
+    "p9"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c1",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5319,
+   "prompt_chars": 6977,
+   "usage": {
+    "prompt_eval_count": 1724,
+    "eval_count": 177,
+    "total_duration": 2160235908
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "primary predators",
+      "passage": "P1",
+      "quote": "primary predators feeding on"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 15
+    },
+    "3": {
+     "answer": {
+      "status": "stated",
+      "meaning": "hyper predators",
+      "passage": "P1",
+      "quote": "hyper predators feeding"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 25
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "herbivorous",
+      "passage": "P4",
+      "quote": "pollinator bees (rank 1)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 22
+    }
+   },
+   "bundle": [
+    "p63",
+    "p80",
+    "t1r1",
+    "p57",
+    "p98",
+    "p97",
+    "p73",
+    "p65"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c5",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5323,
+   "prompt_chars": 6940,
+   "usage": {
+    "prompt_eval_count": 1723,
+    "eval_count": 124,
+    "total_duration": 1767526809
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "below-ground",
+      "passage": "P2",
+      "quote": "1. below-ground"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 45
+    },
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "above-ground",
+      "passage": "P2",
+      "quote": "2. above-ground"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 17
+    }
+   },
+   "bundle": [
+    "p57",
+    "t1r5",
+    "p63",
+    "p97",
+    "p64",
+    "p8",
+    "p65",
+    "p80"
+   ]
+  },
+  {
+   "paper": "Uemori2022",
+   "column": "t3c6",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3980,
+   "prompt_chars": 5606,
+   "usage": {
+    "prompt_eval_count": 1403,
+    "eval_count": 236,
+    "total_duration": 2503142075
+   },
+   "seconds": 2.5,
+   "reused": false,
+   "codes": {
+    "2": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2)",
+      "passage": "P3",
+      "quote": "Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 50
+    },
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1)",
+      "passage": "P3",
+      "quote": "Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": true,
+     "rows": 12
+    }
+   },
+   "bundle": [
+    "p80",
+    "p57",
+    "p64",
+    "t1r6",
+    "p97",
+    "p8",
+    "p65",
+    "t1r1"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c10",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4511,
+   "prompt_chars": 6082,
+   "usage": {
+    "prompt_eval_count": 2043,
+    "eval_count": 97,
+    "total_duration": 1551846413
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 37
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 24
+    }
+   },
+   "bundle": [
+    "t16r18",
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c11",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4518,
+   "prompt_chars": 6089,
+   "usage": {
+    "prompt_eval_count": 2045,
+    "eval_count": 97,
+    "total_duration": 1357385509
+   },
+   "seconds": 1.4,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 23
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 38
+    }
+   },
+   "bundle": [
+    "t16r22",
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c14",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5832,
+   "prompt_chars": 7472,
+   "usage": {
+    "prompt_eval_count": 1918,
+    "eval_count": 200,
+    "total_duration": 2284335040
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 0 to 4 years ago",
+      "passage": "P3",
+      "quote": "category 1—fire occurred 0 to 4 years ago"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": false,
+     "rows": 38
+    },
+    "3.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "fire occurred 15 to 41 years ago",
+      "passage": "P3",
+      "quote": "category 3—fire occurred 15 to 41 years ago"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": false,
+     "rows": 13
+    },
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p123",
+    "p72",
+    "t8r19",
+    "t8r23"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c7",
+   "condition": "base-granite4.2",
+   "units": 6,
+   "chars": 187,
+   "prompt_chars": 1740,
+   "usage": {
+    "prompt_eval_count": 533,
+    "eval_count": 134,
+    "total_duration": 1334599634
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "NSD": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Non-strictly diurnal",
+      "passage": "P1",
+      "quote": "Non-strictly diurnal (NSD)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 41
+    },
+    "SD": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Strictly diurnal",
+      "passage": "P2",
+      "quote": "Strictly diurnal (SD)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 19
+    }
+   },
+   "bundle": [
+    "t16r13",
+    "t16r14",
+    "t24r16",
+    "t6r0c40",
+    "t6r0c41",
+    "t18r8"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c8",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5832,
+   "prompt_chars": 7512,
+   "usage": {
+    "prompt_eval_count": 1934,
+    "eval_count": 139,
+    "total_duration": 1778768349
+   },
+   "seconds": 1.8,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 14
+    },
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 28
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 18
+    }
+   },
+   "bundle": [
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p123",
+    "p72",
+    "t8r19",
+    "t8r23"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t11c9",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4509,
+   "prompt_chars": 6079,
+   "usage": {
+    "prompt_eval_count": 2043,
+    "eval_count": 97,
+    "total_duration": 1342873063
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 45
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 16
+    }
+   },
+   "bundle": [
+    "t16r20",
+    "p40",
+    "p60",
+    "p123",
+    "t1r52",
+    "t6r1",
+    "t6r2",
+    "t6r3"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c4",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5652,
+   "prompt_chars": 7284,
+   "usage": {
+    "prompt_eval_count": 1797,
+    "eval_count": 199,
+    "total_duration": 2229311543
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Ground",
+      "passage": "P6",
+      "quote": "(0) Ground"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 25
+    },
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 2
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 1
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 9
+    }
+   },
+   "bundle": [
+    "p80",
+    "t16r7",
+    "p40",
+    "p38",
+    "t16r1",
+    "t17r1",
+    "p23",
+    "t11r6"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c5",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 3429,
+   "prompt_chars": 5075,
+   "usage": {
+    "prompt_eval_count": 1411,
+    "eval_count": 181,
+    "total_duration": 1982599923
+   },
+   "seconds": 2.0,
+   "reused": false,
+   "codes": {
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 12
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 12
+    },
+    "3.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 3
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "t17r5",
+    "t16r5",
+    "p40",
+    "p60",
+    "p123",
+    "t11r6",
+    "t11r7",
+    "t11r9"
+   ]
+  },
+  {
+   "paper": "Vidal2023",
+   "column": "t12c6",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5919,
+   "prompt_chars": 7522,
+   "usage": {
+    "prompt_eval_count": 1908,
+    "eval_count": 97,
+    "total_duration": 1254739394
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "2.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": false,
+     "rows": 23
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "t17r12",
+    "p40",
+    "p46",
+    "p60",
+    "p70",
+    "p72",
+    "p123",
+    "t11r12"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t5c4",
+   "condition": "base-granite4.2",
+   "units": 3,
+   "chars": 1097,
+   "prompt_chars": 2533,
+   "usage": {
+    "prompt_eval_count": 636,
+    "eval_count": 129,
+    "total_duration": 1734398475
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "x2 + x": {
+     "answer": {
+      "status": "stated",
+      "meaning": "quadratic regression",
+      "passage": "P2",
+      "quote": "x2 + x =: quadratic regression"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 52
+    },
+    "x": {
+     "answer": {
+      "status": "stated",
+      "meaning": "linear regression",
+      "passage": "P2",
+      "quote": "x =: linear regression"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 15
+    }
+   },
+   "bundle": [
+    "p66",
+    "t5r87",
+    "p164"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t7c34",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5577,
+   "prompt_chars": 7164,
+   "usage": {
+    "prompt_eval_count": 1918,
+    "eval_count": 97,
+    "total_duration": 1614849917
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 65
+    },
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 19
+    }
+   },
+   "bundle": [
+    "p7",
+    "p55",
+    "p17",
+    "p35",
+    "p47",
+    "p149",
+    "p67",
+    "p70"
+   ]
+  },
+  {
+   "paper": "Viza2023",
+   "column": "t7c7",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5577,
+   "prompt_chars": 7158,
+   "usage": {
+    "prompt_eval_count": 1916,
+    "eval_count": 97,
+    "total_duration": 1599950248
+   },
+   "seconds": 1.6,
+   "reused": false,
+   "codes": {
+    "0.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 34
+    },
+    "1.0": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 50
+    }
+   },
+   "bundle": [
+    "p7",
+    "p55",
+    "p17",
+    "p35",
+    "p47",
+    "p149",
+    "p67",
+    "p70"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t24c14",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 5133,
+   "prompt_chars": 6666,
+   "usage": {
+    "prompt_eval_count": 1775,
+    "eval_count": 132,
+    "total_duration": 1678620565
+   },
+   "seconds": 1.7,
+   "reused": false,
+   "codes": {
+    "Hdisp": {
+     "answer": {
+      "status": "stated",
+      "meaning": "high dispersal ability",
+      "passage": "P1",
+      "quote": "Hdisp: high dispersal ability"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 13
+    },
+    "Ldisp": {
+     "answer": {
+      "status": "stated",
+      "meaning": "low dispersal ability",
+      "passage": "P1",
+      "quote": "Ldisp: low dispersal ability"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 3
+    }
+   },
+   "bundle": [
+    "p93",
+    "p190",
+    "p199",
+    "t1r2",
+    "p220",
+    "p229",
+    "t6r13",
+    "t6r17"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c10",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 2477,
+   "prompt_chars": 3987,
+   "usage": {
+    "prompt_eval_count": 1170,
+    "eval_count": 93,
+    "total_duration": 1230913326
+   },
+   "seconds": 1.2,
+   "reused": false,
+   "codes": {
+    "CC": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 17
+    },
+    "PS": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 14
+    }
+   },
+   "bundle": [
+    "p190",
+    "p199",
+    "t28r0c10",
+    "p15",
+    "t25r5",
+    "t25r6",
+    "t25r7",
+    "t25r8"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c11",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3202,
+   "usage": {
+    "prompt_eval_count": 1095,
+    "eval_count": 172,
+    "total_duration": 2212597744
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Presence (1) or absence (0) of Iridescence and Cuticle color",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": null,
+     "rows": 21
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Absence (0) of Iridescence and Cuticle color",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 10
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t28c5",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3202,
+   "usage": {
+    "prompt_eval_count": 1095,
+    "eval_count": 152,
+    "total_duration": 2208621833
+   },
+   "seconds": 2.2,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "1",
+      "passage": "P2",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": null,
+     "rows": 20
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "0",
+      "passage": "P2",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "quote not printed in the passage",
+     "evidence_in_bundle": null,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t35c14",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 1681,
+   "prompt_chars": 3201,
+   "usage": {
+    "prompt_eval_count": 1095,
+    "eval_count": 166,
+    "total_duration": 2342176458
+   },
+   "seconds": 2.3,
+   "reused": false,
+   "codes": {
+    "1": {
+     "answer": {
+      "status": "stated",
+      "meaning": "Presence (1) or absence (0) of Iridescence and Cuticle color",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "meaning not in the quote",
+     "evidence_in_bundle": true,
+     "rows": 2
+    },
+    "0": {
+     "answer": {
+      "status": "stated",
+      "meaning": "absence",
+      "passage": "P1",
+      "quote": "Presence ( 1 ) or absence (0) of Iridescence and Cuticle color"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 11
+    }
+   },
+   "bundle": [
+    "p253",
+    "t24r1",
+    "t24r4",
+    "t24r5",
+    "t24r6",
+    "t24r10",
+    "t24r11",
+    "t24r13"
+   ]
+  },
+  {
+   "paper": "Wallon2024",
+   "column": "t35c15",
+   "condition": "base-granite4.2",
+   "units": 8,
+   "chars": 4555,
+   "prompt_chars": 6121,
+   "usage": {
+    "prompt_eval_count": 1503,
+    "eval_count": 70,
+    "total_duration": 1328848050
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "ReddishBrown": {
+     "answer": {
+      "status": "stated",
+      "meaning": "reddish brown",
+      "passage": "P2",
+      "quote": "ReddishBrown"
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "code and meaning not linked in the quote",
+     "evidence_in_bundle": null,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "t35r0c15",
+    "t30r1",
+    "p97",
+    "p127",
+    "p154",
+    "p220",
+    "p229",
+    "t1r4"
+   ]
+  },
+  {
+   "paper": "Wang2021",
+   "column": "t1c4",
+   "condition": "base-granite4.2",
+   "units": 2,
+   "chars": 1719,
+   "prompt_chars": 3162,
+   "usage": {
+    "prompt_eval_count": 825,
+    "eval_count": 93,
+    "total_duration": 1320970279
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "C": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 11
+    },
+    "O": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": true,
+     "rows": 5
+    }
+   },
+   "bundle": [
+    "p39",
+    "p117"
+   ]
+  },
+  {
+   "paper": "Wang2021",
+   "column": "t1c5",
+   "condition": "base-granite4.2",
+   "units": 2,
+   "chars": 1398,
+   "prompt_chars": 2845,
+   "usage": {
+    "prompt_eval_count": 762,
+    "eval_count": 144,
+    "total_duration": 1324561788
+   },
+   "seconds": 1.3,
+   "reused": false,
+   "codes": {
+    "M": {
+     "answer": {
+      "status": "stated",
+      "meaning": "macropterous",
+      "passage": "P1",
+      "quote": "macropterous (M) and brachypterous (B)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 12
+    },
+    "B": {
+     "answer": {
+      "status": "stated",
+      "meaning": "brachypterous",
+      "passage": "P1",
+      "quote": "macropterous (M) and brachypterous (B)"
+     },
+     "check": true,
+     "pairing_ok": true,
+     "why": "adjacent",
+     "evidence_in_bundle": true,
+     "rows": 4
+    }
+   },
+   "bundle": [
+    "p117",
+    "p50"
+   ]
+  },
+  {
+   "paper": "Wijas2021",
+   "column": "t12c2",
+   "condition": "base-granite4.2",
+   "units": 0,
+   "chars": 0,
+   "prompt_chars": 1810,
+   "usage": {
+    "prompt_eval_count": 525,
+    "eval_count": 54,
+    "total_duration": 572686527
+   },
+   "seconds": 0.6,
+   "reused": false,
+   "codes": {
+    "NA": {
+     "answer": {
+      "status": "not stated",
+      "meaning": "",
+      "passage": "",
+      "quote": ""
+     },
+     "check": false,
+     "pairing_ok": false,
+     "why": "not stated",
+     "evidence_in_bundle": null,
+     "rows": 153
+    }
+   },
+   "bundle": []
+  }
+ ]
+}
