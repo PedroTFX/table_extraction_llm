@@ -49,6 +49,8 @@ Reported apart:
     python column_reader3.py rescore-base <base run.json> check v3 on the base run's combined answers
     python column_reader3.py run [papers]                 gemma, variant C -> reader2_C_<stamp>.json
     python column_reader3.py score <run.json>             (column_reader2's scoring, criteria unchanged)
+    python column_reader3.py reader <base|C> <model> [papers]  a prompt with check v3 on any model (2026-11-30)
+    python column_reader3.py regold <run.json> <tag>      an earlier run scored on the current gold (db.GOLD)
 """
 from __future__ import annotations
 
@@ -438,17 +440,56 @@ def cmd_rescore_base(base_file):
 
 # --- run C -----------------------------------------------------------------------------------------------------------
 
-def prompt_for(P, k, c, col, take):
+PROMPTS = {"C": PROMPT_C, "base": cr.PROMPT}
+
+
+def prompt_for(P, k, c, col, take, variant="C"):
     cnt = collections.Counter(P.body(k, c))
     values = ", ".join(f"{v[:30]} ({n})" for v, n in cnt.most_common(20))
     cap = cr.caption_of(P, k)
     passages = "\n".join(f"P{i} ({cr.where(x['u'])}): {x['text']}" for i, x in enumerate(take, 1))
-    return PROMPT_C.format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
-                           values=values, examples=cr.examples(P, k, c), passages=passages or "(none)",
-                           codes=", ".join(f'"{code}"' for code in col["codes"]))
+    return PROMPTS[variant].format(header=P.header(k, c) or "(no header printed)",
+                                   caption=f"Table caption: {cap}\n" if cap else "", values=values,
+                                   examples=cr.examples(P, k, c), passages=passages or "(none)",
+                                   codes=", ".join(f'"{code}"' for code in col["codes"]))
 
 
-def cmd_run(papers):
+def chat(prompt, model, timeout=900):
+    """One request to the model, as column_reader.chat (its schema, temperature 0, 16k context), any model."""
+    import urllib.error
+    import urllib.request
+    body = {"model": model, "stream": False, "format": cr.SCHEMA, "think": False,
+            "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0, "num_ctx": 16384}}
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                res = json.loads(r.read())
+            usage = {k: res.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")}
+            try:
+                return json.loads(res.get("message", {}).get("content", "")), usage
+            except json.JSONDecodeError:
+                return None, usage
+        except urllib.error.HTTPError as ex:
+            msg = ex.read().decode(errors="replace")
+            if "think" in msg and "think" in body:       # a model with no thinking switch
+                body.pop("think")
+                continue
+            if attempt == 2:
+                raise RuntimeError(msg)
+            time.sleep(10 * (attempt + 1))
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(10 * (attempt + 1))
+
+
+def cmd_run(papers, variant="C", model=None):
+    """variant 'C' (the disciplined abbreviation prompt) or 'base' (column_reader's prompt), with check v3, on any
+    model. The condition is named 'C' for the original run (gemma), else '<variant>-<model name>'."""
+    model = model or v1.GEMMA
+    cond = "C" if variant == "C" and model == v1.GEMMA else f"{variant}-{model.split(':')[0]}"
     hits = examples_printed()
     if hits:
         sys.exit(f"prompt examples printed in papers: {hits[:5]}")
@@ -463,9 +504,9 @@ def cmd_run(papers):
             header = P.header(k, c)
             codes = db.column_codes(P, k, c, col)
             take, used = db.bundle(db.candidates(P, k, c, codes, header, CHANNEL), codes, *cr.BUDGET)
-            prompt = prompt_for(P, k, c, col, take)
+            prompt = prompt_for(P, k, c, col, take, variant)
             t0 = time.time()
-            ans, usage = cr.chat(prompt)
+            ans, usage = chat(prompt, model)
             entries = [a for a in (ans or {}).get("codes", []) if isinstance(a, dict)]
             per = {}
             for code, e in col["codes"].items():
@@ -476,15 +517,44 @@ def cmd_run(papers):
                 per[code] = {"answer": {k2: db.flat(a.get(k2)) for k2 in ("status", "meaning", "passage", "quote")},
                              "check": ok, "pairing_ok": ok, "why": why, "evidence_in_bundle": evidence,
                              "rows": len(P.cells_with(k, c, code, set(col["codes"])))}
-            res.append({"paper": p, "column": col["column"], "condition": "C", "units": len(take), "chars": used,
+            res.append({"paper": p, "column": col["column"], "condition": cond, "units": len(take), "chars": used,
                         "prompt_chars": len(prompt), "usage": usage, "seconds": round(time.time() - t0, 1),
                         "reused": False, "codes": per, "bundle": [x["u"]["uid"] for x in take]})
-            print(f"  {p:20s} {col['column']:7s} C {len(take)} passages {time.time() - t0:5.1f}s  decoded "
+            print(f"  {p:20s} {col['column']:7s} {cond} {len(take)} passages {time.time() - t0:5.1f}s  decoded "
                   f"{sum(v['check'] for v in per.values())}/{len(per)}", flush=True)
-    f = OUT / f"reader2_C_{stamp}.json"
-    f.write_text(json.dumps({"model": v1.GEMMA, "stamp": f"C_{stamp}", "prompt": PROMPT_C, "budget": cr.BUDGET,
-                             "conditions": {"C": CHANNEL}, "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
+    v1.unload(model)                                     # one model at a time
+    f = OUT / f"reader2_{cond}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": f"{cond}_{stamp}", "prompt": PROMPTS[variant], "budget": cr.BUDGET,
+                             "gold": db.GOLD.name, "conditions": {cond: CHANNEL}, "runs": res}, indent=1,
+                            ensure_ascii=False), encoding="utf-8")
     print(f"-> {f}")
+    cr2.cmd_score(f)
+
+
+# --- regold: an earlier run scored on the current gold ---------------------------------------------------------------
+
+def cmd_regold(run_file, tag):
+    """The run's answers and check results unchanged; whether each code's gold evidence was in its bundle is
+    recomputed with the current gold (db.GOLD) on the run's own bundle units. -> reader2_<stamp>_<tag>.json, scored."""
+    head = fr.head_runs()
+    R = json.loads(Path(run_file).read_text(encoding="utf-8"))
+    G = {(c["paper"], c["column"]): c for c in db.gold()}
+    cache = {}
+    for r in R["runs"]:
+        p = r["paper"]
+        if p not in cache:
+            cache[p] = db.Paper(p, head)
+        P = cache[p]
+        col = G[(p, r["column"])]
+        k, c = db.tk(r["column"])
+        res = {code: db.code_res(code) for code in db.column_codes(P, k, c, col)}
+        take = [{"text": db.shown(u, res), "u": u} for uid in r["bundle"] for u in P.units if u["uid"] == uid]
+        for code, d in r["codes"].items():
+            e = col["codes"][code]
+            d["evidence_in_bundle"] = db.covered(take, e["quotes"]) if e.get("quotes") and e["status"] in cr.DEFINED else None
+    f = OUT / f"reader2_{R['stamp']}_{tag}.json"
+    f.write_text(json.dumps(dict(R, stamp=f"{R['stamp']}_{tag}", gold=db.GOLD.name), indent=1, ensure_ascii=False),
+                 encoding="utf-8")
     cr2.cmd_score(f)
 
 
@@ -496,6 +566,10 @@ if __name__ == "__main__":
         cmd_rescore_base(sys.argv[2])
     elif cmd == "run":
         cmd_run(set(sys.argv[2:]))
+    elif cmd == "reader":                                # reader <base|C> <model> [papers]
+        cmd_run(set(sys.argv[4:]), sys.argv[2], sys.argv[3])
+    elif cmd == "regold":                                # regold <run.json> <tag>
+        cmd_regold(sys.argv[2], sys.argv[3])
     elif cmd == "score":
         cr2.cmd_score(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else:
