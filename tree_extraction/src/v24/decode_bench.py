@@ -67,7 +67,7 @@ import legend_identity as lid
 import tag_strip_check as ts
 
 OUT = _paths.OUTPUT / "decoding_bench"
-GOLD = OUT / "gold_2026-11-29.json"
+GOLD = OUT / "gold_2026-11-30.json"                    # 2026-11-30: Vidal2023 revised from its supplement S2 (was gold_2026-11-29.json)
 PROD = _paths.OUTPUT / "full_run_v24"
 EVIDENCE = ("defined", "abbreviation", "set aside")      # statuses whose quotes are evidence to retrieve
 BUDGETS = [(4, 3000), (8, 6000), (12, 9000), (20, 15000)]
