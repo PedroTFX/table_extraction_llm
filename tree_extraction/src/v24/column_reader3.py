@@ -7,21 +7,27 @@ Nothing is built into the pipeline; held_b is untouched.
 
 check v3 (no model) is check v2 with two tightenings. Neither accepts anything check v2 refused, except the codes of
 parts below, which check v2 could not read at all.
-  item start    A meaning linked BEFORE its code must start where its item starts. That covers backward adjacency
-                ('rocky scree (RS)'), 'meaning (… CODE)' and the naming clause. The unit's text before the meaning
-                must end with the unit's start, a delimiter (; : . ( [ | = / • &), a closing bracket (optionally
-                followed by ',' or ';'), a dash, or 'and' / 'or'. A bare comma does not count, because the commas
-                inside one item ('primary predators feeding on Hemiptera, Lepidoptera, … (rank 2)') are not item
-                starts. A tail cut from an item ('scree (RS)', 'generalists (TG)') is refused. The check can't see
-                across units, so a paragraph split upstream (a page break) still shows its second half as a unit
+  item start    A meaning linked to its code by check v2's 'meaning (… CODE)' shape ('pollinator bees (rank 1)')
+                must start where its item starts. The unit's text before the meaning must end with the unit's
+                start, a delimiter (; : . ( [ | = / • &), a closing bracket (optionally followed by ',' or ';'),
+                a dash, or 'and' / 'or'. A bare comma does not count, because the commas inside one item ('primary
+                predators feeding on Hemiptera, Lepidoptera, … (rank 2)') are not item starts. A tail cut from an
+                item ('nesting (including …; rank 1)' from 'below-ground nesting (…)') is refused.
+                The same rule everywhere (check v1's backward adjacency and the naming clause too: 'v3+item' in the
+                test) was tried first, with no model. It refused 45 more of the gold's generated tails, but also 7
+                right pairings: a first item is introduced by ordinary words ('consist of insectivores (I)', 'while
+                shredders (Shr)', 'Similarly, species that … are referred as I, D'), and structure alone can't tell
+                an introducer from the cut-off start of an item. So it is kept for the shape check v2 added (where it
+                costs no right pairing), and the tails of the older shapes stay a known gap. The check can't see
+                across units either: a paragraph split upstream (a page break) shows its second half as a unit
                 start.
   abbreviation  The base rule (one letter: the meaning's initial; else the code's letters start the meaning's words)
                 is kept as a condition and disciplined, following the review. The meaning must be one category, not
                 a variable's name or a whole description:
                   - the meaning holds no list separator or bracket;
                   - it is printed as one whole item of a list in the quote's clause: a list of at least two siblings
-                    (split at ',' '/' 'and' 'or', within one bracket level and between ':' / ';'), or the only item
-                    of a bracket;
+                    (split at ',' '/' 'and' 'or', within one bracket level and between ':' ';' and spaced dashes), or
+                    the only item of a bracket;
                   - no sibling of that list fits the code's letters as well.
                 'pollen specialization (oligolectic, polylectic)' and 'pollen specialization' are refused as the
                 meaning of P; 'polylectic' is accepted.
@@ -127,7 +133,8 @@ def _pm_v1(meaning, quote):
 
 
 def _links(code, meaning, quote, others):
-    """-> (a forward link exists, [starts of meanings linked before their code]), for the shapes of checks v1 and v2."""
+    """-> (a forward link exists, [(start, kind) of meanings linked before their code]), for the shapes of checks v1
+    and v2. kind: 'adjacent' (check v1), 'rank' ('meaning (… CODE)'), 'naming' (the naming clause)."""
     fwd, back = False, []
     for cs, ce in cr._pos_code(code, quote, others):
         forward_only = bool(re.match(r"\s*(?:[=:–—]|\.\s)", quote[ce:]))
@@ -136,16 +143,16 @@ def _links(code, meaning, quote, others):
             if ms >= ce and FWD.match(gap) and not re.search(r"\)\s*[,;]", gap):
                 fwd = True
             if not forward_only and cs >= me and BWD.match(quote[me:cs]):
-                back.append(ms)
+                back.append((ms, "adjacent"))
         for ms, me in cr._pos_text(meaning, quote):                    # check v2's shapes
             if ms >= ce and re.fullmatch(r"\s*\(\s*", quote[ce:ms]) and re.match(r"\s*\)", quote[me:]):
                 fwd = True                                             # 'CODE (meaning)'
             m = re.match(r"\s*\(([^()]*)\)", quote[me:])
             if m and me + m.start(1) <= cs and ce <= me + m.end(1) and not quote[ce:me + m.end(1)].strip():
-                back.append(ms)                                        # 'meaning (… CODE)'
+                back.append((ms, "rank"))                              # 'meaning (… CODE)'
             if cs >= me and re.fullmatch(r"\s+(?:[a-z]+\s+){1,4}", quote[me:cs]) \
                     and re.match(r"\s*(?:$|[;,]|\.(?:\s*$|\s+[A-Z]))", quote[ce:]):
-                back.append(ms)                                        # the naming clause
+                back.append((ms, "naming"))                            # the naming clause
     return fwd, back
 
 
@@ -165,7 +172,7 @@ def _clause(t, s, e):
 def _lists(clause):
     """The clause's lists: (items, bracketed), split at brackets, ':' and ';', items at ',' '/' 'and' 'or'."""
     out, depth, buf = [], 0, []
-    for ch in clause:
+    for ch in re.sub(r"\s[–—-]\s", ";", clause):
         if ch in "([)]:;":
             out.append(("".join(buf), depth > 0))
             buf = []
@@ -222,8 +229,8 @@ def composite_ok(code, meaning, a, take, quote):
     return False, "the parts do not each abbreviate one printed category"
 
 
-def check_v3(a, take, others=()):
-    """check v2, with the item start and the disciplined abbreviation rule."""
+def check_v3(a, take, others=(), item_start=("rank",)):
+    """check v2, with the item start (for the link kinds named) and the disciplined abbreviation rule."""
     ok, why = cr2.check_v2(a, take, others)
     code, meaning, quote = a.get("code", ""), db.flat(a.get("meaning")), db.flat(a.get("quote"))
     if ok and why == "abbreviation":
@@ -235,11 +242,15 @@ def check_v3(a, take, others=()):
         return (True, f"abbreviation: {w}") if o else (False, why)
     if ok and why in ("adjacent", "meaning (... code)", "naming clause"):
         fwd, back = _links(code, meaning, quote, others)
-        if why == "adjacent" and fwd:
+        if fwd or not back or any(k not in item_start or _item_start(a, take, quote, ms) for ms, k in back):
             return ok, why
-        if not any(_item_start(a, take, quote, ms) for ms in back):
-            return False, "the meaning does not start its item"
+        return False, "the meaning does not start its item"
     return ok, why
+
+
+def check_v3_item(a, take, others=()):
+    """check v3 with the item start for every link before the code (tried first, not used: see the docstring)."""
+    return check_v3(a, take, others, item_start=("adjacent", "rank", "naming"))
 
 
 # --- checktest (no model) --------------------------------------------------------------------------------------------
@@ -247,13 +258,15 @@ def check_v3(a, take, others=()):
 NORIEGA_Q = "large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids"
 # hand-built cases: (paper, column, code, meaning, quote, right pairing?)
 FORMATS3 = [
-    # item start: tails cut from an item, inside one unit
-    ("Lizee2016", "t6c4", "TG", "generalists", "typical generalists (TG) which are multivoltine species", False),
+    # item start: tails cut from an item, inside one unit ('meaning (… CODE)')
     ("Uemori2022", "t3c5", "1", "nesting", "below-ground nesting (including parasitoids of soil insects; rank 1)", False),
     ("Uemori2022", "t3c1", "3", "predators feeding Araneae, Diptera, and predator Hymenoptera",
      "hyper predators feeding Araneae, Diptera, and predator Hymenoptera (rank 3)", False),
     ("Uemori2022", "t3c1", "3", "Diptera, and predator Hymenoptera",
      "hyper predators feeding Araneae, Diptera, and predator Hymenoptera (rank 3)", False),
+    # tails linked by check v1's backward adjacency or the naming clause: refused only by the item start everywhere
+    # ('v3+item'), which costs right pairings (see the docstring): the known gap
+    ("Lizee2016", "t6c4", "TG", "generalists", "typical generalists (TG) which are multivoltine species", False),
     ("Keller1998", "t1c4", "M, P", "colonies",
      "Species that commonly have both monogyne and polygyne colonies are referred as M, P", False),
     # the base run's truncated answer: its unit starts at 'Hemiptera' (the paragraph is split by a page break
@@ -309,7 +322,7 @@ def _cases(cases, cache, head, G, L, checks):
 def cmd_checktest(papers):
     head = fr.head_runs()
     G = {(c["paper"], c["column"]): c for c in db.gold()}
-    checks = [("v1", cr2._check_v1), ("v2", cr2.check_v2), ("v3", check_v3)]
+    checks = [("v1", cr2._check_v1), ("v2", cr2.check_v2), ("v3+item", check_v3_item), ("v3", check_v3)]
     cache, L = {}, []
     # 1. check v2's hand-built formats, unchanged
     L.append("check v2's hand-built formats, with check v3 (no model):")
