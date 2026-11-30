@@ -1,0 +1,117 @@
+reader revision Q-granite4.2_2026-11-30_1513, granite4.2:8b, combined bundles [8, 6000]; criteria C1–C4 of column_reader.py (unchanged)
+
+condition 'Q-granite4.2':
+  accepted outputs, defined / abbreviation: 203 codes, 7898 rows
+      right                                       126 codes    5022 rows
+      grounding: check refused a right answer      28 codes    1996 rows
+      reading failure                              24 codes     473 rows
+      retrieval failure                            12 codes     176 rows
+      wrong legend                                  8 codes     150 rows
+      grounding: check caught a wrong answer        5 codes      81 rows
+  raw readings, defined / abbreviation: right 154 codes / 7018 rows, not stated 36 codes / 649 rows, wrong 13 codes / 231 rows
+  accepted outputs, no printed meaning: 34 codes, 1489 rows
+      correctly unresolved                         20 codes    1011 rows
+      caught by the check                          13 codes     475 rows
+      hallucination                                 1 codes       3 rows
+  raw readings, no printed meaning: not stated 20 codes / 1011 rows, review 13 codes / 473 rows, right 1 codes / 5 rows
+  C1's denominator: 182 of the 203 defined / abbreviation codes have their gold evidence in the bundle; left out: Tonelli2021 t7c13 '8', Tonelli2021 t7c13 '5', Tonelli2021 t7c13 '7', Tonelli2021 t7c13 '2', Tonelli2021 t7c14 '0', Vidal2023 t11c10 '1.0', Vidal2023 t11c11 '1.0', Vidal2023 t11c14 '1.0', Vidal2023 t11c14 '3.0', Vidal2023 t11c14 '2.0', Vidal2023 t11c8 '1.0', Vidal2023 t11c8 '2.0', Vidal2023 t11c8 '3.0', Vidal2023 t11c9 '1.0', Vidal2023 t12c4 '2.0', Vidal2023 t12c4 '3.0', Vidal2023 t12c4 '1.0', Vidal2023 t12c5 '2.0', Vidal2023 t12c5 '1.0', Vidal2023 t12c5 '3.0', Vidal2023 t12c6 '2.0'
+  FAIL  C1 reading: right >= 90% of codes with evidence in the bundle: 124/182 (cases still to judge by eye)
+  FAIL  C2 disambiguation: wrong <= 3% of codes and <= 1.5% of rows: 8/203 codes, 150/7898 rows (cases still to judge by eye)
+  PASS  C3 hallucination: <= 2 codes with no printed meaning decoded: 1 (cases still to judge by eye)
+  FAIL  C4 rows right >= 83% (production 6,192 / 7,444): 5022/7898 (cases still to judge by eye)
+  calls 75: seconds median 2.1, max 5.5, total 174; prompt tokens median 1432, max 2310
+
+every code not right (or not correctly unresolved), with the raw reading:
+  [Q-granite4.2] AmbspergTraun1991 t0c4 'P' (defined; gold 'polyphagous'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Arnan2012 t5c4 '2' (defined; gold 'larvae in the nests during the whole year'; evidence in) -> grounding: check refused a right answer; raw right: 'larvae within the nests during the whole year (also in winte' quote '2, larvae in the nests during the whole year' id None [meaning not in the quote]
+  [Q-granite4.2] Arnan2012 t5c4 '1' (defined; gold 'larvae in the nests from March to September'; evidence in) -> grounding: check refused a right answer; raw right: 'larvae within the nests from March to September (foraging ac' quote '1, larvae in the nests from March to September' id None [meaning not in the quote]
+  [Q-granite4.2] Cao2024 t7c1 'M11' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'M11' quote 'M11' id None [quote not printed in the passage]
+  [Q-granite4.2] Cao2024 t7c1 'M2' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'morphological type having narrow or foot-shaped ventromental' quote 'morphological type having narrow or foot-shaped ventromental' id None [abbreviation refused: the meaning is a list or a description, not one category]
+  [Q-granite4.2] Cao2024 t7c1 'M3' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'morphological type' quote 'M3 morphological type' id None [quote not printed in the passage]
+  [Q-granite4.2] Cao2024 t7c1 'M12' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'M12' quote 'M12' id None [quote not printed in the passage]
+  [Q-granite4.2] Cao2024 t7c1 'M14' (not defined; gold None; evidence n/a) -> hallucination; raw review: 'morphological type' quote 'M14 morphological type' id None [adjacent]
+  [Q-granite4.2] Cao2024 t7c1 'M15' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'morphological type having narrow or foot-shaped ventromental' quote 'morphological type having narrow or foot-shaped ventromental' id None [abbreviation refused: the meaning is a list or a description, not one category]
+  [Q-granite4.2] Cao2024 t7c1 'M1' (not defined; gold None; evidence n/a) -> caught by the check; raw review: 'M1' quote 'M1' id None [meaning is the code]
+  [Q-granite4.2] Fiedler2021 t7c15 '1' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'just 1‒3 lycaenid species' quote 'Most ant genera newly recorded since 2001 are known to atten' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Fiedler2021 t7c15 '3' (readable; gold None; evidence n/a) -> caught by the check; raw review: 'just 1‒3 lycaenid species' quote 'Most ant genera newly recorded since 2001 are known to atten' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Forrest2015 t4c10 'poly' (abbreviation; gold 'polylectic'; evidence in) -> grounding: check refused a right answer; raw right: 'polylectic' quote 'oligolectic or polylectic' id None [quote not printed in the passage]
+  [Q-granite4.2] Forrest2015 t4c10 'oligo' (abbreviation; gold 'oligolectic'; evidence in) -> grounding: check refused a right answer; raw right: 'oligolectic' quote 'oligolectic or polylectic' id None [quote not printed in the passage]
+  [Q-granite4.2] Guariento2020 t4c17 '0' (defined; gold 'adults feed on flower nectar'; evidence in) -> grounding: check refused a right answer; raw right: 'adults feed on flower nectar' quote 'adults feed on flower nectar' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Guariento2020 t4c17 '1' (defined; gold 'adult moths known to regularly visit rotting fruits and related non-floral nutrient sources'; evidence in) -> grounding: check refused a right answer; raw right: 'adult moths known to regularly visit rotting fruits an relat' quote 'adult moths known to regularly visit rotting fruits an relat' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Guariento2020 t4c7 '0' (defined; gold 'no hibernation in larval stage recorded'; evidence in) -> grounding: check refused a right answer; raw right: 'no hibernation in larval stage recorded' quote 'no hibernation in larval stage recorded' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Guariento2020 t4c7 '1' (defined; gold 'hibernation in larval stage recorded'; evidence in) -> grounding: check refused a right answer; raw right: 'hibernation in larval stage recorded' quote 'hibernation in larval stage recorded' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; evidence in) -> grounding: check refused a right answer; raw right: 'species that commonly have both monogyne and polygyne coloni' quote 'species that commonly have both monogynous and polygynous co' id None [quote not printed in the passage]
+  [Q-granite4.2] Keller1998 t1c6 'I, D' (defined; gold 'found new colonies independently and dependently'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Keller1998 t1c6 'I, D^b' (defined; gold 'found new colonies independently and dependently'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Lizee2016 t7c5 'TG' (defined; gold 'typical generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'multivoltine species (3 generations or more per year) that f' quote 'typical generalists (TG) which are multivoltine species (3 g' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Lizee2016 t7c5 'RS' (defined; gold 'rebound specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'multivoltine species that feed on host-plants belonging to 1' quote 'rebound specialists (RS) which are multivoltine species that' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Lizee2016 t7c5 'SeG' (defined; gold 'selective generalists'; evidence in) -> grounding: check refused a right answer; raw right: 'uni- or bivoltine species that feed on host-plants belonging' quote 'selective generalists (SeG) which are uni- or bivoltine spec' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Lizee2016 t7c5 'TS' (defined; gold 'typical specialists'; evidence in) -> grounding: check refused a right answer; raw right: 'uni- or bivoltine species that feed on host-plants belonging' quote 'typical specialists (TS) which are uni- or bivoltine species' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Noriega2023 t7c11 'endo.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'endo.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'para.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'para.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'tele.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'tele.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'tele.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'para.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'klep.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Noriega2023 t7c11 'endo.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Normandin2017 t8c4 'P' (abbreviation; gold 'polylectic'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Normandin2017 t8c4 'O' (abbreviation; gold 'oligolectic'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Taillefer2018 t15c3 'G' (abbreviation; gold 'generalist'; evidence in) -> grounding: check refused a right answer; raw right: 'Generalist' quote 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type ' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Teder2020 t6c6 'P' (defined; gold 'pupa'; evidence in) -> grounding: check refused a right answer; raw right: 'pupa' quote 'overwintering stage: P = pupa' id None [quote not printed in the passage]
+  [Q-granite4.2] Teder2020 t6c6 'L' (defined; gold 'larva'; evidence in) -> grounding: check refused a right answer; raw right: 'larva' quote 'overwintering stage: L = larva' id None [quote not printed in the passage]
+  [Q-granite4.2] Teder2020 t6c6 'A' (defined; gold 'adult'; evidence in) -> grounding: check refused a right answer; raw right: 'adult' quote 'overwintering stage: A = adult' id None [quote not printed in the passage]
+  [Q-granite4.2] Teder2020 t6c6 'LP' (compound; gold 'larva / pupa'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Teder2020 t6c6 'EL' (compound; gold 'egg / larva'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Teder2020 t6c6 'AP' (defined; gold 'adult within pupal case'; evidence in) -> grounding: check refused a right answer; raw right: 'adult within pupal case (classified as adult overwinterers i' quote 'overwintering stage: AP = adult within pupal case (classifie' id None [quote not printed in the passage]
+  [Q-granite4.2] Tonelli2021 t7c13 '5' (defined; gold 'Paracoprid 1'; evidence not in) -> grounding: check caught a wrong answer; raw wrong: 'Nest composed of a single brood mass located within the excr' quote '1. Nest composed of a single brood mass located within the e' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Tonelli2021 t7c13 '7' (defined; gold 'Paracoprid 3'; evidence not in) -> retrieval failure; raw not stated: 'Paracoprid with small body size burying dung slowly and at s' quote '' id None [not stated]
+  [Q-granite4.2] Tonelli2021 t7c13 '10' (defined; gold 'Cleptocoprid'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Tonelli2021 t7c14 '0' (defined; gold 'no-nester'; evidence not in) -> wrong legend; raw wrong: 'within excrement' quote '0=within excrement' id None [adjacent]
+  [Q-granite4.2] Tonelli2021 t7c14 '1' (defined; gold 'nest composed of a single brood mass located within the excrement'; evidence in) -> wrong legend; raw wrong: 'dung soil interphase' quote '1=dung soil interphase' id None [adjacent]
+  [Q-granite4.2] Tonelli2021 t7c14 '3' (defined; gold 'nest composed of a single brood mass located underground in a simple nest'; evidence in) -> wrong legend; raw wrong: 'great depth' quote '3) great depth' id None [adjacent]
+  [Q-granite4.2] Tonelli2021 t7c14 '5' (defined; gold 'nest composed of several isolated brood masses located underground in a compound nest'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Tonelli2021 t7c14 '9' (defined; gold 'nest composed of several brood balls per chamber located underground in a simple nest'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Tonelli2021 t7c14 '7' (defined; gold 'nest composed of a single brood ball located underground in a simple nest'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Tonelli2021 t7c17 '1' (defined; gold 'diurnal'; evidence in) -> grounding: check refused a right answer; raw right: 'diurnal' quote 'diurnal' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Tonelli2021 t7c17 '2' (defined; gold 'crepuscular/nocturnal'; evidence in) -> grounding: check refused a right answer; raw right: 'crepuscular/nocturnal' quote 'crepuscular/nocturnal' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Tonelli2021 t7c18 '7' (defined; gold 'spring, summer and autumn'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'higher in cow dung' quote 'FDvar of the percentage of the conjunctive area and the phen' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2021 t10c6 '1.0' (defined; gold 'herbivores'; evidence in) -> grounding: check refused a right answer; raw right: 'herbivores (pollinator bees)' quote 'herbivores (pollinator bees)' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2021 t10c6 '2.0' (defined; gold 'primary predators'; evidence in) -> grounding: check refused a right answer; raw right: 'primary predators (predators and parasitoids of herbivores)' quote 'primary predators (predators and parasitoids of herbivores)' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2021 t10c6 '3.0' (defined; gold 'secondary predators'; evidence in) -> grounding: check refused a right answer; raw right: 'secondary predators (predators and parasitoids of predators)' quote 'secondary predators (predators and parasitoids of predators)' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c1 '2' (defined; gold 'primary predators'; evidence in) -> grounding: check refused a right answer; raw right: 'primary predators feeding on' quote 'primary predators feeding on' id None [quote not printed in the passage]
+  [Q-granite4.2] Uemori2022 t3c1 '3' (defined; gold 'hyper predators'; evidence in) -> grounding: check refused a right answer; raw right: 'hyper predators feeding' quote 'hyper predators feeding' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c1 '1' (defined; gold 'herbivorous'; evidence in) -> grounding: check refused a right answer; raw right: 'pollinator bees (rank 1)' quote 'pollinator bees (rank 1)' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c5 '1' (defined; gold 'below-ground'; evidence in) -> grounding: check refused a right answer; raw right: 'below-ground' quote 'below-ground' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c5 '2' (defined; gold 'above-ground'; evidence in) -> grounding: check refused a right answer; raw right: 'above-ground' quote 'above-ground' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c6 '2' (defined; gold 'detritivorous cycle'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'rank 2' quote 'rank 2' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Uemori2022 t3c6 '1' (defined; gold 'herbivorous cycle'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'rank 1' quote 'rank 1' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Vidal2023 t11c10 '1.0' (defined; gold 'yes'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c10 '0.0' (defined; gold 'no'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c11 '0.0' (defined; gold 'no'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c11 '1.0' (defined; gold 'yes'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c14 '1.0' (defined; gold 'low'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' id None [adjacent]
+  [Q-granite4.2] Vidal2023 t11c14 '3.0' (defined; gold 'high'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' id None [adjacent]
+  [Q-granite4.2] Vidal2023 t11c14 '2.0' (defined; gold 'medium'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c8 '1.0' (defined; gold 'individual'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' id None [adjacent]
+  [Q-granite4.2] Vidal2023 t11c8 '2.0' (defined; gold 'group'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' id None [adjacent]
+  [Q-granite4.2] Vidal2023 t11c8 '3.0' (defined; gold 'collective'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' id None [adjacent]
+  [Q-granite4.2] Vidal2023 t11c9 '0.0' (defined; gold 'no'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t11c9 '1.0' (defined; gold 'yes'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c4 '2.0' (defined; gold 'snail shells'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c4 '3.0' (defined; gold 'hives'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c4 '1.0' (defined; gold 'wood'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c5 '2.0' (defined; gold 'medium'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c5 '1.0' (defined; gold 'small'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c5 '3.0' (defined; gold 'large'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c5 '0.0' (defined; gold 'very small'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c6 '2.0' (defined; gold 'long'; evidence not in) -> retrieval failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Vidal2023 t12c6 '1.0' (defined; gold 'short'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [Q-granite4.2] Wallon2024 t28c11 '1' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a) -> caught by the check; raw review: 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' id None [meaning not in the quote]
+  [Q-granite4.2] Wallon2024 t28c11 '0' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a) -> caught by the check; raw review: 'absence (0) of Iridescence and Cuticle color' quote 'absence (0) of Iridescence and Cuticle color' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a) -> caught by the check; raw review: 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' id None [meaning not in the quote]
+  [Q-granite4.2] Wallon2024 t28c5 '0' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a) -> caught by the check; raw review: 'absence (0) of Iridescence and Cuticle color' quote 'absence (0) of Iridescence and Cuticle color' id None [code and meaning not linked in the quote]
+  [Q-granite4.2] Wallon2024 t35c14 '1' (defined; gold 'presence'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' id None [meaning not in the quote]
+  [Q-granite4.2] Wallon2024 t35c15 'ReddishBrown' (readable; gold None; evidence n/a) -> caught by the check; raw right: 'reddish brown' quote 'ReddishBrown' id None [code and meaning not linked in the quote]

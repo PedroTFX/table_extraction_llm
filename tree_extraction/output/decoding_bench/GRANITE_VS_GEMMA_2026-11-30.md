@@ -126,3 +126,41 @@ hallucinations. Its ceiling, if its quotes were verbatim, is higher than gemma's
   the variable's name is not what the passage prints.
 - **The independent retrieval confirmation** on papers outside the benchmark is still required before adoption.
 - **Granite on the local PC** (memory) is not checked.
+
+## 6. Granite with a stricter quote contract (variant Q, run 2026-11-30_1513)
+
+Variant Q is the base prompt with only the quote instruction changed. The quote must be one unbroken stretch of the
+passage, with nothing added (no variable name or label) and nothing left out. The made-up example: the passage
+"Habitat: K = karst slope, M = meadow" gives the quote "M = meadow" for M, not "Habitat: M = meadow". The example is
+printed in no paper. Everything else is as in section 3, and check v3 is unchanged. Run:
+`reader2_Q-granite4.2_2026-11-30_1513.json`, labels `reader2_labels_Q-granite4.2_2026-11-30_1513.json`.
+
+| | gemma, base | granite, base | granite, Q |
+|---|---|---|---|
+| right (accepted) | **139 codes, 6,458 rows (81.8%)** | 122 codes, 5,410 rows (68.5%) | 126 codes, 5,022 rows (63.6%) |
+| check refused a right answer | 20 / 213 | 27 / 1,533 | **28 / 1,996** |
+| decoded wrong | 12 / 201 | **5 / 90** | 8 / 150 |
+| reading failure | 6 / 74 | 29 / 535 | 24 / 473 |
+| raw readings right (codes / rows) | 159 / 6,671 (84.5%) | 149 / 6,943 (87.9%) | **154 / 7,018 (88.9%)** |
+| hallucinations | 1 | **0** | 1 (Cao M14, 3 rows) |
+| C1 / C2 / C3 / C4 | FAIL / FAIL / PASS / FAIL | FAIL / **PASS** / PASS / FAIL | FAIL / FAIL / PASS / FAIL |
+
+**The contract change made the format problem worse, not better.**
+- Granite kept the label prefix: "overwintering stage: P = pupa" (Teder, 604 rows) is unchanged.
+- It now often quotes the meaning alone, without the code. These are right readings the check can't link:
+  - Guariento t4c17 and t4c7, 894 rows ("adults feed on flower nectar");
+  - Tonelli t7c17 ("diurnal");
+  - Uemori2021 t10c6 and Uemori2022 t3c5.
+
+  "Shortest" appears to win over "shows the code".
+- Its reading improved slightly: raw readings are now 88.9% of rows, the best of any run. But accepted output fell to
+  63.6%, and three more wrong codes (Vidal t11c8's fire categories, Tonelli t7c13 '5') took C2 from PASS to FAIL.
+
+**Where this leaves granite.** Granite's readings are the most accurate of any model or prompt so far. But neither
+contract gets it to quote what the check can verify, and the check is not loosened to fit. Gemma stays the better
+reader in accepted output. Other ways to get a verifiable quote from granite would change the method, not the
+wording:
+- ask for the passage and the code's position instead of a copied quote;
+- or let code cut the quote from the cited passage around the meaning granite names.
+
+Either is a design decision, not tried here.
