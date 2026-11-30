@@ -164,3 +164,48 @@ wording:
 - or let code cut the quote from the cited passage around the meaning granite names.
 
 Either is a design decision, not tried here.
+
+## 7. Meaning only: the quote and the check ignored (user, 2026-11-30)
+
+Each model's own reading is judged by meaning alone, as if every stated meaning went out. Script and full lists:
+`meaning_only_2026-11-30.py`, `MEANING_ONLY_2026-11-30.txt`. Five answers that word coverage had marked right were
+corrected by eye to wrong: a legend's whole phrase (gemma: Normandin P/O, Wallon t35c14) and 'no/yes' (granite,
+Gathof '1'). On codes with no printed meaning, any stated meaning other than the code itself counts as a
+hallucination (strict).
+
+| 203 codes, 7,898 rows | gemma4:e4b | granite4.2:8b | granite4.2:8b, Q |
+|---|---|---|---|
+| right | 155 codes, 6,614 rows (83.7%) | 148 codes, 6,930 rows (87.7%) | **154 codes, 7,018 rows (88.9%)** |
+| wrong | 36 codes, 1,157 rows (14.6%) | **11 codes, 197 rows (2.5%)** | 13 codes, 231 rows (2.9%) |
+| not stated | 12 codes, 127 rows | 44 codes, 771 rows (9.8%) | 36 codes, 649 rows (8.2%) |
+| C1 right ≥ 90% of 182 codes with evidence | 154 (84.6%) FAIL | 145 (79.7%) FAIL | 152 (83.5%) FAIL |
+| C2 wrong ≤ 6.1 codes and ≤ 1.5% of rows | 36, 14.6% FAIL | 11, 2.5% FAIL | 13, 2.9% FAIL |
+| C3 hallucinations ≤ 2 | 18 codes, 798 rows FAIL | **4 codes, 402 rows** FAIL | 10 codes, 456 rows FAIL |
+| C4 rows right ≥ 83% (production 79.2%) | 83.7% PASS | 87.7% PASS | **88.9% PASS** |
+
+**By meaning, granite is clearly the better reader.**
+- It is right on more rows (87.7–88.9% against 83.7%).
+- It is wrong on about a sixth as many rows (2.5% against 14.6%).
+- It invents much less (4 hallucinated codes against 18).
+
+Gemma's 1,157 wrong rows come mainly from:
+- Guariento '0' (378);
+- Noriega's ten size codes (287), which granite leaves unstated;
+- Vidal's fire categories and diet codes (282);
+- Tonelli's nest-type items.
+
+Granite's 11 wrong codes:
+- Tonelli's depth legend for t7c14 (3 codes) and t7c18 '7';
+- Uemori t3c6, the two opposite keys the paper prints;
+- two of Vidal's polymorphism codes (fire categories);
+- Gathof 'no/yes' and Wallon's whole legend phrase.
+
+Its 4 hallucinations are Fiedler's "just 1–3 lycaenid species" (2) and Wallon's iridescence legend on the diurnal
+column (2).
+
+**Granite still fails C1, C2 and C3 by meaning.**
+- C1: it answers "not stated" on 36–44 codes (Noriega 10, Vidal, Tonelli, Normandin).
+- C2: 11–13 wrong codes against a limit of 6.1. Without the paper's own Uemori conflict, 9–11.
+- C3: 4 hallucinations against a limit of 2.
+
+So the check's job, for granite, would mostly be catching those few identity errors, not filtering wrong readings.
