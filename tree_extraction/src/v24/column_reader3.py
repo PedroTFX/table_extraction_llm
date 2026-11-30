@@ -49,7 +49,8 @@ Reported apart:
     python column_reader3.py rescore-base <base run.json> check v3 on the base run's combined answers
     python column_reader3.py run [papers]                 gemma, variant C -> reader2_C_<stamp>.json
     python column_reader3.py score <run.json>             (column_reader2's scoring, criteria unchanged)
-    python column_reader3.py reader <base|C> <model> [papers]  a prompt with check v3 on any model (2026-11-30)
+    python column_reader3.py reader <base|C|Q> <model> [papers]  a prompt with check v3 on any model (2026-11-30);
+                                                      Q = the base prompt with a stricter quote contract
     python column_reader3.py regold <run.json> <tag>      an earlier run scored on the current gold (db.GOLD)
 """
 from __future__ import annotations
@@ -440,7 +441,18 @@ def cmd_rescore_base(base_file):
 
 # --- run C -----------------------------------------------------------------------------------------------------------
 
-PROMPTS = {"C": PROMPT_C, "base": cr.PROMPT}
+QUOTE_BASE = ('- quote: the shortest piece of that passage that shows the code with its meaning, copied character for '
+              'character, e.g. "K = karst slope", "rocky scree (RS)" or "3. three broods per season" ("" if not stated)')
+QUOTE_Q = ('- quote: the shortest piece of that passage that shows the code with its meaning, copied character for '
+           'character as one unbroken stretch of the passage: begin and end where the passage prints those characters, '
+           'add nothing (no variable name, label or punctuation the passage does not print at that place) and leave '
+           'nothing out in between. For the passage "Habitat: K = karst slope, M = meadow", the quote for M is '
+           '"M = meadow", not "Habitat: M = meadow". Other examples: "rocky scree (RS)", "3. three broods per season" '
+           '("" if not stated)')
+assert QUOTE_BASE in cr.PROMPT
+PROMPT_Q = cr.PROMPT.replace(QUOTE_BASE, QUOTE_Q)        # 2026-11-30: the base prompt, the quote contract only
+EXAMPLES += ["Habitat: K = karst slope, M = meadow", "Habitat: M = meadow"]
+PROMPTS = {"C": PROMPT_C, "base": cr.PROMPT, "Q": PROMPT_Q}
 
 
 def prompt_for(P, k, c, col, take, variant="C"):
