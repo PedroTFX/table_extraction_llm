@@ -1,0 +1,381 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/ptrindade/table_extraction_llm/.venv, got /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/ptrindade/table_extraction_llm/.venv, got /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/../../../.venv
+A. what gemma saw (base prompt, combined bundle, 8 passages / 6,000 characters)
+
+== Fiedler2021 t7c2  header 'Palaearctic'  GT trait ['Obligate myrmecophile']  bundle same as run: True
+   caption: ''
+   gold note: "a region column ('Palaearctic', 0/1); the note says region occurrence is a binary variable; the GT trait 'Obligate myrmecophile' belongs to "
+   P1 (a paragraph, p28, 1368 ch) gold for -; gemma quoted it for -: 'For each butterfly species, I scored whether its ant association is facultative or obligate (Fig. 1). Butterflies were scored as obligate myrmecophiles if their'
+   P2 (a paragraph, p78, 894 ch) gold for ['0', '1']; gemma quoted it for ['0', '1']: 'Explanation note: Compilation of ant visitors or hosts recorded at 523 Lycaenidae species, where the taxonomic identity of ants has been documented at genus or '
+   P3 (a row of table 6, t6r1, 120 ch) gold for -; gemma quoted it for -: 'Acrodipsas | aurata | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | Crematogaster sp. | Eastwood & Fraser 1999'
+   P4 (a row of table 6, t6r2, 150 ch) gold for -; gemma quoted it for -: 'Acrodipsas | brisbanensis | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | Papyrius nr. nitidus | Britton et al. 1995, Eastwood & Fraser 1999'
+   P5 (a row of table 6, t6r3, 160 ch) gold for -; gemma quoted it for -: 'Acrodipsas | cuprea | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | Crematogaster sp., Crematogaster nr. laeviceps | Samson 1999, Eastwood et al. 2008'
+   P6 (a row of table 6, t6r4, 145 ch) gold for -; gemma quoted it for -: 'Acrodipsas | illidgei | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | Crematogaster nr. laeviceps | Samson 1999, Eastwood & Fraser 1999'
+   P7 (a row of table 6, t6r5, 125 ch) gold for -; gemma quoted it for -: 'Acrodipsas | myrmecophila | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | Papyrius nr. nitidus | New & Britton 1997'
+   P8 (a row of table 6, t6r7, 133 ch) gold for -; gemma quoted it for -: 'Agriades | pheretiades | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | Formica subpilosa | Korb 1998, S.K. Korb pers. comm.'
+   the column's own words ['Palaearctic']: printed in 4 units; in the bundle: ['p28']
+      p28 prose: ', Neotropical, Afrotropical (Africa south of the Sahara, including Madagascar), Palaearctic, Oriental (S and SE Asia, including the Indo-Malayan archipelago), or Australian (Australia, New Guinea and surrounding islands). In the few cases where butterfly species occur in more than one faunal region,'
+      p54 prose: 'ralian region (35), and by Formica in the Nearctic (26). In the Neotropical and Palaearctic region, Camponotus ants were most frequently recorded at caterpillars (with 16 and 56 lycaenid species, respectively).'
+      t6r0c2 head cell: 'Palaearctic'
+      t7r0c2 head cell: 'Palaearctic'
+   table t7 header row(s): c0='Butterfly_Genus' | c1='Butterfly_Species' | c2='Palaearctic' | c3='Nearctic' | c4='Neotropical' | c5='S-Amerika' | c6='C-Amerika' | c7='Afrotropical'
+
+== Vidal2023 t11c14  header 'pol'  GT trait ['Degree of worker polymorphism']  bundle same as run: True
+   caption: ''
+   gold note: 'numbers never mapped to the polymorphism degrees'
+   P1 (a paragraph with a numbered list, p40, 1298 ch) gold for -; gemma quoted it for -: 'ssed vegetation cover and the diversity and composition of ant and bee communities. Within each study area, we compared a burned area with a nearby unburned are'
+   P2 (a paragraph with a numbered list, p46, 1069 ch) gold for -; gemma quoted it for -: 'rily selected areas in which older conifer forests had burned (n = 3614). To obtain as much homogeneity as possible among study areas, we further filtered the r'
+   P3 (a paragraph, p60, 722 ch) gold for -; gemma quoted it for -: 'Given the importance of plant community recovery in ant and bee community recovery, we explored whether vegetation cover formed natural groups based on time sin'
+   P4 (a paragraph with a numbered list, p70, 1449 ch) gold for -; gemma quoted it for -: 'rst, we characterized the taxonomic structure and composition of the ant and bee communities. We defined ant abundance $( \\mathrm { A _ { a n t s } } )$ as the '
+   P5 (a figure or table caption, p123, 634 ch) gold for -; gemma quoted it for ['1.0', '2.0', '3.0']: 'Fig. 4. Ant species occurrence and time since fire in burned plots. The species are sorted by decreasing order of occurrence $( \\mathrm { m e a n } \\pm \\mathrm '
+   P6 (a paragraph, p72, 538 ch) gold for -; gemma quoted it for -: 'To characterize the functional composition of ant and bee communities, we used two widely recognized approaches in ecological research: 1) the community weighte'
+   P7 (a row of table 8, t8r19, 61 ch) gold for -; gemma quoted it for -: 'cam14 | 2.0 | unb | 19.0 | 0.0 | 1.0 | 1.0 | 1.0 | 3.0 | 75.0'
+   P8 (a row of table 8, t8r23, 61 ch) gold for -; gemma quoted it for -: 'cen14 | 2.0 | unb | 23.0 | 1.0 | 1.0 | 0.0 | 1.0 | 3.0 | 75.0'
+   the column's own words []: printed in 0 units; in the bundle: []
+
+== Vidal2023 t11c8  header 'rec'  GT trait ['Foraging strategy']  bundle same as run: True
+   caption: ''
+   gold note: 'the categories are in a supplement table the paper does not print; numbers never mapped'
+   P1 (a paragraph with a numbered list, p40, 1298 ch) gold for -; gemma quoted it for -: 'ssed vegetation cover and the diversity and composition of ant and bee communities. Within each study area, we compared a burned area with a nearby unburned are'
+   P2 (a paragraph with a numbered list, p46, 1069 ch) gold for -; gemma quoted it for -: 'rily selected areas in which older conifer forests had burned (n = 3614). To obtain as much homogeneity as possible among study areas, we further filtered the r'
+   P3 (a paragraph, p60, 722 ch) gold for -; gemma quoted it for -: 'Given the importance of plant community recovery in ant and bee community recovery, we explored whether vegetation cover formed natural groups based on time sin'
+   P4 (a paragraph with a numbered list, p70, 1449 ch) gold for -; gemma quoted it for -: 'rst, we characterized the taxonomic structure and composition of the ant and bee communities. We defined ant abundance $( \\mathrm { A _ { a n t s } } )$ as the '
+   P5 (a figure or table caption, p123, 634 ch) gold for -; gemma quoted it for ['1.0', '2.0', '3.0']: 'Fig. 4. Ant species occurrence and time since fire in burned plots. The species are sorted by decreasing order of occurrence $( \\mathrm { m e a n } \\pm \\mathrm '
+   P6 (a paragraph, p72, 538 ch) gold for -; gemma quoted it for -: 'To characterize the functional composition of ant and bee communities, we used two widely recognized approaches in ecological research: 1) the community weighte'
+   P7 (a row of table 8, t8r19, 61 ch) gold for -; gemma quoted it for -: 'cam14 | 2.0 | unb | 19.0 | 0.0 | 1.0 | 1.0 | 1.0 | 3.0 | 75.0'
+   P8 (a row of table 8, t8r23, 61 ch) gold for -; gemma quoted it for -: 'cen14 | 2.0 | unb | 23.0 | 1.0 | 1.0 | 0.0 | 1.0 | 3.0 | 75.0'
+   the column's own words []: printed in 0 units; in the bundle: []
+
+== Wallon2024 t28c5  header '1'  GT trait ['Type of Food']  bundle same as run: True
+   caption: ''
+   gold note: 'a one-hot column (FoodPl) of a continuation table that prints no header (upstream)'
+   P1 (a figure or table caption, p253, 934 ch) gold for -; gemma quoted it for ['0', '1']: 'Table S2. Beetle species collected over the winter and the summer in all sites studied . Species taxonomy and trait attributes are given. Body size (Stand. body'
+   P2 (a row of table 24, t24r1, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Agyneta fuscipalpa | -0.65 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P3 (a row of table 24, t24r4, 102 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone atra | -0.73 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P4 (a row of table 24, t24r5, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone autumnalis | -0.98 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P5 (a row of table 24, t24r6, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone dentipalpis | -0.59 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P6 (a row of table 24, t24r10, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus bryantae | -0.83 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P7 (a row of table 24, t24r11, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus fradeorum | -0.18 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P8 (a row of table 24, t24r13, 103 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Oecobiidae | Oecobius navus | -0.49 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Ldisp'
+   the column's own words []: printed in 0 units; in the bundle: []
+
+== Wallon2024 t28c11  header '1'  GT trait ['Diel activity']  bundle same as run: True
+   caption: ''
+   gold note: 'a one-hot column (ActDay) of a continuation table that prints no header (upstream)'
+   P1 (a figure or table caption, p253, 934 ch) gold for -; gemma quoted it for ['0', '1']: 'Table S2. Beetle species collected over the winter and the summer in all sites studied . Species taxonomy and trait attributes are given. Body size (Stand. body'
+   P2 (a row of table 24, t24r1, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Agyneta fuscipalpa | -0.65 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P3 (a row of table 24, t24r4, 102 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone atra | -0.73 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P4 (a row of table 24, t24r5, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone autumnalis | -0.98 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P5 (a row of table 24, t24r6, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone dentipalpis | -0.59 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P6 (a row of table 24, t24r10, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus bryantae | -0.83 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P7 (a row of table 24, t24r11, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus fradeorum | -0.18 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P8 (a row of table 24, t24r13, 103 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Oecobiidae | Oecobius navus | -0.49 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Ldisp'
+   the column's own words []: printed in 0 units; in the bundle: []
+
+== Noriega2023 t7c11  header 'reloc.size / behav'  GT trait ['Relocation Size']  bundle same as run: True
+   caption: ''
+   gold note: 'codes abbreviate the guild and the size class the methods name'
+   P1 (a paragraph, p77, 956 ch) gold for ['endo.big', 'endo.med', 'endo.sma', 'klep.sma', 'para.big', 'para.med', 'para.sma', 'tele.big', 'tele.med', 'tele.sma']; gemma quoted it for ['endo.big', 'endo.med', 'endo.sma', 'klep.sma', 'para.big', 'para.med', 'para.sma', 'tele.big', 'tele.med', 'tele.sma']: 'Dung beetles comprising Geotrupidae and Scarabaeidae (including subfamilies Aphodiinae and Scarabaeinae) were identified to the level of species or morphospecie'
+   P2 (a row of table 8, t8r1005, 83 ch) gold for -; gemma quoted it for -: 'HUN01Int | Paracoprids | Scarabaeinae | Onthophagus_medius | 1.0 | Biomass | 0.0647'
+   P3 (a row of table 8, t8r1006, 83 ch) gold for -; gemma quoted it for -: 'HUN01Int | Paracoprids | Scarabaeinae | Onthophagus_medius | 2.0 | Biomass | 0.0217'
+   P4 (a row of table 8, t8r1007, 83 ch) gold for -; gemma quoted it for -: 'HUN01Ext | Paracoprids | Scarabaeinae | Onthophagus_medius | 3.0 | Biomass | 0.0269'
+   P5 (a row of table 8, t8r1008, 83 ch) gold for -; gemma quoted it for -: 'HUN01Ext | Paracoprids | Scarabaeinae | Onthophagus_medius | 4.0 | Biomass | 0.0412'
+   P6 (a row of table 8, t8r1009, 83 ch) gold for -; gemma quoted it for -: 'HUN01Ext | Paracoprids | Scarabaeinae | Onthophagus_medius | 5.0 | Biomass | 0.0437'
+   P7 (a row of table 8, t8r1010, 83 ch) gold for -; gemma quoted it for -: 'HUN01Ext | Paracoprids | Scarabaeinae | Onthophagus_medius | 6.0 | Biomass | 0.0296'
+   P8 (a row of table 8, t8r1011, 83 ch) gold for -; gemma quoted it for -: 'HUN01Ext | Paracoprids | Scarabaeinae | Onthophagus_medius | 7.0 | Biomass | 0.0339'
+
+== Normandin2017 t8c4  header 'Pollen specificity'  GT trait ['Lecty']  bundle same as run: True
+   caption: 'Table 4 (continued)'
+   gold note: 'the categories are named without codes'
+   P1 (a paragraph, p84, 722 ch) gold for ['O', 'P']; gemma quoted it for ['O', 'P']: 'We compiled ecological, life-history and morphological traits for all species recorded in this study. We chose six variables from a list of 30 variables of func'
+   P2 (a paragraph, p45, 846 ch) gold for -; gemma quoted it for -: 'The study was conducted in Montreal (45◦30 0 04 00 N: 73◦39 0 22 00 O) and Quebec City $\\left( 46^{\\circ}48^{\\prime}08^{\\prime\\prime} N : 71^{\\circ}15^{\\prime}5'
+   P3 (a paragraph, p92, 1500 ch) gold for -; gemma quoted it for -: 'real and 8,024 bees and 152 species for Quebec City. The mean number of bee per pan trap in Montreal $\\left( 27.56 \\pm 3.35 (SE) \\right)$ ) was significantly hi'
+   P4 (a paragraph, p93, 207 ch) gold for -; gemma quoted it for -: 'In Montreal, the mean number of abundant species per site $( 2 7 . 1 7 \\pm 0 . 7 6 )$ was also significantly higher $( t _ { 1 , 4 5 } = 2 1 . 3 0 , P < 0 . 0 0'
+   P5 (a paragraph, p99, 1137 ch) gold for -; gemma quoted it for -: '$\\pm \\: 1 4 8 . 5 2 )$ was significantly greater $( t _ { 1 , 4 5 } = 3 . 9 9 , P < 0 . 0 0 1 )$ compared to Quebec City $\\left( 1 0 . 0 0 \\pm 0 . 2 9 \\right.$ '
+   P6 (a row of table 0, t0r15, 80 ch) gold for -; gemma quoted it for -: 'Père-Marquette | JPM | Community garden | Montreal | 3,180 | 45,5399 | 73.595690'
+   P7 (a row of table 7, t7r1, 49 ch) gold for -; gemma quoted it for -: 'Colletes americanus Cresson, 1868 | 0 | 1 | N | P'
+   P8 (a row of table 7, t7r2, 48 ch) gold for -; gemma quoted it for -: 'Colletes simulans Cresson, 1868 | 11 | 1 | N | O'
+
+== Tonelli2021 t7c13  header 'Nesting patterns (see supplementary material S1 for details)'  GT trait ['Nesting Patterns']  bundle same as run: True
+   caption: ''
+   gold note: 'a numbered list in the supplement; items 10 and 11 after a page break (boundary queue)'
+   P1 (a paragraph, p162, 525 ch) gold for ['10', '11']; gemma quoted it for -: '10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu lato, Caccobius sensu lato, etc.); 11. No-nest buildi'
+   P2 (a paragraph, p157, 22 ch) gold for -; gemma quoted it for -: '## 5) Nesting patterns'
+   P3 (a row of table 5, t5r19, 131 ch) gold for -; gemma quoted it for -: 'Nesting patterns 8 (Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass) | X'
+   P4 (a paragraph with a numbered list, p152, 919 ch) gold for -; gemma quoted it for ['11', '5', '7', '8']: '1. Nest composed of a single brood mass located within the excrement; 2. Nest composed of several brood masses located within the excrement; 3. Nest composed of'
+   P5 (a paragraph with a numbered list, p154, 226 ch) gold for -; gemma quoted it for -: 'Due to the great variability in nest depth even in species with the same nesting pattern, we differentiated the species based on nest depth into: 0) within excr'
+   P6 (a paragraph, p56, 1062 ch) gold for -; gemma quoted it for -: 'The CWMs showed differences in 10 functional traits $(p < 0.05);$ : four related to body morphology (fresh body mass, hind tibiae length, abdomen length, and wi'
+   P7 (a row of table 5, t5r17, 55 ch) gold for -; gemma quoted it for ['2']: 'Nesting patterns 2 (Telecoprid medium-little sized) | X'
+   P8 (a row of table 5, t5r18, 56 ch) gold for -; gemma quoted it for -: 'Nesting patterns 5 (Paracoprid with large body size) | X'
+
+== Tonelli2021 t7c14  header 'Nest type (see supplementary material S1 for details)'  GT trait ['Nesting Type']  bundle same as run: True
+   caption: ''
+   gold note: "a numbered list; '0. No-nester' is its own paragraph (boundary queue)"
+   P1 (a paragraph with a numbered list, p152, 919 ch) gold for ['1', '3', '5', '7', '9']; gemma quoted it for ['0', '1', '3', '5', '7', '9']: '1. Nest composed of a single brood mass located within the excrement; 2. Nest composed of several brood masses located within the excrement; 3. Nest composed of'
+   P2 (a header cell of table 7, t7r0c15, 86 ch) gold for -; gemma quoted it for -: 'Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)'
+   P3 (a header cell of table 7, t7r0c16, 149 ch) gold for -; gemma quoted it for -: 'Horizontal nest distance (0=within trophic source; 1=starting within food source but with a horizontal extension; 2=short distance; 3=great distance)'
+   P4 (a paragraph with a numbered list, p154, 226 ch) gold for -; gemma quoted it for -: 'Due to the great variability in nest depth even in species with the same nesting pattern, we differentiated the species based on nest depth into: 0) within excr'
+   P5 (a paragraph with a numbered list, p156, 283 ch) gold for -; gemma quoted it for -: 'Based on the horizontal distance of the nest relative to the food source, we defined four categories: 0) within food source, 1) starting within food source but '
+   P6 (a paragraph, p153, 16 ch) gold for -; gemma quoted it for -: '## 3) Nest depth'
+   P7 (a paragraph, p157, 22 ch) gold for -; gemma quoted it for -: '## 5) Nesting patterns'
+   P8 (a paragraph, p162, 525 ch) gold for -; gemma quoted it for -: '10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu lato, Caccobius sensu lato, etc.); 11. No-nest buildi'
+
+== Uemori2022 t3c1  header 'Table S1. All functional traits, distribution index, and feeding guild of each species / Trophic level'  GT trait ['Trophic level']  bundle same as run: True
+   caption: ''
+   gold note: 'definitions table rows whose numbers are glued to the words'
+   P1 (a paragraph, p63, 1458 ch) gold for -; gemma quoted it for ['2', '3']: 'Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenoptera (rank 2); hyper predators feeding Araneae, Diptera, and predator Hymenoptera (rank 3). The trophi'
+   P2 (a paragraph, p80, 992 ch) gold for -; gemma quoted it for -: 'All samples were pooled for each elevation before analysis. The community was analyzed in two different ways: (1) all Aculeata and (2) three guilds (pollinator,'
+   P3 (a row of table 1, t1r1, 102 ch) gold for ['1', '2', '3']; gemma quoted it for -: 'Trophic level | 1. herbivorous2. primary predators3. hyper predators | Decrease | Uemori et al. (2021)'
+   P4 (a paragraph, p57, 346 ch) gold for ['1']; gemma quoted it for ['1']: 'We selected six functional traits expected to respond to changes in elevation: trophic level, seasonal duration, body size, elevational range, nesting position,'
+   P5 (a paragraph, p98, 527 ch) gold for -; gemma quoted it for -: 'For the parasitoid community, abundance and SR did not show significant patterns with elevation (Table 3, Figures 2d, DF = 10). The SD decreased with increasing'
+   P6 (a paragraph, p97, 895 ch) gold for -; gemma quoted it for -: 'For the predator community, the abundance did not show a significant pattern with elevation (Table 3; Figure 4c, DF = 9). However, the SR decreased with increas'
+   P7 (a paragraph, p73, 536 ch) gold for -; gemma quoted it for -: 'TA B L E 3 Linear regression correlation coefficient between elevation and abundance, species richness (SR), species diversity (SD), functional diversities (FDs'
+   P8 (a paragraph with a numbered list, p65, 463 ch) gold for -; gemma quoted it for -: 'We also considered the species distribution bias, which reflects species dispersion and adaptation to temperature. The distribution index selected by Uemori et '
+
+== Uemori2022 t3c6  header 'Table S1. All functional traits, distribution index, and feeding guild of each species / Soil dependence'  GT trait ['Soil dependence']  bundle same as run: True
+   caption: ''
+   gold note: ''
+   P1 (a paragraph, p80, 992 ch) gold for -; gemma quoted it for -: 'All samples were pooled for each elevation before analysis. The community was analyzed in two different ways: (1) all Aculeata and (2) three guilds (pollinator,'
+   P2 (a paragraph, p57, 346 ch) gold for -; gemma quoted it for -: 'We selected six functional traits expected to respond to changes in elevation: trophic level, seasonal duration, body size, elevational range, nesting position,'
+   P3 (a paragraph, p64, 1000 ch) gold for -; gemma quoted it for ['1', '2']: 'during overwintering were identified: below-ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank 2'
+   P4 (a row of table 1, t1r6, 127 ch) gold for ['1', '2']; gemma quoted it for -: 'Soil dependence of food resource | 1. herbivorous cycle2. detritivorous cycle | Increase (increase detritivorous cycle species)'
+   P5 (a paragraph, p97, 895 ch) gold for -; gemma quoted it for -: 'For the predator community, the abundance did not show a significant pattern with elevation (Table 3; Figure 4c, DF = 9). However, the SR decreased with increas'
+   P6 (a paragraph, p8, 55 ch) gold for -; gemma quoted it for -: 'Kazushige Uemori 1 | Toshiharu Mita 2 | Takuo Hishi 3,4'
+   P7 (a paragraph with a numbered list, p65, 463 ch) gold for -; gemma quoted it for -: 'We also considered the species distribution bias, which reflects species dispersion and adaptation to temperature. The distribution index selected by Uemori et '
+   P8 (a row of table 1, t1r1, 102 ch) gold for -; gemma quoted it for -: 'Trophic level | 1. herbivorous2. primary predators3. hyper predators | Decrease | Uemori et al. (2021)'
+
+== Guariento2020 t4c17  header 'Imago_on_non-nectar_food-sources'  GT trait ['Adult feeding']  bundle same as run: True
+   caption: ''
+   gold note: 'one 0/1 legend per variable, all in the same section'
+   P1 (a paragraph, p186, 163 ch) gold for ['0', '1']; gemma quoted it for ['0', '1']: 'Imago_on_non-nectar_food-sources: 0 – adults feed on flower nectar; 1 – adult moths known to regularly visit rotting fruits an related non-floral nutrient sourc'
+   P2 (a paragraph, p185, 190 ch) gold for -; gemma quoted it for -: 'Functional_proboscis: 0 – proboscis reduced an non-functional; 0.5 – proboscis reduced, but can be used to access at least water and very open nutrient sources;'
+   P3 (a paragraph, p179, 97 ch) gold for -; gemma quoted it for -: 'Hibernation_Imago: 0 – no hibernation as adult recorded; 1 – hibernation in adult stage recorded.'
+   P4 (a paragraph, p184, 158 ch) gold for -; gemma quoted it for -: 'Larval_host-plant_families: number of host families recorded in evaluated sources. Species known to feed on plant species in just one genus are scored as 0.5.'
+   P5 (a row of table 1, t1r11, 49 ch) gold for -; gemma quoted it for -: 'Hibernation_Imago | 3.98 | 0.0334 | 0.27 | 0.8443'
+   P6 (a row of table 1, t1r15, 65 ch) gold for -; gemma quoted it for -: 'Adult on non-nectar resources | 134.12 | < 0.0001 | 7.43 | 0.0013'
+   P7 (a paragraph, p170, 93 ch) gold for -; gemma quoted it for -: 'Diurnal_activity: 0 – strictly nocturnal; 1 – adults at least partially flying during daytime'
+   P8 (a paragraph, p174, 104 ch) gold for -; gemma quoted it for -: 'Female_flightless: 0 – females with wings well developed; 1 – females with reduced wings, unable to fly.'
+
+== AmbspergTraun1991 t0c4  header 'Feeding group† / Mastotermitidae'  GT trait ['Feeding group']  bundle same as run: True
+   caption: 'Table 1 Percentage occurrence, nesting and feeding habits and microhabitat locations of termite species collected in Charles Darwin National Park near'
+   gold note: 'table note under the table; the header carries the mark † that opens the note'
+   P1 (a paragraph, p37, 214 ch) gold for ['P', 'S', 'W', 'W/S']; gemma quoted it for ['S', 'W', 'W/S']: '†P, polyphagous; S, soil; W, wood; W/S, wood/soil interface. ‡A, arboreal; H, hypogeal; M, mound; M(O), found in mounds of other termites; W, wood. §B, bait; LD'
+   P2 (a paragraph, p22, 751 ch) gold for -; gemma quoted it for -: 'The study was conducted at CDNP, situated 5.5 km east of Darwin (12°27′S, 130°50′E) in the NT, Australia. The park vegetation is representative of typical north'
+   P3 (a paragraph, p56, 304 ch) gold for -; gemma quoted it for -: 'species were identified: S. actuosus, M. boreus, Heterotermes vagus, Heterotermes venustus and M. serratus. The genus Heterotermes was only recorded from baits '
+   P4 (a paragraph, p57, 345 ch) gold for -; gemma quoted it for -: 'No single species dominated baits. The frequency of occurrence of four species (S. actuosus, M. boreus, H. vagus and H. venustus) was similar, ranging from 19% '
+   P5 (a paragraph, p74, 657 ch) gold for -; gemma quoted it for -: 'species) and even the species-poor monsoon forest sites (23 species) of Braithwaite et al. (1988). The lack of repeated/ seasonal sampling and the fewer sites s'
+   P6 (a paragraph, p84, 969 ch) gold for -; gemma quoted it for -: 'The results of the current study only partially support the a priori predictions for termite feeding groups at CDNP, based on the work of Braithwaite et al. (19'
+   P7 (a row of table 1, t1r3, 19 ch) gold for -; gemma quoted it for -: 'S. actuosus | 14.6%'
+
+== Keller1998 t1c6  header 'Colony founding'  GT trait ['colony founding']  bundle same as run: True
+   caption: 'Table 1 (continued)'
+   gold note: "'I, D^b' is 'I, D' with a reference mark"
+   P1 (a figure or table caption, p18, 541 ch) gold for ['D', 'I', 'I, D', 'I, D^b']; gemma quoted it for ['D', 'I', 'I, D']: 'Table 1. Lifespan (years) , queen number and mode of colony founding in ants. M: species that are primarily monogynous. P: species that are primarily polygynous'
+   P2 (a paragraph, p35, 779 ch) gold for -; gemma quoted it for -: '- k This species was classified as independent founding by Keller and Genoud (1 997) because queens kill all adult individuals of the host colonies thus prevent'
+   P3 (a paragraph, p8, 860 ch) gold for -; gemma quoted it for -: 'Comparative studies are increasingly used to identify factors responsible for the evolution of plant and animal phenotypes and social insects provide ideal syst'
+   P4 (a paragraph, p14, 1097 ch) gold for -; gemma quoted it for -: 'The aim of the present paper is to make available information on the lifespan of ant and termite queens that I collected from the literature and unpublished obs'
+   P5 (a paragraph, p52, 1021 ch) gold for -; gemma quoted it for -: 'I encountered several problems while classifying species as monogyne or polygyne. In most cases species were categorized without any indication of the number of'
+   P6 (a paragraph, p58, 504 ch) gold for -; gemma quoted it for -: 'I thank A. Buschinger, D. Cherix, S. Cover, G. Elmes, E. Fjerdingstad, D. Gordon, J. Heinze, B. Hölldobler, R. Leuthold, C. Nalepa, P. Pamilo, L. Plateaux, S. P'
+   P7 (a row of table 0, t0r16, 97 ch) gold for -; gemma quoted it for -: 'Formica sanguinea | 20.0 | 25 | M, P | 57 | I, D, Pa^g | 22 | based on 1 queen in laboratory nest'
+   P8 (a row of table 2, t2r8, 130 ch) gold for -; gemma quoted it for -: 'Solenopsis invicta | 5.8–6.8 | 3 | M, P^e | 71 | I, D | 71, 74 | Inferred from the age of colonies and rate of sperm use of queens'
+
+== Wallon2024 t35c14  header '1'  GT trait ['Presence of iridescence on beetle cuticle']  bundle same as run: True
+   caption: ''
+   gold note: "printed in the caption; the GT-wording check missed it (GT 'Yes'/'No')"
+   P1 (a figure or table caption, p253, 934 ch) gold for ['0', '1']; gemma quoted it for ['0', '1']: 'Table S2. Beetle species collected over the winter and the summer in all sites studied . Species taxonomy and trait attributes are given. Body size (Stand. body'
+   P2 (a row of table 24, t24r1, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Agyneta fuscipalpa | -0.65 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P3 (a row of table 24, t24r4, 102 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone atra | -0.73 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P4 (a row of table 24, t24r5, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone autumnalis | -0.98 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P5 (a row of table 24, t24r6, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Erigone dentipalpis | -0.59 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P6 (a row of table 24, t24r10, 108 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus bryantae | -0.83 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P7 (a row of table 24, t24r11, 109 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Linyphiidae | Mermessus fradeorum | -0.18 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Hdisp'
+   P8 (a row of table 24, t24r13, 103 ch) gold for -; gemma quoted it for -: 'Arachnida | Araneae | Oecobiidae | Oecobius navus | -0.49 | 0 | 1 | 0 | 0 | 0 | EDS | 1 | 1 | 1 | Ldisp'
+
+
+B. gemma4:e4b-it-qat probes (base prompt and schema, temperature 0)
+
+== Fiedler2021 t7c2
+    [B0 same prompt] '0'          (convention; gold 'does not occur in the Palaearctic (no)') -> stated 'not obligate' | quote 'obligate (1) or not (0)' P2 | auto ?
+    [B0 same prompt] '1'          (convention; gold 'occurs in the Palaearctic (yes)') -> stated 'obligate' | quote 'obligate (1) or not (0)' P2 | auto ?
+   B2 the passage(s) gemma quoted removed [2]:
+    [B2 decoy removed] '0'          (convention; gold 'does not occur in the Palaearctic (no)') -> stated 'Palaearctic' | quote 'Palaearctic' P1 | auto ?
+    [B2 decoy removed] '1'          (convention; gold 'occurs in the Palaearctic (yes)') -> stated 'Palaearctic' | quote 'Palaearctic' P1 | auto ?
+
+== Vidal2023 t11c14
+    [B0 same prompt] '1.0'        (not defined; gold 'Low') -> stated 'fire occurred 0 to 4 years ago' | quote 'category 1: fire occurred 0 to 4 years ago' P5 | auto ?
+    [B0 same prompt] '3.0'        (not defined; gold 'High') -> stated 'fire occurred 15 to 41 years ago' | quote 'category 3: fire occurred 15 to 41 years ago' P5 | auto ?
+    [B0 same prompt] '2.0'        (not defined; gold 'Medium') -> stated 'fire occurred 7 to 12 years ago' | quote 'category 2: fire occurred 7 to 12 years ago' P5 | auto ?
+   B2 the passage(s) gemma quoted removed [5]:
+    [B2 decoy removed] '1.0'        (not defined; gold 'Low') -> stated 'fire occurred 0 to 4 years ago' | quote 'category 1—fire occurred 0 to 4 years ago' P3 | auto ?
+    [B2 decoy removed] '3.0'        (not defined; gold 'High') -> stated 'fire occurred 15 to 41 years ago' | quote 'category 3—fire occurred 15 to 41 years ago' P3 | auto ?
+    [B2 decoy removed] '2.0'        (not defined; gold 'Medium') -> stated 'fire occurred 7 to 12 years ago' | quote 'category 2—fire occurred 7 to 12 years ago' P3 | auto ?
+
+== Vidal2023 t11c8
+    [B0 same prompt] '1.0'        (not defined; gold 'Individual') -> stated 'fire occurred 0 to 4 years ago' | quote 'category 1: fire occurred 0 to 4 years ago' P5 | auto ?
+    [B0 same prompt] '2.0'        (not defined; gold 'Group') -> stated 'fire occurred 7 to 12 years ago' | quote 'category 2: fire occurred 7 to 12 years ago' P5 | auto ?
+    [B0 same prompt] '3.0'        (not defined; gold 'Collective') -> stated 'fire occurred 15 to 41 years ago' | quote 'category 3: fire occurred 15 to 41 years ago' P5 | auto ?
+   B2 the passage(s) gemma quoted removed [5]:
+    [B2 decoy removed] '1.0'        (not defined; gold 'Individual') -> stated 'fire occurred 0 to 4 years ago' | quote 'category 1—fire occurred 0 to 4 years ago' P3 | auto ?
+    [B2 decoy removed] '2.0'        (not defined; gold 'Group') -> stated 'fire occurred 7 to 12 years ago' | quote 'category 2—fire occurred 7 to 12 years ago' P3 | auto ?
+    [B2 decoy removed] '3.0'        (not defined; gold 'Collective') -> stated 'fire occurred 15 to 41 years ago' | quote 'category 3—fire occurred 15 to 41 years ago' P3 | auto ?
+
+== Wallon2024 t28c5
+    [B0 same prompt] '1'          (convention; gold 'feeds on plants: yes (1) / no (0)') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto ?
+    [B0 same prompt] '0'          (convention; gold 'feeds on plants: yes (1) / no (0)') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto ?
+   B2 the passage(s) gemma quoted removed [1]:
+    [B2 decoy removed] '1'          (convention; gold 'feeds on plants: yes (1) / no (0)') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B2 decoy removed] '0'          (convention; gold 'feeds on plants: yes (1) / no (0)') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+
+== Wallon2024 t28c11
+    [B0 same prompt] '1'          (convention; gold 'active during the day: yes (1) / no (0)') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto ?
+    [B0 same prompt] '0'          (convention; gold 'active during the day: yes (1) / no (0)') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto ?
+   B2 the passage(s) gemma quoted removed [1]:
+    [B2 decoy removed] '1'          (convention; gold 'active during the day: yes (1) / no (0)') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B2 decoy removed] '0'          (convention; gold 'active during the day: yes (1) / no (0)') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+
+== Noriega2023 t7c11
+    [B0 same prompt] 'endo.sma'   (abbreviation; gold 'small endocoprids') -> stated 'endocoprids' | quote 'endocoprids (dwellers)' P1 | auto ?
+    [B0 same prompt] 'endo.med'   (abbreviation; gold 'medium endocoprids') -> stated 'endocoprids' | quote 'endocoprids (dwellers)' P1 | auto ?
+    [B0 same prompt] 'para.sma'   (abbreviation; gold 'small paracoprids') -> stated 'paracoprids' | quote 'paracoprids (tunnelers)' P1 | auto ?
+    [B0 same prompt] 'para.big'   (abbreviation; gold 'big paracoprids') -> stated 'paracoprids' | quote 'paracoprids (tunnelers)' P1 | auto ?
+    [B0 same prompt] 'tele.big'   (abbreviation; gold 'big telecoprids') -> stated 'telecoprids' | quote 'telecoprids (rollers)' P1 | auto ?
+    [B0 same prompt] 'tele.sma'   (abbreviation; gold 'small telecoprids') -> stated 'telecoprids' | quote 'telecoprids (rollers)' P1 | auto ?
+    [B0 same prompt] 'tele.med'   (abbreviation; gold 'medium telecoprids') -> stated 'telecoprids' | quote 'telecoprids (rollers)' P1 | auto ?
+    [B0 same prompt] 'para.med'   (abbreviation; gold 'medium paracoprids') -> stated 'paracoprids' | quote 'paracoprids (tunnelers)' P1 | auto ?
+    [B0 same prompt] 'klep.sma'   (abbreviation; gold 'small kleptocoprids') -> stated 'kleptocoprids' | quote 'kleptocoprids (kleptoparasites)' P1 | auto ?
+    [B0 same prompt] 'endo.big'   (abbreviation; gold 'big endocoprids') -> stated 'endocoprids' | quote 'endocoprids (dwellers)' P1 | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['endo.sma', 'endo.med', 'para.sma', 'para.big', 'tele.big', 'tele.sma', 'tele.med', 'para.med', 'klep.sma', 'endo.big']:
+    [B1 gold only] 'endo.sma'   (abbreviation; gold 'small endocoprids') -> stated 'endocoprids (dwellers) combined with the average body size of each spe' | quote 'endocoprids (dwellers)' P1 | auto right
+    [B1 gold only] 'endo.med'   (abbreviation; gold 'medium endocoprids') -> stated 'endocoprids (dwellers) combined with the average body size of each spe' | quote 'endocoprids (dwellers)' P1 | auto right
+    [B1 gold only] 'para.sma'   (abbreviation; gold 'small paracoprids') -> stated 'paracoprids (tunnelers) combined with the average body size of each sp' | quote 'paracoprids (tunnelers)' P1 | auto right
+    [B1 gold only] 'para.big'   (abbreviation; gold 'big paracoprids') -> stated 'paracoprids (tunnelers) combined with the average body size of each sp' | quote 'paracoprids (tunnelers)' P1 | auto ?
+    [B1 gold only] 'tele.big'   (abbreviation; gold 'big telecoprids') -> stated 'telecoprids (rollers) combined with the average body size of each spec' | quote 'telecoprids (rollers)' P1 | auto ?
+    [B1 gold only] 'tele.sma'   (abbreviation; gold 'small telecoprids') -> stated 'telecoprids (rollers) combined with the average body size of each spec' | quote 'telecoprids (rollers)' P1 | auto right
+    [B1 gold only] 'tele.med'   (abbreviation; gold 'medium telecoprids') -> stated 'telecoprids (rollers) combined with the average body size of each spec' | quote 'telecoprids (rollers)' P1 | auto right
+    [B1 gold only] 'para.med'   (abbreviation; gold 'medium paracoprids') -> stated 'paracoprids (tunnelers) combined with the average body size of each sp' | quote 'paracoprids (tunnelers)' P1 | auto right
+    [B1 gold only] 'klep.sma'   (abbreviation; gold 'small kleptocoprids') -> stated 'kleptocoprids (kleptoparasites) combined with the average body size of' | quote 'kleptocoprids (kleptoparasites)' P1 | auto right
+    [B1 gold only] 'endo.big'   (abbreviation; gold 'big endocoprids') -> stated 'endocoprids (dwellers) combined with the average body size of each spe' | quote 'endocoprids (dwellers)' P1 | auto ?
+
+== Normandin2017 t8c4
+    [B0 same prompt] 'P'          (abbreviation; gold 'polylectic') -> stated 'pollen specialization (oligolectic, polylectic)' | quote 'pollen specialization (oligolectic, polylectic)' P1 | auto right
+    [B0 same prompt] 'O'          (abbreviation; gold 'oligolectic') -> stated 'pollen specialization (oligolectic, polylectic)' | quote 'pollen specialization (oligolectic, polylectic)' P1 | auto right
+   B1 only the 1 passage(s) with the gold evidence of ['P', 'O']:
+    [B1 gold only] 'P'          (abbreviation; gold 'polylectic') -> not stated 'not stated' | quote '' P1 | auto ?
+    [B1 gold only] 'O'          (abbreviation; gold 'oligolectic') -> not stated 'not stated' | quote '' P1 | auto ?
+
+== Tonelli2021 t7c13
+    [B0 same prompt] '11'         (defined; gold 'No-nest building') -> stated 'Nest composed of several brood balls per chamber located underground i' | quote '11. Nest composed of several brood balls per chamber located' P4 | auto ?
+    [B0 same prompt] '8'          (defined; gold 'Paracoprid 4') -> stated 'Nest composed of several isolated brood balls located underground in a' | quote '8. Nest composed of several isolated brood balls located und' P4 | auto ?
+    [B0 same prompt] '5'          (defined; gold 'Paracoprid 1') -> stated 'Nest composed of several isolated brood masses located underground in ' | quote '5. Nest composed of several isolated brood masses located un' P4 | auto ?
+    [B0 same prompt] '7'          (defined; gold 'Paracoprid 3') -> stated 'Nest composed of a single brood ball located underground in a simple n' | quote '7. Nest composed of a single brood ball located underground ' P4 | auto ?
+    [B0 same prompt] '10'         (defined; gold 'Cleptocoprid') -> stated 'Nest composed of several isolated brood balls located underground in a' | quote '10. Nest composed of several isolated brood balls located un' P4 | auto ?
+    [B0 same prompt] '2'          (defined; gold 'Telecoprid 2') -> stated 'Telecoprid medium-little sized' | quote 'Nesting patterns 2 (Telecoprid medium-little sized)' P7 | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['11', '8', '5', '7', '10']:
+    [B1 gold only] '11'         (defined; gold 'No-nest building') -> stated 'No-nest building: eggs are laid within dung pat without brood ball con' | quote '11. No-nest building: eggs are laid within dung pat without ' P1 | auto right
+    [B1 gold only] '8'          (defined; gold 'Paracoprid 4') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B1 gold only] '5'          (defined; gold 'Paracoprid 1') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B1 gold only] '7'          (defined; gold 'Paracoprid 3') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B1 gold only] '10'         (defined; gold 'Cleptocoprid') -> stated 'Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodi' | quote '10. Cleptocoprid: use of brood masses/balls of other species' P1 | auto right
+
+== Tonelli2021 t7c14
+    [B0 same prompt] '0'          (defined; gold 'no-nester') -> stated 'Nest composed of a single brood mass located within the excrement' | quote '1. Nest composed of a single brood mass located within the e' P1 | auto ?
+    [B0 same prompt] '1'          (defined; gold 'nest composed of a single brood mass located within the excrement') -> stated 'Nest composed of several isolated brood masses located underground in ' | quote '5. Nest composed of several isolated brood masses located un' P1 | auto ?
+    [B0 same prompt] '3'          (defined; gold 'nest composed of a single brood mass located underground in a simple nest') -> stated 'Nest composed of a single brood mass located underground in a simple n' | quote '3. Nest composed of a single brood mass located underground ' P1 | auto right
+    [B0 same prompt] '5'          (defined; gold 'nest composed of several isolated brood masses located underground in a compound nest') -> stated 'Nest composed of several isolated brood masses located underground in ' | quote '5. Nest composed of several isolated brood masses located un' P1 | auto right
+    [B0 same prompt] '9'          (defined; gold 'nest composed of several brood balls per chamber located underground in a simple nest') -> stated 'Nest composed of several brood balls per chamber located underground i' | quote '9. Nest composed of several brood balls per chamber located ' P1 | auto right
+    [B0 same prompt] '7'          (defined; gold 'nest composed of a single brood ball located underground in a simple nest') -> stated 'Nest composed of a single brood ball located underground in a simple n' | quote '7. Nest composed of a single brood ball located underground ' P1 | auto right
+   B1 only the 1 passage(s) with the gold evidence of ['0', '1']:
+    [B1 gold only] '0'          (defined; gold 'no-nester') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+    [B1 gold only] '1'          (defined; gold 'nest composed of a single brood mass located within the excrement') -> stated 'Nest composed of a single brood mass located within the excrement' | quote '1. Nest composed of a single brood mass located within the e' P1 | auto right
+
+== Uemori2022 t3c1
+    [B0 same prompt] '2'          (defined; gold 'primary predators') -> stated 'Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenoptera' | quote 'Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenopte' P1 | auto ?
+    [B0 same prompt] '3'          (defined; gold 'hyper predators') -> stated 'hyper predators feeding Araneae, Diptera, and predator Hymenoptera' | quote 'hyper predators feeding Araneae, Diptera, and predator Hymen' P1 | auto right
+    [B0 same prompt] '1'          (defined; gold 'herbivorous') -> stated 'pollinator bees' | quote 'pollinator bees (rank 1)' P4 | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['2']:
+    [B1 gold only] '2'          (defined; gold 'primary predators') -> stated 'primary predators' | quote '2. primary predators' P1 | auto right
+
+== Uemori2022 t3c6
+    [B0 same prompt] '2'          (defined; gold 'detritivorous cycle') -> stated 'Aculeata feeding flowers and above-ground animals (herbivorous cycle; ' | quote 'Aculeata feeding flowers and above-ground animals (herbivoro' P3 | auto ?
+    [B0 same prompt] '1'          (defined; gold 'herbivorous cycle') -> stated 'Aculeata feeding soil animals (detritivorous cycle; as in beetle larva' | quote 'Aculeata feeding soil animals (detritivorous cycle; as in be' P3 | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['2', '1']:
+    [B1 gold only] '2'          (defined; gold 'detritivorous cycle') -> stated 'detritivorous cycle' | quote '2. detritivorous cycle' P1 | auto right
+    [B1 gold only] '1'          (defined; gold 'herbivorous cycle') -> stated 'herbivorous cycle' | quote '1. herbivorous cycle' P1 | auto right
+
+== Guariento2020 t4c17
+    [B0 same prompt] '0'          (defined; gold 'adults feed on flower nectar') -> stated 'adult moths known to regularly visit rotting fruits an related non-flo' | quote '0 – adults feed on flower nectar' P1 | auto ?
+    [B0 same prompt] '1'          (defined; gold 'adult moths known to regularly visit rotting fruits and related non-floral nutrient sources') -> stated 'adult moths known to regularly visit rotting fruits an related non-flo' | quote '1 – adult moths known to regularly visit rotting fruits an r' P1 | auto right
+   B1 only the 1 passage(s) with the gold evidence of ['0']:
+    [B1 gold only] '0'          (defined; gold 'adults feed on flower nectar') -> stated 'adult moths feed on flower nectar' | quote '0 – adults feed on flower nectar' P1 | auto right
+
+== AmbspergTraun1991 t0c4
+    [B0 same prompt] 'W'          (defined; gold 'wood') -> stated 'wood' | quote 'W, wood' P1 | auto right
+    [B0 same prompt] 'S'          (defined; gold 'soil') -> stated 'soil' | quote 'S, soil' P1 | auto right
+    [B0 same prompt] 'W/S'        (defined; gold 'wood/soil interface') -> stated 'wood/soil interface' | quote 'W/S, wood/soil interface' P1 | auto right
+    [B0 same prompt] 'P'          (defined; gold 'polyphagous') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['P']:
+    [B1 gold only] 'P'          (defined; gold 'polyphagous') -> not stated 'not stated' | quote '' P1 | auto ?
+
+== Keller1998 t1c6
+    [B0 same prompt] 'I'          (defined; gold 'found new colonies primarily through independent colony founding') -> stated 'species that found new colonies primarily through independent colony f' | quote 'I: species that found new colonies primarily through indepen' P1 | auto right
+    [B0 same prompt] 'D'          (defined; gold 'generally use a dependent colony founding') -> stated 'species that generally use a dependent colony founding' | quote 'D : species that generally use a dependent colony founding' P1 | auto right
+    [B0 same prompt] 'I, D'       (defined; gold 'found new colonies independently and dependently') -> stated 'species that found new colonies independently and dependently' | quote 'Similarly, species that found new colonies independently and' P1 | auto right
+    [B0 same prompt] 'I, D^b'     (defined; gold 'found new colonies independently and dependently') -> not stated 'not stated' | quote 'not stated' not stated | auto ?
+   B1 only the 1 passage(s) with the gold evidence of ['I, D^b']:
+    [B1 gold only] 'I, D^b'     (defined; gold 'found new colonies independently and dependently') -> not stated 'not stated' | quote '' P1 | auto ?
+
+== Wallon2024 t35c14
+    [B0 same prompt] '1'          (defined; gold 'presence') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto right
+    [B0 same prompt] '0'          (defined; gold 'absence') -> stated 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto right
+   B1 only the 1 passage(s) with the gold evidence of ['1', '0']:
+    [B1 gold only] '1'          (defined; gold 'presence') -> stated 'Presence' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto right
+    [B1 gold only] '0'          (defined; gold 'absence') -> stated 'absence' | quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' P1 | auto right
+
+
+C. nimble:9b-q4-gpu, the same full prompts (capacity probe)
+
+== Fiedler2021 t7c2
+    error HTTP Error 400: Bad Request
+
+== Vidal2023 t11c14
+    error HTTP Error 400: Bad Request
+
+== Vidal2023 t11c8
+    error HTTP Error 400: Bad Request
+
+== Wallon2024 t28c5
+    error HTTP Error 400: Bad Request
+
+== Wallon2024 t28c11
+    error HTTP Error 400: Bad Request
+
+== Noriega2023 t7c11
+    error HTTP Error 400: Bad Request
+
+== Normandin2017 t8c4
+    error HTTP Error 400: Bad Request
+
+== Tonelli2021 t7c13
+    error HTTP Error 400: Bad Request
+
+== Tonelli2021 t7c14
+    error HTTP Error 400: Bad Request
+
+== Uemori2022 t3c1
+    error HTTP Error 400: Bad Request
+
+== Uemori2022 t3c6
+    error HTTP Error 400: Bad Request
+
+== Guariento2020 t4c17
+    error HTTP Error 400: Bad Request
+
+== AmbspergTraun1991 t0c4
+    error HTTP Error 400: Bad Request
+
+== Keller1998 t1c6
+    error HTTP Error 400: Bad Request
+
+== Wallon2024 t35c14
+    error HTTP Error 400: Bad Request
+-> /home/ptrindade/decode_diag_2026-11-30/DIAG.txt
