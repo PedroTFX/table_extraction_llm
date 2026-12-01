@@ -1,0 +1,29 @@
+Step 3B analysis: the legend -> column decision
+
+gemma4, gold as fixed before the run: recall 100/155 (65%); precision 100/127 (79%); siblings accepted 10/69; others accepted 17/296
+      this column   100    53     2
+      sibling        10    49    10
+      other          17    31   248
+gemma4, gold audited: recall 109/165 (66%); precision 109/127 (86%); siblings accepted 3/61; others accepted 15/294
+      this column   109    54     2
+      sibling         3    48    10
+      other          15    31   248
+granite4.2, gold as fixed before the run: recall 95/155 (61%); precision 95/123 (77%); siblings accepted 7/69; others accepted 21/296
+      this column    95    34    26
+      sibling         7    19    43
+      other          21     9   266
+granite4.2, gold audited: recall 99/165 (60%); precision 99/123 (80%); siblings accepted 4/61; others accepted 20/294
+      this column    99    37    29
+      sibling         4    17    40
+      other          20     8   266
+
+the gate on the step 3A readers' accepted outputs (a meaning stands only if a passage it cites is judged 'this column'):
+  reader     judge          C1 right/198   C2 wrong codes, rows  C3  C4 rows right | removed: right codes/rows, wrong+invented codes/rows
+  gemma4     none          155 78.3% FAIL   6, 1.54% FAIL  1 PASS  83.3% PASS | 0/0, 0/0
+  gemma4     gemma4        131 66.2% FAIL   0, 0.00% PASS  0 PASS  76.8% FAIL | 24/514, 7/244
+  gemma4     granite4.2    135 68.2% FAIL   0, 0.00% PASS  1 PASS  81.1% FAIL | 20/172, 6/121
+  gemma4     perfect       155 78.3% FAIL   0, 0.00% PASS  1 PASS  83.3% PASS | 0/0, 6/121
+  granite4.2 none          134 67.7% FAIL   3, 0.78% PASS  0 PASS  71.0% FAIL | 0/0, 0/0
+  granite4.2 gemma4        122 61.6% FAIL   0, 0.00% PASS  0 PASS  68.4% FAIL | 12/200, 3/61
+  granite4.2 granite4.2    118 59.6% FAIL   0, 0.00% PASS  0 PASS  68.9% FAIL | 16/158, 3/61
+  granite4.2 perfect       134 67.7% FAIL   0, 0.00% PASS  0 PASS  71.0% FAIL | 0/0, 3/61
