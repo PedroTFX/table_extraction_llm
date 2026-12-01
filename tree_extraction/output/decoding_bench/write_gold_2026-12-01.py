@@ -2,7 +2,9 @@
 
 The earlier gold records relationship 1, code -> meaning, with minimal quotes. This revision adds relationship 2 for
 every column with printed meanings (64 columns; Chichorro's two in-row-key columns stay set aside): why that legend
-belongs to that column. Codes, statuses, meanings and quotes are unchanged.
+belongs to that column. Codes, meanings and quotes are otherwise unchanged; Uemori2022 t3c6's two codes take the
+status 'conflicting' (the paper prints two keys; the table's key stays in 'meaning', the text's in 'meaning_text'),
+which the scoring reports apart from the criteria.
 
 col["identity"] = {
   "kind":   how the paper ties the legend to the variable:
@@ -119,6 +121,15 @@ AUDIT = {
                               "for 'ReddishBrown' is the paper's own definition, not a hallucination.",
 }
 
+# a column whose paper prints two keys: status 'conflicting', both keys recorded, scored apart (neither key penalised)
+# until the user decides which is authoritative (the review of 2026-12-01)
+CONFLICT = {("Uemori2022", "t3c6"): {
+    "1": ("herbivorous cycle", "detritivorous cycle",
+          ["Soil dependence of food resource | 1. herbivorous cycle"],
+          ["Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1)"]),
+    "2": ("detritivorous cycle", "herbivorous cycle", ["2. detritivorous cycle"],
+          ["Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2)"])}}
+
 G = json.loads((HERE / "gold_2026-11-30.json").read_text(encoding="utf-8"))
 out = copy.deepcopy(G)
 n = 0
@@ -130,9 +141,13 @@ for col in out["columns"]:
         n += 1
     if key in AUDIT:
         col["audit"] = AUDIT[key]
+    for code, (m_table, m_text, q_table, q_text) in CONFLICT.get(key, {}).items():
+        e = col["codes"][code]
+        assert e["meaning"] == m_table
+        e.update(status="conflicting", meaning=m_table, quotes=q_table, meaning_text=m_text, quotes_text=q_text)
 need = {(c["paper"], c["column"]) for c in out["columns"]
-        if any(e["status"] in ("defined", "abbreviation") for e in c["codes"].values())} - {("Chichorro2022", "t9c41"), ("Chichorro2022", "t9c59")}
+        if any(e["status"] in ("defined", "abbreviation", "conflicting") for e in c["codes"].values())} - {("Chichorro2022", "t9c41"), ("Chichorro2022", "t9c59")}
 assert need == set(I), (need ^ set(I))
-out["revision"] = "2026-12-01: legend -> column evidence for the 64 columns with printed meanings; audit notes (codes, meanings, quotes unchanged)"
+out["revision"] = "2026-12-01: legend -> column evidence for the 64 columns with printed meanings; audit notes; Uemori2022 t3c6 conflicting"
 (HERE / "gold_2026-12-01.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 print(f"{n} columns annotated -> gold_2026-12-01.json")
