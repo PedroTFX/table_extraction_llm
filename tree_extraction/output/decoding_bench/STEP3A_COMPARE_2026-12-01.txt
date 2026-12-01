@@ -1,0 +1,88 @@
+Step 3A: flat against structured bundles (base prompt, check v3, gold 2026-12-01: 201 codes / 7,836 rows)
+
+== gemma
+  flat   accepted: right 139 codes / 6458 rows (82.4%); wrong 12 / 201 (2.57%); refused right 20 / 213; caught wrong 18 / 837; reading failure 6; retrieval failure 6
+         raw:      right 155 codes / 6614 rows (84.4%); wrong 34 / 1095 (13.97%); not stated 12 / 127
+         C1 138/180 (76.7%) FAIL [raw 154/180 = 85.6%]; C2 12 codes, 2.57% rows FAIL; C3 1 PASS; C4 82.4% FAIL
+  struct accepted: right 155 codes / 6530 rows (83.3%); wrong 6 / 121 (1.54%); refused right 22 / 359; caught wrong 15 / 787; reading failure 3; retrieval failure 0
+         raw:      right 175 codes / 6845 rows (87.4%); wrong 23 / 952 (12.15%); not stated 3 / 39
+         C1 155/198 (78.3%) FAIL [raw 175/198 = 88.4%]; C2 6 codes, 1.54% rows FAIL; C3 1 PASS; C4 83.3% PASS
+  raw reading, flat -> structured: not stated->right 7; not stated->wrong 2; wrong->right 13
+     not stated -> right: AmbspergTraun1991 t0c4 'P' (1), Vidal2023 t12c4 '2.0' (2), Vidal2023 t12c4 '3.0' (1), Vidal2023 t12c5 '2.0' (12), Vidal2023 t12c5 '1.0' (12), Vidal2023 t12c5 '3.0' (3), Vidal2023 t12c5 '0.0' (10)
+     not stated -> wrong: Vidal2023 t11c10 '0.0' (24), Vidal2023 t11c11 '0.0' (23)
+     wrong -> right: Tonelli2021 t7c13 '11' (33), Tonelli2021 t7c13 '8' (5), Tonelli2021 t7c13 '5' (5), Tonelli2021 t7c13 '7' (13), Tonelli2021 t7c13 '10' (1), Tonelli2021 t7c14 '0' (34), Tonelli2021 t7c14 '1' (1), Uemori2022 t3c1 '2' (15), Vidal2023 t11c9 '0.0' (45), Vidal2023 t11c9 '1.0' (16), Vidal2023 t12c4 '1.0' (9), Wallon2024 t35c14 '1' (2), Wallon2024 t35c14 '0' (11)
+
+== granite
+  flat   accepted: right 121 codes / 5397 rows (68.9%); wrong 6 / 103 (1.31%); refused right 27 / 1533; caught wrong 3 / 32; reading failure 29; retrieval failure 15
+         raw:      right 148 codes / 6930 rows (88.4%); wrong 9 / 135 (1.72%); not stated 44 / 771
+         C1 118/180 (65.6%) FAIL [raw 145/180 = 80.6%]; C2 6 codes, 1.31% rows PASS; C3 0 PASS; C4 68.9% FAIL
+  struct accepted: right 134 codes / 5560 rows (71.0%); wrong 3 / 61 (0.78%); refused right 31 / 1532; caught wrong 3 / 30; reading failure 30; retrieval failure 0
+         raw:      right 163 codes / 7088 rows (90.5%); wrong 8 / 95 (1.21%); not stated 30 / 653
+         C1 134/198 (67.7%) FAIL [raw 163/198 = 82.3%]; C2 3 codes, 0.78% rows PASS; C3 0 PASS; C4 71.0% FAIL
+  raw reading, flat -> structured: not stated->right 16; not stated->wrong 2; right->not stated 4; right->wrong 3; wrong->right 6
+     not stated -> right: Tonelli2021 t7c13 '10' (1), Tonelli2021 t7c14 '5' (17), Tonelli2021 t7c14 '9' (1), Tonelli2021 t7c14 '7' (1), Uemori2022 t3c1 '2' (15), Vidal2023 t11c11 '0.0' (23), Vidal2023 t11c11 '1.0' (38), Vidal2023 t11c9 '0.0' (45), Vidal2023 t11c9 '1.0' (16), Vidal2023 t12c4 '2.0' (2), Vidal2023 t12c4 '3.0' (1), Vidal2023 t12c4 '1.0' (9), Wallon2024 t28c10 'CC' (17), Wallon2024 t28c10 'PS' (14), Wang2021 t1c4 'C' (11), Wang2021 t1c4 'O' (5)
+     not stated -> wrong: Tonelli2021 t7c13 '7' (13), Vidal2023 t11c14 '2.0' (10)
+     right -> not stated: Taillefer2018 t15c3 'S' (14), Uemori2021 t10c6 '1.0' (24), Uemori2021 t10c6 '2.0' (43), Uemori2021 t10c6 '3.0' (40)
+     right -> wrong: Taillefer2018 t15c3 'G' (12), Tonelli2021 t7c13 '8' (5), Tonelli2021 t7c18 '3' (2)
+     wrong -> right: Gathof2022 t6c4 '0' (18), Gathof2022 t6c4 '1' (13), Tonelli2021 t7c14 '0' (34), Tonelli2021 t7c14 '1' (1), Tonelli2021 t7c14 '3' (4), Tonelli2021 t7c18 '7' (12)
+
+examined cases (raw reading flat -> structured; accepted outcome flat -> structured):
+  Tonelli2021 t7c13 '10' [defined]  gemma: wrong -> right | grounding: check caught a wrong answer -> right 'Cleptocoprid: use of brood masses/ball'  ||  granite: not stated -> right | reading failure -> right 'Cleptocoprid: use of brood masses/ball'
+  Tonelli2021 t7c13 '11' [defined]  gemma: wrong -> right | wrong legend -> right 'No-nest building: eggs are laid within'  ||  granite: right -> right | right -> right 'No-nest building: eggs are laid within'
+  Tonelli2021 t7c13 '2' [defined]  gemma: right -> right | right -> right 'Telecoprid 2: medium-little sized beet'  ||  granite: right -> right | right -> right 'medium-little sized beetles which prod'
+  Tonelli2021 t7c13 '5' [defined]  gemma: wrong -> right | wrong legend -> right 'Paracoprid 1: large body size species '  ||  granite: right -> right | right -> grounding: check refused a right answer 'large body size species burying dung s'
+  Tonelli2021 t7c13 '7' [defined]  gemma: wrong -> right | wrong legend -> right 'Paracoprid 3: small body size species '  ||  granite: not stated -> wrong | retrieval failure -> grounding: check caught a wrong answer 'large body size species burying dung s'
+  Tonelli2021 t7c13 '8' [defined]  gemma: wrong -> right | wrong legend -> right 'Paracoprid 4: small body size species '  ||  granite: right -> wrong | right -> grounding: check caught a wrong answer 'small-sized beetles which produce broo'
+  Tonelli2021 t7c14 '0' [defined]  gemma: wrong -> right | grounding: check caught a wrong answer -> right 'No-nester'  ||  granite: wrong -> right | wrong legend -> right 'No-nester'
+  Tonelli2021 t7c14 '1' [defined]  gemma: wrong -> right | grounding: check caught a wrong answer -> right 'Nest composed of a single brood mass l'  ||  granite: wrong -> right | wrong legend -> right 'Nest composed of a single brood mass l'
+  Tonelli2021 t7c14 '3' [defined]  gemma: right -> right | right -> right 'Nest composed of a single brood mass l'  ||  granite: wrong -> right | wrong legend -> right 'Nest composed of a single brood mass l'
+  Tonelli2021 t7c14 '5' [defined]  gemma: right -> right | right -> right 'Nest composed of several isolated broo'  ||  granite: not stated -> right | reading failure -> right 'Nest composed of several isolated broo'
+  Tonelli2021 t7c14 '7' [defined]  gemma: right -> right | right -> grounding: check refused a right answer 'Nest composed of a single brood ball l'  ||  granite: not stated -> right | reading failure -> right 'Nest composed of a single brood ball l'
+  Tonelli2021 t7c14 '9' [defined]  gemma: right -> right | right -> grounding: check refused a right answer 'Nest composed of several brood balls p'  ||  granite: not stated -> right | reading failure -> right 'Nest composed of several brood balls p'
+  Tonelli2021 t7c18 '1' [defined]  gemma: right -> right | right -> right 'Autumn, winter and spring'  ||  granite: right -> right | right -> right 'Autumn, winter and spring'
+  Tonelli2021 t7c18 '11' [defined]  gemma: right -> right | right -> right 'Autumn'  ||  granite: right -> right | right -> right 'Autumn'
+  Tonelli2021 t7c18 '14' [defined]  gemma: right -> right | right -> right 'All year'  ||  granite: right -> right | right -> right 'All year'
+  Tonelli2021 t7c18 '2' [defined]  gemma: right -> right | right -> right 'Winter and spring'  ||  granite: right -> right | right -> right 'Winter and spring'
+  Tonelli2021 t7c18 '3' [defined]  gemma: right -> right | right -> right 'Spring'  ||  granite: right -> wrong | right -> grounding: check refused a right answer 'Winter, spring and summer'
+  Tonelli2021 t7c18 '5' [defined]  gemma: right -> right | right -> right 'Spring and summer'  ||  granite: right -> right | right -> right 'Spring and summer'
+  Tonelli2021 t7c18 '7' [defined]  gemma: right -> right | right -> right 'Spring, summer and autumn'  ||  granite: wrong -> right | grounding: check caught a wrong answer -> right 'Spring, summer and autumn'
+  Tonelli2021 t7c18 '8' [defined]  gemma: right -> right | right -> right 'Summer and autumn'  ||  granite: right -> right | right -> right 'Summer and autumn'
+  Vidal2023 t11c10 '0.0' [defined]  gemma: not stated -> wrong | reading failure -> grounding: check caught a wrong answer 'Insects'  ||  granite: not stated -> not stated | reading failure -> reading failure ''
+  Vidal2023 t11c10 '1.0' [defined]  gemma: wrong -> wrong | grounding: check caught a wrong answer -> grounding: check caught a wrong answer 'Insects'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t11c11 '0.0' [defined]  gemma: not stated -> wrong | reading failure -> grounding: check caught a wrong answer 'Sugary liquids'  ||  granite: not stated -> right | reading failure -> right 'No'
+  Vidal2023 t11c11 '1.0' [defined]  gemma: wrong -> wrong | grounding: check caught a wrong answer -> grounding: check caught a wrong answer 'Sugary liquids'  ||  granite: not stated -> right | retrieval failure -> right 'Yes'
+  Vidal2023 t11c14 '1.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 0 to 4 years ago'  ||  granite: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 0 to 4 years ago'
+  Vidal2023 t11c14 '2.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 7 to 12 years ago'  ||  granite: not stated -> wrong | retrieval failure -> wrong legend 'fire occurred 7 to 12 years ago'
+  Vidal2023 t11c14 '3.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 15 to 41 years ago'  ||  granite: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 15 to 41 years ago'
+  Vidal2023 t11c7 'NSD' [defined]  gemma: right -> right | right -> right 'Non-strictly diurnal'  ||  granite: right -> right | right -> right 'Non-strictly diurnal'
+  Vidal2023 t11c7 'SD' [defined]  gemma: right -> right | right -> right 'Strictly diurnal'  ||  granite: right -> right | right -> right 'Strictly diurnal'
+  Vidal2023 t11c8 '1.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 0 to 4 years ago'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t11c8 '2.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 7 to 12 years ago'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t11c8 '3.0' [defined]  gemma: wrong -> wrong | wrong legend -> wrong legend 'fire occurred 15 to 41 years ago'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t11c9 '0.0' [defined]  gemma: wrong -> right | grounding: check caught a wrong answer -> right 'No'  ||  granite: not stated -> right | reading failure -> right 'No'
+  Vidal2023 t11c9 '1.0' [defined]  gemma: wrong -> right | grounding: check caught a wrong answer -> right 'Yes'  ||  granite: not stated -> right | retrieval failure -> right 'Yes'
+  Vidal2023 t12c4 '0.0' [defined]  gemma: right -> right | right -> right 'Ground'  ||  granite: right -> right | right -> right 'Ground'
+  Vidal2023 t12c4 '1.0' [defined]  gemma: wrong -> right | wrong legend -> right 'Wood'  ||  granite: not stated -> right | retrieval failure -> right 'Wood'
+  Vidal2023 t12c4 '2.0' [defined]  gemma: not stated -> right | retrieval failure -> right 'Snail shells'  ||  granite: not stated -> right | retrieval failure -> right 'Snail shells'
+  Vidal2023 t12c4 '3.0' [defined]  gemma: not stated -> right | retrieval failure -> right 'Hives'  ||  granite: not stated -> right | retrieval failure -> right 'Hives'
+  Vidal2023 t12c5 '0.0' [defined]  gemma: not stated -> right | reading failure -> right 'Very small'  ||  granite: not stated -> not stated | reading failure -> reading failure ''
+  Vidal2023 t12c5 '1.0' [defined]  gemma: not stated -> right | retrieval failure -> right 'Small'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t12c5 '2.0' [defined]  gemma: not stated -> right | retrieval failure -> right 'Medium'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t12c5 '3.0' [defined]  gemma: not stated -> right | retrieval failure -> right 'Large'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Vidal2023 t12c6 '1.0' [defined]  gemma: not stated -> not stated | reading failure -> reading failure 'not stated'  ||  granite: not stated -> not stated | reading failure -> reading failure ''
+  Vidal2023 t12c6 '2.0' [defined]  gemma: not stated -> not stated | retrieval failure -> reading failure 'not stated'  ||  granite: not stated -> not stated | retrieval failure -> reading failure ''
+  Wallon2024 t28c10 'CC' [defined]  gemma: right -> right | right -> right 'Chewing and cutting'  ||  granite: not stated -> right | reading failure -> grounding: check refused a right answer 'Chewing and cutting (CC)'
+  Wallon2024 t28c10 'PS' [defined]  gemma: right -> right | right -> right 'Piercing and sucking'  ||  granite: not stated -> right | reading failure -> grounding: check refused a right answer 'Piercing and sucking (PS)'
+  Wallon2024 t28c11 '0' [convention]  gemma: review -> wrong | caught by the check -> caught by the check 'Period of activities with Day'  ||  granite: review -> not stated | caught by the check -> correctly unresolved '0'
+  Wallon2024 t28c11 '1' [convention]  gemma: review -> right | caught by the check -> caught by the check 'Period of activities with Day'  ||  granite: review -> not stated | caught by the check -> correctly unresolved '1'
+  Wallon2024 t28c5 '0' [convention]  gemma: review -> wrong | caught by the check -> caught by the check 'Presence ( 1 ) or absence (0) of Iride'  ||  granite: review -> wrong | caught by the check -> caught by the check 'absence (0) of Iridescence and Cuticle'
+  Wallon2024 t28c5 '1' [convention]  gemma: review -> wrong | caught by the check -> caught by the check 'Presence ( 1 ) or absence (0) of Iride'  ||  granite: review -> wrong | caught by the check -> caught by the check 'Presence (1) or absence (0) of Iridesc'
+  Wallon2024 t35c14 '0' [defined]  gemma: wrong -> right | grounding: check refused a right answer -> right 'absence'  ||  granite: right -> right | right -> right 'absence'
+  Wallon2024 t35c14 '1' [defined]  gemma: wrong -> right | grounding: check refused a right answer -> right 'Presence'  ||  granite: wrong -> wrong | grounding: check caught a wrong answer -> grounding: check refused a right answer 'Presence (1) or absence (0) of Iridesc'
+  Uemori2022 t3c1 '1' [defined]  gemma: right -> right | right -> right 'pollinator bees'  ||  granite: right -> right | grounding: check refused a right answer -> right 'pollinator bees'
+  Uemori2022 t3c1 '2' [defined]  gemma: wrong -> right | wrong legend -> grounding: check refused a right answer 'primary predators feeding on Hemiptera'  ||  granite: not stated -> right | reading failure -> grounding: check refused a right answer 'primary predators feeding on Hemiptera'
+  Uemori2022 t3c1 '3' [defined]  gemma: right -> right | right -> right 'hyper predators feeding Araneae, Dipte'  ||  granite: right -> right | grounding: check refused a right answer -> right 'hyper predators feeding Araneae, Dipte'
+  Guariento2020 t4c17 '0' [defined]  gemma: wrong -> wrong | grounding: check caught a wrong answer -> grounding: check caught a wrong answer 'adult moths known to regularly visit r'  ||  granite: right -> right | right -> right 'adults feed on flower nectar'
+  Guariento2020 t4c17 '1' [defined]  gemma: right -> right | right -> right 'adult moths known to regularly visit r'  ||  granite: right -> right | grounding: check refused a right answer -> grounding: check refused a right answer 'adult moths known to regularly visit r'
+  Fiedler2021 t7c2 '0' [convention]  gemma: review -> wrong | caught by the check -> caught by the check 'not obligate'  ||  granite: not stated -> not stated | correctly unresolved -> correctly unresolved 'not'
+  Fiedler2021 t7c2 '1' [convention]  gemma: review -> wrong | hallucination -> hallucination 'obligate'  ||  granite: not stated -> not stated | correctly unresolved -> correctly unresolved 'obligate'
