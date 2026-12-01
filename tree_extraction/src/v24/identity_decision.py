@@ -505,6 +505,166 @@ def cmd_run_b(model):
     print(f"-> {f} ({n} calls)")
 
 
+# --- design B in two calls (2026-12-01, the review of B) -------------------------------------------------------------
+# Call 1 copies the marked legend's own label, its source and scope from the passage, without seeing the column. Call 2
+# decides from that label, its role and scope and the column (header with its provenance, caption, values), without
+# seeing the passage, the legend's entries or a reader's answer. Code only classes the copied label (geometry): an
+# empty label, one not printed in the passage as shown, or one of the legend's own entries (a code of the column with
+# its meaning, copied because no label was found) goes to call 2 as 'no label printed', never as a label.
+
+EXAMPLES_B2 = ["Diet: H, herbivore", "Body size of birds", "F, forest; G, grassland", "K, kelp forest"]
+PROMPT_B2_COPY = """Below is one passage from a scientific paper, shown with the context the paper prints around it (a heading, the list or block it belongs to, the sentence it continues). A passage can hold several legends (keys that give the meanings of codes); the question is about ONE legend in it, marked below.
+
+Passage ({where}): {passage}
+
+The legend in question (part of the passage above): «{legend}»
+
+Copy the label of THIS legend: the words printed with this key that say what it describes (the label that opens it, the heading or introduction it sits under, the label of its block or row, its table or caption), or a mark it carries that refers elsewhere (such as * or †). Copy it exactly from the passage or its context. One of the legend's own entries (a code with its meaning, such as "K, kelp forest") is not its label, and neither is a sentence that only mentions a variable without giving its codes. If nothing printed with this legend says what it describes, the label is "".
+Also copy the scope printed with the label, if any: words that limit what it applies to (a group of organisms, a table, a part of the study), as "of birds" in "Body size of birds". The scope is "" if none is printed.
+
+Reply with JSON only."""
+SCHEMA_B2_COPY = {"type": "object", "required": ["label", "label_source", "scope"],
+                  "properties": {"label": {"type": "string"},
+                                 "label_source": {"type": "string", "enum": ["opens the legend", "heading or introduction",
+                                                                              "block or row label", "table or caption",
+                                                                              "a mark", "none"]},
+                                 "scope": {"type": "string"}}}
+PROMPT_B2_DECIDE = """A scientific paper prints a legend: a key that gives the meanings of codes. Below are the label printed with that legend, where it is printed, and the scope printed with it, and then one column of a table from the same paper. Decide whether the legend is for this column.
+
+Legend label: {label}
+Where the label is printed: {role}
+Scope printed with the label: {scope}
+
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+
+- "this column" if the label, within its scope, names the variable this column records (in the same or other words), or is a mark the column header also carries: a note "* F, forest; G, grassland" defines a column headed "Habitat*"
+- "another variable" if the label names a different variable (a key "Diet: H, herbivore" does not define a column "Habitat" that also holds H), or its scope excludes this column (a key under "Body size of birds" does not define the body size in a table of bats)
+- "not established" if no label is printed with the legend, or nothing in the label and scope ties it to this column (for example, the column header shown is only a data value or a group name)
+
+Reply with JSON only."""
+SCHEMA_B2_DECIDE = {"type": "object", "required": ["decision"],
+                    "properties": {"decision": {"type": "string", "enum": ["this column", "another variable", "not established"]}}}
+ROLE_TEXT = {"opens the legend": "it opens the legend", "heading or introduction": "the heading or introduction the legend sits under",
+             "block or row label": "the label of the block or row the legend belongs to", "table or caption": "the table title or caption",
+             "a mark": "a mark the legend carries", "none": "not stated"}
+NOT_A_LABEL = ("no label", "not printed", "entry")
+
+
+def label_role(lab, src, text, codes):
+    """The copied label's role: 'no label', 'not printed' (not in the passage as shown), 'entry' (one of the legend's
+    own entries: a bare code, a code followed by its meaning, or a whole 'meaning (CODE)' item), else its source. A
+    label printed inside a recognised heading is a heading, whatever its enumeration number."""
+    t = lab.strip()
+    if not t:
+        return "no label"
+    if db.key(t) not in db.key(text):
+        return "not printed"
+    if any(db.key(t) in db.key(h) for h in re.findall(r"\[heading:\s*([^\]]*)\]", text)):
+        return "heading or introduction"
+    for code in codes:
+        for f in v1.forms(code):
+            if not f:
+                continue
+            e = re.escape(f)
+            if (re.fullmatch(rf"\(?{e}\)?[\s.,;:]*", t) or re.match(rf"\(?{e}\)?(?:\s*[,=:–—-]|[.)])?\s+\(?[A-Za-z]", t)
+                    or re.fullmatch(rf"[^()]{{1,80}}\(\s*{e}\s*\)[\s.,;:]*", t)):
+                return "entry"
+    return src
+
+
+def shown_scope(scope, text):
+    s = scope.strip()
+    return s if s and s.lower() not in ("none", "no scope", "n/a", "same block") and db.key(s) in db.key(text) else ""
+
+
+def cmd_roles_b2(run_b_file):
+    """No model: the role rule applied to one-call B's copied labels, for checking by eye before the two-call run."""
+    hits = [(f.parent.name, e) for f in sorted(_paths.PAPERS.glob("*/*_full.md"))
+            for e in EXAMPLES_B2 if e in f.read_text(encoding="utf-8", errors="replace")]
+    G = {(c["paper"], c["column"]): list(c["codes"]) for c in db.gold()}
+    cnt, L = collections.Counter(), []
+    for r in json.loads((OUT / run_b_file).read_text(encoding="utf-8"))["runs"]:
+        for s in r["segments"]:
+            role = label_role(s["label"], s["label_source"], r["passage_text"], G[(r["paper"], r["column"])])
+            cnt[role] += 1
+            if role in ("entry", "not printed") or (role == "heading or introduction" and s["label_source"] != role):
+                L.append(f"  [{role:11s}] {r['paper']} {r['column']} {r['uid']} B:{s['decision'][:4]} label {s['label'][:70]!r} "
+                         f"({s['label_source']}) scope shown {shown_scope(s['scope'], r['passage_text'])[:40]!r}")
+    L = [f"prompt examples printed in papers: {hits}", "roles of one-call B's labels: " +
+         ", ".join(f"{k} {v}" for k, v in cnt.most_common()), "labels classed as not a label, or moved to heading:"] + sorted(L)
+    (OUT / "IDENTITY_ROLES_B2_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L[:3]), f"({len(L) - 3} listed)")
+
+
+def cmd_run_b2(model):
+    hits = [(f.parent.name, e) for f in sorted(_paths.PAPERS.glob("*/*_full.md"))
+            for e in EXAMPLES_B2 if e in f.read_text(encoding="utf-8", errors="replace")]
+    if hits:
+        sys.exit(f"prompt examples printed in papers: {hits[:5]}")
+    global SCHEMA
+    pairs = {(r["paper"], r["column"], r["uid"]): r for r in
+             json.loads((OUT / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
+    stamp, res, n1, n2, copies, decided = time.strftime("%Y-%m-%d_%H%M"), [], 0, 0, {}, {}
+    saved = SCHEMA                                       # chat() sends SCHEMA
+    try:
+        for P, S, col, cols, k, c, shown, cap, take in bundles():
+            cnt = collections.Counter(P.body(k, c))
+            values = ", ".join(f"{v[:30]} ({m})" for v, m in cnt.most_common(20))
+            codes = list(col["codes"])
+            for i, x in enumerate(take, 1):
+                key = (col["paper"], col["column"], x["u"]["uid"])
+                assert key in pairs, key
+                segs = []
+                for a, b in legend_spans(x["text"], codes, **VERSIONS["heading+rank"]):
+                    ck = (col["paper"], x["text"], a, b)     # call 1 never sees the column, so one copy per span
+                    reused1 = ck in copies
+                    if not reused1:
+                        SCHEMA = SCHEMA_B2_COPY
+                        ans, u1 = chat(PROMPT_B2_COPY.format(where=cr.where(x["u"]), passage=x["text"],
+                                                             legend=x["text"][a:b].strip()), model)
+                        ans = ans if isinstance(ans, dict) else {}
+                        copies[ck] = (db.flat(ans.get("label")), ans.get("label_source") or "none", db.flat(ans.get("scope")), u1)
+                        n1 += 1
+                    lab, src, scope, u1 = copies[ck]
+                    role = label_role(lab, src, x["text"], codes)
+                    lab_shown = "" if role in NOT_A_LABEL else lab
+                    scope_shown = shown_scope(scope, x["text"])
+                    prompt = PROMPT_B2_DECIDE.format(
+                        label=f'"{lab_shown}"' if lab_shown else "(no label printed with this legend)",
+                        role=ROLE_TEXT.get(role, "not stated") if lab_shown else "no label printed",
+                        scope=f'"{scope_shown}"' if scope_shown else "(none printed)",
+                        header=shown or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "", values=values)
+                    reused2 = prompt in decided
+                    if not reused2:
+                        SCHEMA = SCHEMA_B2_DECIDE
+                        ans, u2 = chat(prompt, model)
+                        decided[prompt] = ((ans if isinstance(ans, dict) else {}).get("decision") or "not established", u2)
+                        n2 += 1
+                    dec, u2 = decided[prompt]
+                    segs.append({"span": [a, b], "text": x["text"][a:b], "decision": dec, "label": lab, "label_source": src,
+                                 "scope": scope, "role": role, "label_shown": lab_shown, "scope_shown": scope_shown,
+                                 "label_printed": bool(lab) and db.key(lab) in db.key(x["text"]),
+                                 "evidence": " ".join(z for z in (lab_shown, scope_shown) if z),
+                                 "copy_reused": reused1, "decision_reused": reused2,
+                                 "usage": [None if reused1 else u1, None if reused2 else u2]})
+                ds = [sg["decision"] for sg in segs]
+                dec = "this column" if "this column" in ds else "another variable" if "another variable" in ds else "not established"
+                pick = next(sg for sg in segs if sg["decision"] == dec)
+                res.append({"paper": key[0], "column": key[1], "uid": key[2], "position": i, "decision": dec,
+                            "evidence": pick["evidence"], "passage_text": x["text"], "header": shown, "caption": cap,
+                            "segments": segs})
+            print(f"  {col['paper']:20s} {col['column']:7s} " + " ".join(r["decision"][:4] for r in res if r["column"] == col["column"]
+                                                                   and r["paper"] == col["paper"]), flush=True)
+    finally:
+        SCHEMA = saved
+    v1.unload(model)
+    f = OUT / f"identity_runB2_{model.split(':')[0]}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt_copy": PROMPT_B2_COPY, "prompt_decide": PROMPT_B2_DECIDE,
+                             "design": "B2", "spans": "heading+rank", "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"-> {f} ({n1} copy calls, {n2} decision calls)")
+
+
 # --- score -----------------------------------------------------------------------------------------------------------
 
 READERS = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
@@ -630,5 +790,9 @@ if __name__ == "__main__":
         cmd_segments2()
     elif cmd == "run-a2":                                # corrected A: run-a2 <model> <earlier run-a file>
         cmd_run_a2(sys.argv[2], sys.argv[3])
+    elif cmd == "roles-b2":                              # no model: the label-role rule on one-call B's labels
+        cmd_roles_b2(sys.argv[2])
+    elif cmd == "run-b2":                                # design B in two calls: copy the label, then decide
+        cmd_run_b2(sys.argv[2])
     else:
         sys.exit(f"unknown command {cmd}")

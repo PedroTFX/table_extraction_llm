@@ -33,7 +33,8 @@ def load(spec):
 
 
 J = {m: load(spec) for m, spec in RUNS.items()}
-OUTF = HERE / ("STEP3B_B_ANALYSIS_2026-12-01.txt" if any(m.startswith("B") for m in RUNS) else
+OUTF = HERE / ("STEP3B_B2_ANALYSIS_2026-12-01.txt" if any(m.startswith("B2") for m in RUNS) else
+               "STEP3B_B_ANALYSIS_2026-12-01.txt" if any(m.startswith("B") for m in RUNS) else
                "STEP3B_A2_ANALYSIS_2026-12-01.txt" if any("#" in v for v in RUNS.values()) else "STEP3B_A_ANALYSIS_2026-12-01.txt")
 LIST_REMOVED = any(m.startswith("B") for m in RUNS)   # design B: also list the decodes each passage gate removes
 READ = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}

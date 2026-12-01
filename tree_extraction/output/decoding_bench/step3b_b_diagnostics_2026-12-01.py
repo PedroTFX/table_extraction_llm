@@ -34,7 +34,7 @@ def defines(k):
                if e["status"] in ("defined", "abbreviation", "conflicting") for q in e.get("quotes") or []))
 
 
-L = ["Design B diagnostics (gemma4, against corrected A)", ""]
+L = [f"Design {'B in two calls' if 'runB2' in sys.argv[1] else 'B'} diagnostics (gemma4, against corrected A)", ""]
 segs = [s for r in B.values() for s in r["segments"]]
 src = collections.Counter(s["label_source"] for s in segs)
 printed = sum(s["label_printed"] for s in segs if s["label"])
@@ -46,6 +46,10 @@ L += [f"spans {len(segs)}: label given {sum(bool(s['label']) for s in segs)}; pr
       f"'this column' decisions whose label is not printed in the passage: "
       f"{sum(1 for s in segs if s['decision'] == 'this column' and not s['label_printed'])}", ""]
 
+if "role" in segs[0]:                               # two-call B: the role code gave each copied label
+    L += ["roles: " + ", ".join(f"{k} {v}" for k, v in collections.Counter(s["role"] for s in segs).most_common()),
+          f"decision calls whose label was shown: {sum(bool(s['label_shown']) for s in segs)}; scope shown: "
+          f"{sum(bool(s['scope_shown']) for s in segs)}", ""]
 L.append("A2's accepted sibling legends, under B:")
 for k, r in A2.items():
     if gold(k) == "sibling" and r["decision"] == "this column":
@@ -71,5 +75,5 @@ for k in sorted(B):
         best = next((s for s in b["segments"] if s["decision"] == b["decision"]), b["segments"][0])
         L.append(f"  [{gold(k):11s}] {k[0]} {k[1]} {k[2]}: {A2[k]['decision']} -> {b['decision']} | label {best['label'][:45]!r} "
                  f"({best['label_source']}) scope {best['scope'][:30]!r} | «{best['text'][:60]}»")
-(HERE / "STEP3B_B_DIAGNOSTICS_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+(HERE / ("STEP3B_B2_DIAGNOSTICS_2026-12-01.txt" if "runB2" in sys.argv[1] else "STEP3B_B_DIAGNOSTICS_2026-12-01.txt")).write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L))
