@@ -1,0 +1,106 @@
+Design A (one legend within a passage) against 3B (the whole passage); same pairs, gold and bundles
+
+judge           gold            recall     precision  siblings acc.  others acc.  same-unit rejected  contradicting
+A2 gemma4       fixed     145/155  94%  145/194  75%    16/69         33/296          1/87               8/10
+A2 gemma4       audited   153/165  93%  153/194  79%    10/61         31/294          1/88               8/12
+B gemma4        fixed     137/155  88%  137/220  62%    29/69         54/296         10/87              15/18
+B gemma4        audited   144/165  87%  144/220  65%    24/61         52/294         10/88              15/21
+B2 gemma4       fixed      62/155  40%   62/77  81%     4/69         11/296         48/87              36/93
+B2 gemma4       audited    63/165  38%   63/77  82%     3/61         11/294         48/88              36/102
+
+the gate on the step 3A readers' accepted outputs:
+  reader     judge            level       C1 right/198   C2 wrong codes, rows      C3       C4 rows | removed right (codes/rows; same-unit), wrong+invented
+  gemma4     none             -         155 78.3% FAIL   6, 1.54% FAIL  1 PASS  83.3% PASS | 0/0; 0, 0
+  gemma4     A2 gemma4        passage   148 74.7% FAIL   0, 0.00% PASS  0 PASS  83.0% FAIL | 7/30; 0, 7
+      removed: right AmbspergTraun1991 t0c5 'W' (1 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'M' (6 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'H' (4 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'M(O)' (5 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'A' (1 rows, cited p31)
+      removed: right Wallon2024 t35c14 '1' (2 rows, cited p253)
+      removed: right Wallon2024 t35c14 '0' (11 rows, cited p253)
+  gemma4     A2 gemma4        span      143 72.2% FAIL   0, 0.00% PASS  0 PASS  82.2% FAIL | 12/88; 1, 7
+  gemma4     B gemma4         passage   147 74.2% FAIL   0, 0.00% PASS  0 PASS  82.4% FAIL | 8/71; 0, 7
+      removed: right Tonelli2021 t7c13 '11' (33 rows, cited p159)
+      removed: right Tonelli2021 t7c13 '8' (5 rows, cited p159)
+      removed: right Tonelli2021 t7c13 '5' (5 rows, cited p159)
+      removed: right Tonelli2021 t7c13 '7' (13 rows, cited p159)
+      removed: right Tonelli2021 t7c13 '10' (1 rows, cited p159)
+      removed: right Tonelli2021 t7c13 '2' (1 rows, cited p159)
+      removed: right Wallon2024 t35c14 '1' (2 rows, cited p253)
+      removed: right Wallon2024 t35c14 '0' (11 rows, cited p253)
+  gemma4     B2 gemma4        passage    88 44.4% FAIL   0, 0.00% PASS  0 PASS  63.2% FAIL | 67/1574; 41, 7
+      removed: right AmbspergTraun1991 t0c4 'W' (9 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c4 'S' (2 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c4 'W/S' (4 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c4 'P' (1 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'W' (1 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'M' (6 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'H' (4 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'M(O)' (5 rows, cited p31)
+      removed: right AmbspergTraun1991 t0c5 'A' (1 rows, cited p31)
+      removed: right Arnan2012 t5c2 '1' (15 rows, cited p34)
+      removed: right Arnan2012 t5c2 '2' (6 rows, cited p34)
+      removed: right Arnan2012 t5c2 '3' (9 rows, cited p34)
+      removed: right Cappellari2022 t3c4 'NC' (177 rows, cited p124)
+      removed: right Cappellari2022 t3c4 'C' (148 rows, cited p124)
+      removed: right Derhe2016 t1c8 'YR' (5 rows, cited p150)
+      removed: right Derhe2016 t1c8 'MR' (10 rows, cited p150)
+      removed: right Derhe2016 t1c8 'OR' (13 rows, cited p150)
+      removed: right Derhe2016 t1c8 'RF' (30 rows, cited p150)
+      removed: right Derhe2016 t1c8 'P' (5 rows, cited p150)
+      removed: right Espinosa2023 t7c4 'og' (7 rows, cited p131)
+      removed: right Espinosa2023 t7c4 'nog' (20 rows, cited p131)
+      removed: right Gathof2022 t6c4 '0' (18 rows, cited t0r17)
+      removed: right Gathof2022 t6c4 '1' (13 rows, cited t0r17)
+      removed: right Graf2021 t8c2 'G' (161 rows, cited p141)
+      removed: right Graf2021 t8c2 'A' (94 rows, cited p141)
+      removed: right Graf2021 t8c3 'GE' (195 rows, cited p141)
+      removed: right Graf2021 t8c3 'S' (59 rows, cited p141)
+      removed: right Graf2021 t8c3 'NA' (35 rows, cited p141)
+      removed: right Keller1998 t1c4 'M' (12 rows, cited p18)
+      removed: right Keller1998 t1c4 'P' (2 rows, cited p18)
+      removed: right Keller1998 t1c6 'I' (12 rows, cited p18)
+      removed: right Keller1998 t1c6 'D' (3 rows, cited p18)
+      removed: right Keller1998 t1c6 'I, D' (3 rows, cited p18)
+      removed: right Korosi2022 t5c2 'M' (11 rows, cited p62)
+      removed: right Korosi2022 t5c2 'O' (53 rows, cited p62)
+      removed: right Korosi2022 t5c2 'P' (17 rows, cited p62)
+      removed: right Kratschmer2019 t13c2 'G' (24 rows, cited t8r11)
+      removed: right Kratschmer2019 t13c2 'A' (11 rows, cited t8r11)
+      removed: right Kratschmer2019 t13c2 'P' (3 rows, cited t8r11)
+      removed: right Taillefer2018 t13c8 'U' (2 rows, cited p157)
+      removed: right Taillefer2018 t13c8 'M' (7 rows, cited p157)
+      removed: right Taillefer2018 t15c10 'F' (12 rows, cited p159)
+      removed: right Taillefer2018 t15c10 'O' (12 rows, cited p159)
+      removed: right Taillefer2018 t15c10 'A' (1 rows, cited p159)
+      removed: right Taillefer2018 t15c3 'S' (14 rows, cited p152)
+      removed: right Taillefer2018 t17c1 'SA' (1 rows, cited p150)
+      removed: right Taillefer2018 t17c1 'PA' (2 rows, cited p150)
+      removed: right Taillefer2018 t17c1 'PH' (1 rows, cited p150)
+      removed: right Tonelli2021 t7c14 '0' (34 rows, cited p151)
+      removed: right Tonelli2021 t7c14 '1' (1 rows, cited p151)
+      removed: right Tonelli2021 t7c14 '3' (4 rows, cited p151)
+      removed: right Tonelli2021 t7c14 '5' (17 rows, cited p151)
+      removed: right Tonelli2021 t7c18 '1' (9 rows, cited t5r21)
+      removed: right Tonelli2021 t7c18 '8' (5 rows, cited t5r22)
+      removed: right Vidal2023 t11c7 'NSD' (41 rows, cited t16r13)
+      removed: right Vidal2023 t11c7 'SD' (19 rows, cited t16r13)
+      removed: right Vidal2023 t11c9 '0.0' (45 rows, cited t16r20)
+      removed: right Viza2023 t5c4 'x2 + x' (52 rows, cited t5r87)
+      removed: right Viza2023 t5c4 'x' (15 rows, cited t5r87)
+      removed: right Wallon2024 t28c10 'CC' (17 rows, cited p190)
+      removed: right Wallon2024 t28c10 'PS' (14 rows, cited p190)
+      removed: right Wallon2024 t35c14 '1' (2 rows, cited p253)
+      removed: right Wallon2024 t35c14 '0' (11 rows, cited p253)
+      removed: right Wang2021 t1c4 'C' (11 rows, cited p117)
+      removed: right Wang2021 t1c4 'O' (5 rows, cited p117)
+      removed: right Wang2021 t1c5 'M' (12 rows, cited p117)
+      removed: right Wang2021 t1c5 'B' (4 rows, cited p117)
+  gemma4     perfect          passage   155 78.3% FAIL   0, 0.00% PASS  1 PASS  83.3% PASS | 0/0; 0, 6
+  granite4.2 none             -         134 67.7% FAIL   3, 0.78% PASS  0 PASS  71.0% FAIL | 0/0; 0, 0
+  granite4.2 A2 gemma4        passage   126 63.6% FAIL   0, 0.00% PASS  0 PASS  69.8% FAIL | 8/89; 0, 3
+  granite4.2 A2 gemma4        span      119 60.1% FAIL   0, 0.00% PASS  0 PASS  68.6% FAIL | 15/183; 1, 3
+  granite4.2 B gemma4         passage   129 65.2% FAIL   0, 0.00% PASS  0 PASS  69.9% FAIL | 5/84; 0, 3
+  granite4.2 B2 gemma4        passage    78 39.4% FAIL   0, 0.00% PASS  0 PASS  54.4% FAIL | 56/1294; 36, 3
+  granite4.2 perfect          passage   134 67.7% FAIL   0, 0.00% PASS  0 PASS  71.0% FAIL | 0/0; 0, 3
