@@ -215,8 +215,8 @@ def cmd_run(model):
 # The same 536 pairs, gold, frozen bundles. A passage is cut into legend spans by geometry only (code; nothing
 # judged): a label that opens a key ('Voltinism: U: …', 'overwintering stage: E = …', '2. Colony population: 1, …'),
 # each structural-context block ('[same block: …]'), and, outside labelled spans, sentences and ';' items (never cut
-# after an enumeration number). The spans that print one of the column's codes next to a word or as 'CODE (meaning)'
-# are asked about, one call each, with the whole passage shown
+# after an enumeration number). The spans that print one of the column's codes next to a word, as 'CODE (meaning)' or
+# as 'meaning (… CODE)' are asked about, one call each, with the whole passage shown
 # and the span marked; a passage with no such span is asked about whole, as in 3B. The pair's decision is 'this
 # column' if any span is, else 'another variable' if any span is, else 'not established'.
 
@@ -246,7 +246,9 @@ def segments(text):
 def legend_spans(text, codes):
     """The spans that print one of the codes next to a word (else the whole passage)."""
     def pairs_code(code, t):                             # next to a word, or 'CODE (meaning)'
-        return db.next_to_word(code, t) or any(re.search(rf"(?<![\w.]){re.escape(f)}\s*\(\s*[A-Za-z]", t) for f in v1.forms(code))
+        return db.next_to_word(code, t) or any(re.search(rf"(?<![\w.]){re.escape(f)}\s*\(\s*[A-Za-z]", t) or     # 'CODE (meaning)'
+                                               re.search(rf"[A-Za-z][^()]{{0,80}}\([^()]*{re.escape(f)}\s*\)", t)  # 'meaning (… CODE)'
+                                               for f in v1.forms(code))
     spans = [(a, b) for a, b in segments(text) if any(pairs_code(code, text[a:b]) for code in codes)]
     return spans or [(0, len(text))]
 
