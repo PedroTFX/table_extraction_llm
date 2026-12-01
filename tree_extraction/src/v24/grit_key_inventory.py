@@ -18,6 +18,7 @@ import contextlib
 import io
 import json
 import re
+import signal
 import sys
 import unicodedata
 
@@ -31,6 +32,7 @@ import decode_key as dk                                 # noqa: E402
 
 SPLIT = _paths.SUB / "output" / "eval_split" / "split_v15.json"
 OUTF = _paths.SUB / "output" / "decoding_bench" / "GRIT_KEY_INVENTORY_2026-12-01.txt"
+PER_PAPER = 300                                         # seconds; a paper over it is counted, not named
 
 
 def nm(s):
@@ -45,16 +47,30 @@ def main():
     c = dict(folders=len(folders), grit_only=len(grit_only), with_inputs=0, failed=0, with_key=0, with_coded=0,
              coded_cols=0, codes=0, plain_cols=0)
     sink = io.StringIO()
-    for d in grit_only:
+    c["timed_out"] = 0
+    prog = OUTF.with_suffix(".progress")
+
+    def _alarm(*_):
+        raise TimeoutError
+
+    signal.signal(signal.SIGALRM, _alarm)
+    for i, d in enumerate(grit_only, 1):
+        prog.write_text(f"{i - 1} of {len(grit_only)} papers done\n", encoding="utf-8")   # a count, never a name
         with contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
             try:
                 if not crb.paper_inputs(d):
                     continue
                 c["with_inputs"] += 1
+                signal.alarm(PER_PAPER)
                 found, _grids = dk.build_key(d.name)
-            except Exception:                            # counted, never named
+            except TimeoutError:                         # counted, never named
+                c["timed_out"] += 1
+                continue
+            except Exception:
                 c["failed"] += 1
                 continue
+            finally:
+                signal.alarm(0)
         coded = [e for e in found.values() if e["kind"] == "coded"]
         c["with_key"] += bool(found)
         c["with_coded"] += bool(coded)
@@ -63,9 +79,11 @@ def main():
         c["plain_cols"] += sum(e["kind"] == "plain" for e in found.values())
         sink.seek(0)
         sink.truncate()
+    prog.unlink(missing_ok=True)
     L = ["grit-only answer-key inventory (blind; decode_key's rules alone; counts only)", "",
          f"grit_testing folders: {c['folders']}; grit-only (not among the 109): {c['grit_only']}",
-         f"grit-only papers with a paper text and a GT workbook: {c['with_inputs']} (failed to parse: {c['failed']})",
+         f"grit-only papers with a paper text and a GT workbook: {c['with_inputs']} (failed to parse: {c['failed']}; "
+         f"over the {PER_PAPER}-second limit per paper: {c['timed_out']})",
          f"papers with any key column: {c['with_key']}",
          f"papers with GT-coded columns: {c['with_coded']}",
          f"GT-coded columns: {c['coded_cols']}",
