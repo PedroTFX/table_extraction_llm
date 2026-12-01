@@ -33,7 +33,9 @@ def load(spec):
 
 
 J = {m: load(spec) for m, spec in RUNS.items()}
-OUTF = HERE / ("STEP3B_A2_ANALYSIS_2026-12-01.txt" if any("#" in v for v in RUNS.values()) else "STEP3B_A_ANALYSIS_2026-12-01.txt")
+OUTF = HERE / ("STEP3B_B_ANALYSIS_2026-12-01.txt" if any(m.startswith("B") for m in RUNS) else
+               "STEP3B_A2_ANALYSIS_2026-12-01.txt" if any("#" in v for v in RUNS.values()) else "STEP3B_A_ANALYSIS_2026-12-01.txt")
+LIST_REMOVED = any(m.startswith("B") for m in RUNS)   # design B: also list the decodes each passage gate removes
 READ = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
 DEC = ("this column", "another variable", "not established")
 DEF = ("defined", "abbreviation")
@@ -123,6 +125,7 @@ for reader, stamp in READ.items():
             return any(out)
         c1 = c2 = c2r = c3 = c4r = ev = rows = n = 0
         rem = collections.Counter()
+        gone = []
         for k, x in S.items():
             st, o, kp = x["status"], x["outcome"], keep(k)
             if st in DEF:
@@ -134,6 +137,7 @@ for reader, stamp in READ.items():
                         c4r += x["rows"]
                         c1 += bool(x["evidence"])
                     else:
+                        gone.append(f"right {k[0]} {k[1]} '{k[2]}' ({x['rows']} rows, cited {', '.join(u for _, _, u in cited.get(k, ([], ''))[0]) or '-'})")
                         rem["right"] += 1
                         rem["rows"] += x["rows"]
                         rem["same-unit"] += (G[k[:2]].get("identity") or {}).get("kind") == "named with the legend"
@@ -152,5 +156,7 @@ for reader, stamp in READ.items():
         L.append(f"  {reader:10s} {jname:16s} {lvl:8s} {c1:4d} {c1 / ev:5.1%} {ok(c1 >= 0.9 * ev)} {c2:3d}, {c2r / rows:5.2%} "
                  f"{ok(c2 <= 0.03 * n and c2r <= 0.015 * rows)} {c3:2d} {ok(c3 <= 2)} {c4r / rows:6.1%} {ok(c4r >= 0.83 * rows)} | "
                  f"{rem['right']}/{rem['rows']}; {rem['same-unit']}, {rem['wrong']}")
+        if LIST_REMOVED and reader == "gemma4" and lvl == "passage" and j not in (None, "perfect"):
+            L += [f"      removed: {g}" for g in gone]
 OUTF.write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L))
