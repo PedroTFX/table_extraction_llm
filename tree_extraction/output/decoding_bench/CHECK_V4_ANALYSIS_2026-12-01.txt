@@ -1,0 +1,62 @@
+Check v4, offline (frozen answers), against CHECK_V4_PLAN_2026-12-01.md
+
+== gemma4 reader (base-gemma4-struct_2026-12-01_1256)
+  v3                       C1 155/186 83.3% FAIL (198: 155/198 78.3%) | C2 6 codes, 1.54% rows FAIL | C3 1 PASS | C4 83.33% PASS
+  v4                       C1 175/186 94.1% PASS (198: 175/198 88.4%) | C2 6 codes, 1.54% rows FAIL | C3 2 PASS | C4 87.35% PASS
+  v3 + A2                  C1 148/186 79.6% FAIL (198: 148/198 74.7%) | C2 0 codes, 0.00% rows PASS | C3 0 PASS | C4 82.95% FAIL
+  v4 + A2                  C1 168/186 90.3% PASS (198: 168/198 84.8%) | C2 0 codes, 0.00% rows PASS | C3 0 PASS | C4 86.97% PASS
+  verdicts changed: 23; accepted by v3 but refused by v4: 0
+  answers v3 caught as wrong: 15; accepted by v4: 0 []
+  the audit's refused right readings, by mechanism (recovered = right under v4):
+    compositional code   category list given                            0/2 codes, 0/44 rows  not recovered: Normandin2017 t8c4 'P', Normandin2017 t8c4 'O'
+    validator refusal    abbreviation rule refuses a glossed category   2/2 codes, 120/120 rows
+    validator refusal    meaning runs past the category                 10/10 codes, 115/115 rows
+    validator refusal    meaning words altered                          3/3 codes, 45/45 rows
+    validator refusal    printed shape not recognised                   2/2 codes, 18/18 rows
+    validator refusal    quote not in the cited passage                 3/3 codes, 17/17 rows
+  every changed verdict (gold status; rows; v3 outcome -> v4 outcome; rule; answer -> v4 answer):
+    Arnan2012 t5c3 '1' (defined; gold 'hundreds'; 17 rows): grounding: check refused a right answer -> right [R3 wording] meaning 'hundred of workers' -> 'hundreds of workers'; passage P1 -> P1
+    Forrest2015 t4c10 'oligo' (abbreviation; gold 'oligolectic'; 31 rows): grounding: check refused a right answer -> right [R4 glossed category] meaning 'Oligolectic (pollen specialist)' -> 'Oligolectic'; passage P3 -> P3
+    Forrest2015 t4c10 'poly' (abbreviation; gold 'polylectic'; 89 rows): grounding: check refused a right answer -> right [R4 glossed category] meaning 'Polylectic (pollen generalist)' -> 'Polylectic'; passage P3 -> P3
+    Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; 6 rows): grounding: check refused a right answer -> right [R2 category] meaning 'Species that commonly have both monogyne and polygyne colonies are re -> 'Species that commonly have both monogyne and polygyne colon; passage P1 -> P1
+    Korosi2022 t5c2 'NO' (defined; gold 'narrowly oligophagous'; 23 rows): grounding: check refused a right answer -> right [R3 wording] meaning 'narrow oligophagous' -> 'narrowly oligophagous'; passage P1 -> P1
+    Lizee2016 t6c4 'RS' (defined; gold 'rebound specialists'; 2 rows): grounding: check refused a right answer -> right [R2 category] meaning 'rebound specialists (RS) which are multivoltine species that feed on  -> 'rebound specialists'; passage P1 -> P1
+    Lizee2016 t6c4 'SeG' (defined; gold 'selective generalists'; 1 rows): grounding: check refused a right answer -> right [R2 category] meaning 'selective generalists (SeG) which are uni- or bivoltine species that  -> 'selective generalists'; passage P1 -> P1
+    Lizee2016 t6c4 'TG' (defined; gold 'typical generalists'; 4 rows): grounding: check refused a right answer -> right [R2 category] meaning 'typical generalists (TG) which are multivoltine species (3 generation -> 'typical generalists'; passage P1 -> P1
+    Lizee2016 t6c4 'TS' (defined; gold 'typical specialists'; 5 rows): grounding: check refused a right answer -> right [R2 category] meaning 'typical specialists (TS) which are uni- or bivoltine species that fee -> 'typical specialists'; passage P1 -> P1
+    Lizee2016 t7c5 'RS' (defined; gold 'rebound specialists'; 5 rows): grounding: check refused a right answer -> right [R2 category] meaning 'rebound specialists (RS) which are multivoltine species that feed on  -> 'rebound specialists'; passage P1 -> P1
+    Lizee2016 t7c5 'SeG' (defined; gold 'selective generalists'; 7 rows): grounding: check refused a right answer -> right [R2 category] meaning 'selective generalists (SeG) which are uni- or bivoltine species that  -> 'selective generalists'; passage P1 -> P1
+    Lizee2016 t7c5 'TG' (defined; gold 'typical generalists'; 12 rows): grounding: check refused a right answer -> right [R2 category] meaning 'typical generalists (TG) which are multivoltine species (3 generation -> 'typical generalists'; passage P1 -> P1
+    Lizee2016 t7c5 'TS' (defined; gold 'typical specialists'; 17 rows): grounding: check refused a right answer -> right [R2 category] meaning 'typical specialists (TS) which are uni- or bivoltine species that fee -> 'typical specialists'; passage P1 -> P1
+    Taillefer2018 t15c3 'G' (abbreviation; gold 'generalist'; 12 rows): grounding: check refused a right answer -> right [R5 cut-off code] meaning 'Generalist' -> 'Generalist'; passage P2 -> P2
+    Taillefer2018 t8c9 'A' (defined; gold 'adults'; 5 rows): grounding: check refused a right answer -> right [R3 wording] meaning 'adult' -> 'adults'; passage P1 -> P1
+    Tonelli2021 t7c14 '7' (defined; gold 'nest composed of a single brood ball located underground in a simple nest'; 1 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'Nest composed of a single brood ball located underground in a simple  -> 'Nest composed of a single brood ball located underground in; passage P3 -> P1
+    Tonelli2021 t7c14 '9' (defined; gold 'nest composed of several brood balls per chamber located underground in a simple nest'; 1 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'Nest composed of several brood balls per chamber located underground  -> 'Nest composed of several brood balls per chamber located un; passage P3 -> P1
+    Uemori2022 t3c1 '2' (defined; gold 'primary predators'; 15 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'primary predators feeding on Hemiptera, Lepidoptera, Orthoptera, and  -> 'primary predators feeding on Hemiptera, Lepidoptera, Orthop; passage P1 -> P1
+    Uemori2022 t3c5 '1' (defined; gold 'below-ground'; 45 rows): grounding: check refused a right answer -> right [R2 category] meaning 'below-ground nesting (including parasitoids of soil insects; rank 1)' -> 'below-ground nesting'; passage P1 -> P1
+    Uemori2022 t3c5 '2' (defined; gold 'above-ground'; 17 rows): grounding: check refused a right answer -> right [R2 category] meaning 'above-ground nesting (e.g. stems and wood; rank 2)' -> 'above-ground nesting'; passage P1 -> P1
+    Uemori2022 t3c6 '1' (conflicting; gold 'herbivorous cycle'; 12 rows): compound -> compound [R2 category] meaning 'Aculeata feeding soil animals (detritivorous cycle; as in beetle larv -> 'Aculeata feeding soil animals'; passage P4 -> P4
+    Uemori2022 t3c6 '2' (conflicting; gold 'detritivorous cycle'; 50 rows): compound -> compound [R2 category] meaning 'Aculeata feeding flowers and above-ground animals (herbivorous cycle; -> 'Aculeata feeding flowers and above-ground animals'; passage P4 -> P4
+    Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; 20 rows): caught by the check -> hallucination [R2 category] meaning 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color' -> 'Presence'; passage P1 -> P1
+  changes by outcome: grounding: check refused a right answer -> right: 20; compound -> compound: 2; caught by the check -> hallucination: 1
+
+== granite4.2 reader (base-granite4.2-struct_2026-12-01_1258)
+  v3                       C1 134/186 72.0% FAIL (198: 134/198 67.7%) | C2 3 codes, 0.78% rows PASS | C3 0 PASS | C4 70.95% FAIL
+  v4                       C1 142/186 76.3% FAIL (198: 142/198 71.7%) | C2 3 codes, 0.78% rows PASS | C3 2 PASS | C4 73.86% FAIL
+  v3 + A2                  C1 126/186 67.7% FAIL (198: 126/198 63.6%) | C2 0 codes, 0.00% rows PASS | C3 0 PASS | C4 69.82% FAIL
+  v4 + A2                  C1 133/186 71.5% FAIL (198: 133/198 67.2%) | C2 0 codes, 0.00% rows PASS | C3 0 PASS | C4 72.70% FAIL
+  verdicts changed: 10; accepted by v3 but refused by v4: 0
+  answers v3 caught as wrong: 3; accepted by v4: 0 []
+  every changed verdict (gold status; rows; v3 outcome -> v4 outcome; rule; answer -> v4 answer):
+    Forrest2015 t4c10 'oligo' (abbreviation; gold 'oligolectic'; 31 rows): grounding: check refused a right answer -> right [R4 glossed category] meaning 'oligolectic (pollen specialist)' -> 'oligolectic'; passage P3 -> P3
+    Forrest2015 t4c10 'poly' (abbreviation; gold 'polylectic'; 89 rows): grounding: check refused a right answer -> right [R4 glossed category] meaning 'polylectic (pollen generalist)' -> 'polylectic'; passage P3 -> P3
+    Heiva2013 t0c1 'GO' (defined; gold 'generalists and/or opportunistic'; 11 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'generalists and/or opportunistic' -> 'generalists and/or opportunistic'; passage P2 -> P1
+    Tonelli2021 t7c17 '1' (defined; gold 'diurnal'; 49 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'diurnal' -> 'diurnal'; passage P2 -> P3
+    Uemori2022 t3c1 '2' (defined; gold 'primary predators'; 15 rows): grounding: check refused a right answer -> right [R1 provenance] meaning 'primary predators feeding on Hemiptera, Lepidoptera, Orthoptera, and  -> 'primary predators feeding on Hemiptera, Lepidoptera, Orthop; passage P1 -> P1
+    Wallon2024 t28c10 'CC' (defined; gold 'chewing and cutting'; 17 rows): grounding: check refused a right answer -> right [R2 category] meaning 'Chewing and cutting (CC)' -> 'Chewing and cutting'; passage P1 -> P1
+    Wallon2024 t28c10 'PS' (defined; gold 'piercing and sucking'; 14 rows): grounding: check refused a right answer -> right [R2 category] meaning 'Piercing and sucking (PS)' -> 'Piercing and sucking'; passage P1 -> P1
+    Wallon2024 t28c5 '0' (convention; gold 'feeds on plants: yes (1) / no (0)'; 11 rows): caught by the check -> hallucination [R2 category] meaning 'absence (0) of Iridescence and Cuticle color' -> 'absence'; passage P1 -> P1
+    Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; 20 rows): caught by the check -> hallucination [R2 category] meaning 'Presence (1) or absence (0) of Iridescence and Cuticle color' -> 'Presence'; passage P1 -> P1
+    Wallon2024 t35c14 '1' (defined; gold 'presence'; 2 rows): grounding: check refused a right answer -> right [R2 category] meaning 'Presence (1) or absence (0) of Iridescence and Cuticle color' -> 'Presence'; passage P1 -> P1
+  changes by outcome: grounding: check refused a right answer -> right: 8; caught by the check -> hallucination: 2
+

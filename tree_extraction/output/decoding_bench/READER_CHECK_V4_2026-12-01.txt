@@ -1,0 +1,102 @@
+check v2's hand-built formats (the expected verdict is checked against v4):
+  ok  right Lizee2016 t6c4 'TG' = 'typical generalists': v3 accept, v3 accept (adjacent)
+  ok  right Keller1998 t1c4 'M, P' = 'Species that commonly have both monogyne and': v3 accept, v3 accept (naming clause)
+  ok  right Keller1998 t1c6 'I, D' = 'species that found new colonies independentl': v3 accept, v3 accept (naming clause)
+  ok  right Uemori2022 t3c1 '1' = 'pollinator bees': v3 accept, v3 accept (meaning (... code))
+  ok  right Uemori2022 t3c1 '3' = 'hyper predators feeding Araneae, Diptera, an': v3 accept, v3 accept (meaning (... code))
+  ok  right Uemori2022 t3c5 '1' = 'below-ground nesting': v3 accept, v3 accept (meaning (... code))
+  ok  right Uemori2022 t3c5 '2' = 'above-ground nesting': v3 accept, v3 accept (meaning (... code))
+  ok  right Tonelli2021 t7c13 '2' = 'Telecoprid medium-little sized': v3 accept, v3 accept (code (meaning))
+  ok  right Tonelli2021 t7c14 '3' = 'Nest composed of a single brood mass located': v3 accept, v3 accept (code (meaning))
+  ok  right Tonelli2021 t7c18 '8' = 'Summer and autumn': v3 accept, v3 accept (code (meaning))
+  ok  right Wallon2024 t35c14 '1' = 'Presence': v3 accept, v3 accept (adjacent)
+  ok  right Wallon2024 t35c14 '0' = 'absence': v3 accept, v3 accept (adjacent)
+  ok  right Arnan2012 t5c3 '2' = 'thousands of workers': v3 accept, v3 accept (adjacent)
+  ok  right Taillefer2018 t8c9 'A' = 'adults': v3 accept, v3 accept (adjacent)
+  ok  right Korosi2022 t5c2 'NO' = 'narrowly oligophagous': v3 accept, v3 accept (adjacent)
+  ok  right Uemori2022 t3c6 '2' = 'detritivorous cycle': v3 accept, v3 accept (adjacent)
+  ok  wrong Keller1998 t1c4 'P' = 'Species that commonly have both monogyne and': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Keller1998 t1c4 'P' = 'species that are primarily monogynous': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Keller1998 t1c4 'M, P' = 'species that parasitize colonies of other an': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c1 '3' = 'pollinator Hymenoptera': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c1 '2' = 'hyper predators feeding Araneae, Diptera, an': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c5 '2' = 'below-ground nesting': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c5 '1' = 'above-ground nesting': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Wallon2024 t35c14 '1' = 'absence': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Wallon2024 t35c14 '0' = 'Presence': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  25 of 25 as expected
+
+check v3's hand-built cases (the expected verdict is checked against v4):
+  ok  wrong Uemori2022 t3c5 '1' = 'nesting': v3 refuse, v3 refuse (the meaning does not start its item)
+  ok  wrong Uemori2022 t3c1 '3' = 'predators feeding Araneae, Diptera, and pred': v3 refuse, v3 refuse (the meaning does not start its item)
+  ok  wrong Uemori2022 t3c1 '3' = 'Diptera, and predator Hymenoptera': v3 refuse, v3 refuse (the meaning does not start its item)
+  BAD wrong Lizee2016 t6c4 'TG' = 'generalists': v3 accept, v3 accept (adjacent)
+  BAD wrong Keller1998 t1c4 'M, P' = 'colonies': v3 accept, v3 accept (naming clause)
+  BAD wrong Uemori2022 t3c1 '2' = 'Hemiptera, Lepidoptera, Orthoptera, and poll': v3 accept, v3 accept (meaning (... code))
+  ok  wrong Normandin2017 t8c4 'P' = 'pollen specialization (oligolectic, polylect': v3 refuse, v3 refuse (abbreviation refused: the meaning is a list or a description, not one category)
+  ok  wrong Normandin2017 t8c4 'P' = 'pollen specialization': v3 refuse, v3 refuse (abbreviation refused: not printed as one category of a list)
+  ok  right Normandin2017 t8c4 'P' = 'polylectic': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  right Normandin2017 t8c4 'O' = 'oligolectic': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  wrong Normandin2017 t8c4 'O' = 'polylectic': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  right Forrest2015 t4c10 'poly' = 'polylectic': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  wrong Forrest2015 t4c10 'poly' = 'Lecty': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  right Taillefer2018 t15c3 'G' = 'Generalist': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  right Vidal2023 t11c7 'SD' = 'strictly diurnal': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  right Noriega2023 t7c11 'endo.sma' = 'small endocoprids': v3 accept, v3 accept (abbreviation: one category per part)
+  ok  right Noriega2023 t7c11 'para.med' = 'medium paracoprids': v3 accept, v3 accept (abbreviation: one category per part)
+  ok  right Noriega2023 t7c11 'klep.sma' = 'small kleptocoprids': v3 accept, v3 accept (abbreviation: one category per part)
+  ok  right Noriega2023 t7c11 'para.sma' = 'small paracoprids': v3 accept, v3 accept (abbreviation: one category of a printed list)
+  ok  wrong Noriega2023 t7c11 'endo.sma' = 'endocoprids': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Noriega2023 t7c11 'endo.sma' = 'small paracoprids': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Noriega2023 t7c11 'endo.sma' = 'medium endocoprids': v3 refuse, v3 refuse (meaning not in the quote)
+  ok  wrong Noriega2023 t7c11 'endo.sma' = 'small endocoprids kleptocoprids': v3 refuse, v3 refuse (meaning not in the quote)
+  BAD right Noriega2023 t7c11 'para.big' = 'large paracoprids': v3 refuse, v3 refuse (meaning not in the quote)
+  20 of 24 as expected
+
+v4's adversarial cases (the expected verdict is checked against v4):
+  ok  wrong Lizee2016 t6c4 'TG' = 'typical specialists (TS) which are uni- or b': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c5 '2' = 'below-ground nesting (including parasitoids ': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Uemori2022 t3c5 '1' = 'above-ground nesting (e.g. stems and wood; r': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Korosi2022 t5c2 'O' = 'narrow oligophagous': v3 refuse, v3 refuse (meaning not in the quote)
+  ok  wrong Arnan2012 t5c3 '2' = 'hundred of workers': v3 refuse, v3 refuse (meaning not in the quote)
+  ok  wrong Taillefer2018 t8c9 'P' = 'adult': v3 refuse, v3 refuse (meaning not in the quote)
+  ok  wrong Forrest2015 t4c10 'poly' = 'Oligolectic (pollen specialist)': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Forrest2015 t4c10 'oligo' = 'Lecty (dietary specialization)': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  wrong Taillefer2018 t15c3 'S' = 'Generalist': v3 refuse, v3 refuse (code and meaning not linked in the quote)
+  ok  right Taillefer2018 t15c3 'S' = 'Specialist': v3 refuse, v3 accept (v4 R5 cut-off code: abbreviation: one category of a printed list)
+  10 of 10 as expected
+
+tails of the gold's right pairings (generated): whole meanings accepted / tails refused
+  whole meanings accepted  v3 243/250, v4 243/250
+  tails refused            v3 252/311, v4 252/311
+  verdicts that differ between v3 and v4:
+    none
+
+pairing self-test with check v3: pairing check self-test on the gold (no model): right pairings accepted 430/442; wrong pairings (a code with another code's meaning, same span) refused 442/442
+    Keller1998 t1c4 'M' = 'primarily monogynous' (right pairing) -> refused: code and meaning not linked in the quote; quote 'M: species that are primarily monogynous. P: species that are primarily polygynous'
+    Keller1998 t1c4 'P' = 'primarily polygynous' (right pairing) -> refused: code and meaning not linked in the quote; quote 'M: species that are primarily monogynous. P: species that are primarily polygynous'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I, D^b' = 'found new colonies independently and dependently' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Keller1998 t1c6 'I, D^b' = 'found new colonies independently and dependently' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Uemori2022 t3c5 '1' = 'below-ground' (right pairing) -> refused: code and meaning not linked in the quote; quote 'below-ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank'
+    Uemori2022 t3c5 '2' = 'above-ground' (right pairing) -> refused: code and meaning not linked in the quote; quote 'below-ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank'
+
+pairing self-test with check v4: pairing check self-test on the gold (no model): right pairings accepted 430/442; wrong pairings (a code with another code's meaning, same span) refused 442/442
+    Keller1998 t1c4 'M' = 'primarily monogynous' (right pairing) -> refused: code and meaning not linked in the quote; quote 'M: species that are primarily monogynous. P: species that are primarily polygynous'
+    Keller1998 t1c4 'P' = 'primarily polygynous' (right pairing) -> refused: code and meaning not linked in the quote; quote 'M: species that are primarily monogynous. P: species that are primarily polygynous'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I' = 'found new colonies primarily through independent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'I, D^b' = 'found new colonies independently and dependently' (right pairing) -> refused: code and meaning not linked in the quote; quote 'I: species that found new colonies primarily through independent colony founding; D : species that generally use a depen'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Keller1998 t1c6 'D' = 'generally use a dependent colony founding' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Keller1998 t1c6 'I, D^b' = 'found new colonies independently and dependently' (right pairing) -> refused: code and meaning not linked in the quote; quote 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. S'
+    Uemori2022 t3c5 '1' = 'below-ground' (right pairing) -> refused: code and meaning not linked in the quote; quote 'below-ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank'
+    Uemori2022 t3c5 '2' = 'above-ground' (right pairing) -> refused: code and meaning not linked in the quote; quote 'below-ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank'
+
