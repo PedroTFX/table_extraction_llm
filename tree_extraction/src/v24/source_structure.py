@@ -1,6 +1,7 @@
 """
 source_structure.py — the structural relations the extraction flattens (2026-12-01, after the evidence audit and its
-review). No model, nothing judged, nothing wired into the pipeline: the units of decode_bench.Paper stay as they are
+review). The six rules are FROZEN as of commit 'source_structure: relations checked by eye and coverage measured'
+for step 3 (the reader on structured bundles); they are not tuned further against this benchmark. No model, nothing judged, nothing wired into the pipeline: the units of decode_bench.Paper stay as they are
 and keep their provenance. This module records how they relate, as printed layout and grouping show it, and lets a
 bundle carry a passage's related units as context.
 
@@ -23,6 +24,7 @@ Relations (each general; none names a paper):
 
     python source_structure.py relations [papers]   -> STRUCTURE_RELATIONS_<date>.txt (counts and every link of
                                                        the benchmark papers, for checking by eye)
+    python source_structure.py headings             -> STRUCTURE_HEADINGS_<date>.txt (a sample of heading links)
     python source_structure.py coverage             -> STRUCTURE_COVERAGE_<date>.txt/.json: for every gold column,
                                                        whether its definitions and its identity words reach the
                                                        bundle, flat units against units with their context
@@ -274,6 +276,37 @@ def cmd_relations(papers):
     print(L[0])
 
 
+# --- heading scope sample (for checking by eye) ----------------------------------------------------------------------
+
+def cmd_headings(n=40, seed=20261201):
+    """A seeded random sample of heading -> unit links on the benchmark papers, and every link into a unit that holds a
+    gold quote, for checking whether a heading governs unrelated prose."""
+    import random
+    head = fr.head_runs()
+    G = db.gold()
+    links, gold_links = [], []
+    for p in sorted({c["paper"] for c in G}):
+        P = db.Paper(p, head)
+        S = Structure(P, head.get(p, []))
+        quotes = [q for c in G if c["paper"] == p for e in c["codes"].values() for q in e.get("quotes") or []]
+        for uid, h in S.heading_of.items():
+            u = S.byuid[uid]
+            rec = (p, S.byuid[h]["flat"][:70], u["flat"][:110], S.pos[uid] - S.pos[h])
+            links.append(rec)
+            if any(db.key(q) in u["key"] for q in quotes):
+                gold_links.append(rec)
+    random.Random(seed).shuffle(links)
+    L = [f"heading -> unit links: {len(links)}; a random sample of {n} (seed {seed}), then every link into a unit holding a gold quote"]
+    L += [f"  {p}: [{h}] governs (+{d} units) {t!r}" for p, h, t, d in links[:n]]
+    L += ["", f"links into units holding a gold quote: {len(gold_links)}"]
+    L += [f"  {p}: [{h}] governs (+{d} units) {t!r}" for p, h, t, d in gold_links]
+    (OUT / f"STRUCTURE_HEADINGS_{time.strftime('%Y-%m-%d')}.txt").write_text("
+".join(L) + "
+", encoding="utf-8")
+    print("
+".join(L))
+
+
 # --- coverage: what reaches the bundle -------------------------------------------------------------------------------
 
 def candidates_structured(P, S, k, c, codes, header, channel):
@@ -386,5 +419,7 @@ if __name__ == "__main__":
         cmd_relations(sys.argv[2:])
     elif cmd == "coverage":
         cmd_coverage()
+    elif cmd == "headings":
+        cmd_headings()
     else:
         sys.exit(f"unknown command {cmd}")
