@@ -1,0 +1,30 @@
+Design A (one legend within a passage) against 3B (the whole passage); same pairs, gold and bundles
+
+judge           gold            recall     precision  siblings acc.  others acc.  same-unit rejected  contradicting
+3B gemma4       fixed     100/155  65%  100/127  79%    10/69         17/296         18/87              49/55
+3B gemma4       audited   109/165  66%  109/127  86%     3/61         15/294         18/88              50/56
+3B granite4.2   fixed      95/155  61%   95/123  77%     7/69         21/296         23/87              34/60
+3B granite4.2   audited    99/165  60%   99/123  80%     4/61         20/294         23/88              37/66
+A gemma4        fixed     135/155  87%  135/182  74%    13/69         34/296          1/87               8/20
+A gemma4        audited   143/165  87%  143/182  79%     7/61         32/294          1/88               8/22
+A granite4.2    fixed     139/155  90%  139/234  59%    21/69         74/296          8/87              15/16
+A granite4.2    audited   149/165  90%  149/234  64%    13/61         72/294          8/88              15/16
+
+the gate on the step 3A readers' accepted outputs:
+  reader     judge            level       C1 right/198   C2 wrong codes, rows      C3       C4 rows | removed right (codes/rows; same-unit), wrong+invented
+  gemma4     none             -         155 78.3% FAIL   6, 1.54% FAIL  1 PASS  83.3% PASS | 0/0; 0, 0
+  gemma4     3B gemma4        passage   131 66.2% FAIL   0, 0.00% PASS  0 PASS  76.8% FAIL | 24/514; 9, 7
+  gemma4     3B granite4.2    passage   135 68.2% FAIL   0, 0.00% PASS  1 PASS  81.1% FAIL | 20/172; 8, 6
+  gemma4     A gemma4         passage   147 74.2% FAIL   0, 0.00% PASS  0 PASS  82.4% FAIL | 8/75; 0, 7
+  gemma4     A gemma4         span      143 72.2% FAIL   0, 0.00% PASS  0 PASS  81.9% FAIL | 12/111; 0, 7
+  gemma4     A granite4.2     passage   150 75.8% FAIL   0, 0.00% PASS  1 PASS  83.1% PASS | 5/17; 3, 6
+  gemma4     A granite4.2     span      146 73.7% FAIL   0, 0.00% PASS  1 PASS  82.7% FAIL | 9/50; 4, 6
+  gemma4     perfect          passage   155 78.3% FAIL   0, 0.00% PASS  1 PASS  83.3% PASS | 0/0; 0, 6
+  granite4.2 none             -         134 67.7% FAIL   3, 0.78% PASS  0 PASS  71.0% FAIL | 0/0; 0, 0
+  granite4.2 3B gemma4        passage   122 61.6% FAIL   0, 0.00% PASS  0 PASS  68.4% FAIL | 12/200; 5, 3
+  granite4.2 3B granite4.2    passage   118 59.6% FAIL   0, 0.00% PASS  0 PASS  68.9% FAIL | 16/158; 7, 3
+  granite4.2 A gemma4         passage   124 62.6% FAIL   0, 0.00% PASS  0 PASS  69.0% FAIL | 10/150; 0, 3
+  granite4.2 A gemma4         span      118 59.6% FAIL   0, 0.00% PASS  0 PASS  68.1% FAIL | 16/222; 0, 3
+  granite4.2 A granite4.2     passage   127 64.1% FAIL   3, 0.78% PASS  0 PASS  70.4% FAIL | 7/47; 5, 0
+  granite4.2 A granite4.2     span      126 63.6% FAIL   2, 0.29% PASS  0 PASS  70.3% FAIL | 8/48; 5, 1
+  granite4.2 perfect          passage   134 67.7% FAIL   0, 0.00% PASS  0 PASS  71.0% FAIL | 0/0; 0, 3
