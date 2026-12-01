@@ -214,8 +214,9 @@ def cmd_run(model):
 #
 # The same 536 pairs, gold, frozen bundles. A passage is cut into legend spans by geometry only (code; nothing
 # judged): a label that opens a key ('Voltinism: U: …', 'overwintering stage: E = …', '2. Colony population: 1, …'),
-# each structural-context block ('[same block: …]'), and, outside labelled spans, sentences and ';' items. The spans
-# that print one of the column's codes next to a word are asked about, one call each, with the whole passage shown
+# each structural-context block ('[same block: …]'), and, outside labelled spans, sentences and ';' items (never cut
+# after an enumeration number). The spans that print one of the column's codes next to a word or as 'CODE (meaning)'
+# are asked about, one call each, with the whole passage shown
 # and the span marked; a passage with no such span is asked about whole, as in 3B. The pair's decision is 'this
 # column' if any span is, else 'another variable' if any span is, else 'not established'.
 
@@ -223,7 +224,7 @@ MARKER = re.compile(r"\[(?:heading|introduced by|continues|row of|same list|same
 LABEL = re.compile(r"(?:\d{1,2}\.\s+)?[A-Za-z][\w/&'()-]{2,}(?:[ _-][\w/&'()-]+){0,5}\s?:\s")
 KEYSTART = re.compile(r"\(?[A-Za-z0-9.]{1,6}\)?\s*(?:,|=|:|–|—|-)\s")
 PRE = re.compile(r"(?:^|[.;]\s+|\]\s*|\[[a-z ]{3,20}:\s*|\s[–—]\s)$")
-SENT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9(\[])")
+SENT = re.compile(r"(?<=;)\s+|(?<=[A-Za-z)\]]\.)\s+(?=[A-Z0-9(\[])")   # never after an enumeration number ('5. ')
 
 
 def segments(text):
@@ -244,7 +245,9 @@ def segments(text):
 
 def legend_spans(text, codes):
     """The spans that print one of the codes next to a word (else the whole passage)."""
-    spans = [(a, b) for a, b in segments(text) if any(db.next_to_word(code, text[a:b]) for code in codes)]
+    def pairs_code(code, t):                             # next to a word, or 'CODE (meaning)'
+        return db.next_to_word(code, t) or any(re.search(rf"(?<![\w.]){re.escape(f)}\s*\(\s*[A-Za-z]", t) for f in v1.forms(code))
+    spans = [(a, b) for a, b in segments(text) if any(pairs_code(code, text[a:b]) for code in codes)]
     return spans or [(0, len(text))]
 
 
