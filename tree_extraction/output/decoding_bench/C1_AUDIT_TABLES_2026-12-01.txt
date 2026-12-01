@@ -1,0 +1,43 @@
+C1 audit tables (ungated structured gemma reader, base-gemma4-struct_2026-12-01_1256)
+
+C1:
+  as fixed (definition in the bundle, compositional included): 155/198 codes (78.3%); rows 6530/7775 (84.0%)
+  definitions in the bundle only (the review's denominator):  155/186 codes (83.3%); rows 6530/7444 (87.7%)
+
+failing codes by primary cause (codes / rows; share of the 31 non-compositional failures, 914 rows):
+  validator refusal                 20 /   315  (64.5% of codes, 34.5% of rows)
+  reading error                      4 /   122  (12.9% of codes, 13.3% of rows)
+  omission                           3 /    39  ( 9.7% of codes,  4.3% of rows)
+  pairing error                      1 /   378  ( 3.2% of codes, 41.4% of rows)
+  structural interpretation          0 /     0  ( 0.0% of codes,  0.0% of rows)
+  genuine ambiguity or conflict      3 /    60  ( 9.7% of codes,  6.6% of rows)
+  compositional code                12 /   331
+  total                             43 /  1245
+
+model errors (reading, omission, pairing, structural, ambiguity): 11 / 599; validator refusals: 20 / 315
+
+secondary causes (codes / rows; any primary):
+  pairing error                      2 /    61
+  reading error                     10 /   287
+  structural interpretation         12 /   248
+  validator refusal                  2 /    44
+
+mechanism within each primary cause (codes / rows):
+  validator refusal              | meaning runs past the category                 10 /   115  Lizee2016 t6c4, Lizee2016 t7c5, Uemori2022 t3c5
+  validator refusal              | meaning words altered                           3 /    45  Arnan2012 t5c3, Korosi2022 t5c2, Taillefer2018 t8c9
+  validator refusal              | quote not in the cited passage                  3 /    17  Tonelli2021 t7c14, Uemori2022 t3c1
+  validator refusal              | abbreviation rule refuses a glossed category    2 /   120  Forrest2015 t4c10
+  validator refusal              | printed shape not recognised                    2 /    18  Keller1998 t1c4, Taillefer2018 t15c3
+  reading error                  | variable name given as the meaning              4 /   122  Vidal2023 t11c10, Vidal2023 t11c11
+  omission                       | not stated                                      3 /    39  Keller1998 t1c6, Vidal2023 t12c6
+  pairing error                  | next item's meaning                             1 /   378  Guariento2020 t4c17
+  genuine ambiguity or conflict  | another variable's legend                       3 /    60  Vidal2023 t11c8
+  compositional code             | half the meaning                               10 /   287  Noriega2023 t7c11
+  compositional code             | category list given                             2 /    44  Normandin2017 t8c4
+
+upper bound on C1 (definitions in the bundle only) if one primary cause were removed entirely:
+  validator refusal                175/186 codes (94.1%); rows 92.0%
+  reading error                    159/186 codes (85.5%); rows 89.4%
+  omission                         158/186 codes (84.9%); rows 88.2%
+  pairing error                    156/186 codes (83.9%); rows 92.8%
+  genuine ambiguity or conflict    158/186 codes (84.9%); rows 88.5%
