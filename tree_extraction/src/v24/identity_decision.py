@@ -249,13 +249,29 @@ def segments(text):
     return out
 
 
-def legend_spans(text, codes):
-    """The spans that print one of the codes next to a word (else the whole passage)."""
-    def pairs_code(code, t):                             # next to a word, or 'CODE (meaning)'
-        return db.next_to_word(code, t) or any(re.search(rf"(?<![\w.]){re.escape(f)}\s*\(\s*[A-Za-z]", t) or     # 'CODE (meaning)'
-                                               re.search(rf"[A-Za-z][^()]{{0,80}}\([^()]*{re.escape(f)}\s*\)", t)  # 'meaning (… CODE)'
-                                               for f in v1.forms(code))
-    spans = [(a, b) for a, b in segments(text) if any(pairs_code(code, text[a:b]) for code in codes)]
+HEADING_NUM = re.compile(r"(\[heading:\s*|^\s*#+\s*)(\(?\d{1,2}(?:\.\d{1,2})*[.)]?)(?=\s)")
+
+
+def mask_headings(t):
+    """A recognised heading's own enumeration marker ('[heading: 5) Nesting patterns]', '## 2.3 | Methods') blanked, so
+    that it never counts as a code; numbered entries of a list are untouched."""
+    return HEADING_NUM.sub(lambda m: m.group(1) + " " * len(m.group(2)), t)
+
+
+def legend_spans(text, codes, mask=False, rank=False):
+    """The spans that print one of the codes next to a word or as 'CODE (meaning)' (else the whole passage).
+    mask (2026-12-01, the review of design A): a heading's enumeration marker is not a code.
+    rank (2026-12-01): also 'meaning (... CODE)'. The first design-A run had this rule with a stray control character
+    in place of the regex word boundary, so it never matched; that run is equivalent to mask=False, rank=False."""
+    def pairs_code(code, t):
+        for f in v1.forms(code):
+            if re.search(rf"(?<![\w.]){re.escape(f)}\s*\(\s*[A-Za-z]", t):                     # 'CODE (meaning)'
+                return True
+            if rank and re.search(rf"[A-Za-z][^()]{{0,80}}\([^()]*\b{re.escape(f)}\s*\)", t):  # 'meaning (... CODE)'
+                return True
+        return db.next_to_word(code, t)
+    spans = [(a, b) for a, b in segments(text)
+             if any(pairs_code(code, mask_headings(text[a:b]) if mask else text[a:b]) for code in codes)]
     return spans or [(0, len(text))]
 
 
@@ -330,6 +346,74 @@ def cmd_run_a(model):
     f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt": PROMPT_A, "design": "A", "runs": res}, indent=1,
                             ensure_ascii=False), encoding="utf-8")
     print(f"-> {f} ({n} calls)")
+
+
+VERSIONS = {"heading": dict(mask=True, rank=False), "heading+rank": dict(mask=True, rank=True)}
+
+
+def cmd_segments2():
+    """No model: the spans each correction drops or adds, against the first design-A run's spans."""
+    L, tot = [], collections.Counter()
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        for x in take:
+            base = set(legend_spans(x["text"], list(col["codes"])))
+            for name, kw in VERSIONS.items():
+                new_ = set(legend_spans(x["text"], list(col["codes"]), **kw))
+                if new_ != base:
+                    tot[name] += 1
+                    L.append(f"== [{name}] {col['paper']} {col['column']} {x['u']['uid']}")
+                    L += [f"     - «{x['text'][a:b][:150]}»" for a, b in sorted(base - new_)]
+                    L += [f"     + «{x['text'][a:b][:150]}»" for a, b in sorted(new_ - base)]
+    L.insert(0, "pairs whose spans change: " + ", ".join(f"{k} {v}" for k, v in tot.items()))
+    (OUT / "IDENTITY_SEGMENTS2_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(L[0])
+
+
+def cmd_run_a2(model, reuse_file):
+    """Corrected design A (2026-12-01): the same prompt, pairs, gold and bundles; spans of two versions (VERSIONS). A
+    span whose text equals a span of the earlier run (reuse_file) keeps that decision (its prompt is identical); only
+    new spans are asked. The pair's decision is recorded per version ('decision' is 'heading+rank')."""
+    old = json.loads(Path(reuse_file).read_text(encoding="utf-8"))
+    prev = {(r["paper"], r["column"], r["uid"], sg["text"]): sg for r in old["runs"] for sg in r["segments"]}
+    stamp, res, asked, reused = time.strftime("%Y-%m-%d_%H%M"), [], 0, 0
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        cnt = collections.Counter(P.body(k, c))
+        values = ", ".join(f"{v[:30]} ({m})" for v, m in cnt.most_common(20))
+        for i, x in enumerate(take, 1):
+            key = (col["paper"], col["column"], x["u"]["uid"])
+            per = {name: legend_spans(x["text"], list(col["codes"]), **kw) for name, kw in VERSIONS.items()}
+            pool = {}
+            for a, b in sorted({sp for sps in per.values() for sp in sps}):
+                t = x["text"][a:b]
+                p = prev.get(key + (t,))
+                if p:
+                    pool[(a, b)] = dict(p, span=[a, b], reused=True)
+                    reused += 1
+                    continue
+                prompt = PROMPT_A.format(header=shown or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+                                         values=values, examples=cr.examples(P, k, c), where=cr.where(x["u"]),
+                                         passage=x["text"], legend=t.strip())
+                ans, usage = chat(prompt, model)
+                ans = ans if isinstance(ans, dict) else {}
+                pool[(a, b)] = {"span": [a, b], "text": t, "decision": ans.get("decision") or "not established",
+                                "evidence": db.flat(ans.get("evidence")), "usage": usage, "reused": False}
+                asked += 1
+            rec = {"paper": key[0], "column": key[1], "uid": key[2], "position": i, "passage_text": x["text"],
+                   "header": shown, "caption": cap}
+            for name, sps in per.items():
+                segs = [pool[sp] for sp in sps]
+                ds = [sg["decision"] for sg in segs]
+                dec = "this column" if "this column" in ds else "another variable" if "another variable" in ds else "not established"
+                pick = next(sg for sg in segs if sg["decision"] == dec)
+                rec[f"decision_{name}"], rec[f"evidence_{name}"], rec[f"segments_{name}"] = dec, pick["evidence"], segs
+            rec["decision"], rec["evidence"], rec["segments"] = rec["decision_heading+rank"], rec["evidence_heading+rank"], rec["segments_heading+rank"]
+            res.append(rec)
+        print(f"  {col['paper']:20s} {col['column']:7s} asked {asked} reused {reused}", flush=True)
+    v1.unload(model)
+    f = OUT / f"identity_runA2_{model.split(':')[0]}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt": PROMPT_A, "design": "A corrected", "reuse": Path(reuse_file).name,
+                             "versions": VERSIONS, "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"-> {f} (asked {asked}, reused {reused})")
 
 
 # --- score -----------------------------------------------------------------------------------------------------------
@@ -451,5 +535,9 @@ if __name__ == "__main__":
         cmd_segments()
     elif cmd == "run-a":                                 # design A: one legend within a passage
         cmd_run_a(sys.argv[2])
+    elif cmd == "segments2":
+        cmd_segments2()
+    elif cmd == "run-a2":                                # corrected A: run-a2 <model> <earlier run-a file>
+        cmd_run_a2(sys.argv[2], sys.argv[3])
     else:
         sys.exit(f"unknown command {cmd}")
