@@ -1,0 +1,329 @@
+"""
+identity_decision.py — step 3B of the decoding redesign (2026-12-01): a separate legend -> column decision. Nothing is
+wired into the pipeline; held_b is untouched.
+
+Frozen inputs: the structured bundles of step 3A (source_structure, rules frozen; column_reader3 reader-struct), the
+3A readers' answers, gold 2026-12-01 (identity records; Uemori2022 t3c6 'conflicting').
+
+The decision. For every column of the benchmark and every passage of its structured bundle (as shown, with its
+structural context), one call asks a model whether the passage defines the codes of THIS column. It sees the column
+(header path, with an inherited header's provenance; caption; values; example rows) and the passage. It never sees a
+reader's answer. Answer: decision 'this column' / 'another variable' / 'not established', and the printed words that
+show which variable the passage's definitions belong to.
+
+Gold class of each (column, passage) pair, fixed before the run:
+  this column      the passage, as shown, prints a gold quote of a code of this column (defined, abbreviation,
+                   conflicting, or the statement a convention column rests on)
+  sibling          it prints a gold quote of another column of the paper, or (labelled by eye before the run,
+                   identity_labels_<date>.json) a real legend for another variable that uses this column's codes
+  other            anything else (results text, data rows, headings, unrelated legends)
+Compositional columns (Noriega2023 t7c11, Normandin2017 t8c4) are reported apart.
+
+Scoring (fixed before the run):
+  - the confusion matrix, gold class x decision, per model; overall, by the gold's identity kind (same-unit columns
+    are the controls), and on the named sibling papers (Tonelli, Vidal, Wallon, Fiedler, Guariento);
+  - evidence: printed (in the passage as shown, the header or the caption) and naming the variable (an informative
+    word shared with the gold's identity words);
+  - the gate: a 3A reader's decoded meaning stands only if the passage it cites is judged 'this column' (by the same
+    model; also the cross gate). Reported on accepted outputs and raw readings: wrong-variable decodes removed, right
+    decodes removed (by identity kind), and C1-C4 after the gate.
+  Decision criterion (the review's): does the gate materially reduce wrong-variable decodes without removing right
+  decodes on same-unit columns?
+
+    python identity_decision.py pairs              -> identity_pairs_<date>.json, IDENTITY_PAIRS_<date>.txt (no model)
+    python identity_decision.py run <model>        -> identity_run_<model>_<stamp>.json
+    python identity_decision.py score <run> [...]  -> IDENTITY_REPORT_<date>.txt, identity_scored_<date>.json
+"""
+from __future__ import annotations
+
+import collections
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import _paths
+import column_reader as cr
+import decode_bench as db
+import decoder as v1
+import full_run_v24 as fr
+import legend_coverage as lc
+import source_structure as ss
+
+OUT = db.OUT
+CHANNEL, BUDGET = "header-ranked+abbrev", (8, 6000)
+DEF = ("defined", "abbreviation", "conflicting")
+COMPOSITIONAL = {("Noriega2023", "t7c11"), ("Normandin2017", "t8c4")}
+SIBLING_PAPERS = ("Tonelli2021", "Vidal2023", "Wallon2024", "Fiedler2021", "Guariento2020")
+EXAMPLES = ["Diet: H, herbivore"]
+
+PROMPT = """Below is one column of a table from a scientific paper, and one passage from the same paper, shown with the context the paper prints around it (a heading, the list or block it belongs to, the sentence it continues).
+
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+
+Passage ({where}): {passage}
+
+Does this passage define what the codes of THIS column mean?
+- decision: "this column" if the passage gives meanings for the codes of the variable this column records; "another variable" if the passage gives meanings for codes, but of a different variable (another column or another table that uses the same codes: a passage "Diet: H, herbivore" does not define a column "Habitat" that also holds H); "not established" if the passage gives no meanings for codes, or nothing printed shows which variable its meanings belong to
+- evidence: the printed words, copied exactly from the passage, its context, the column header or the caption, that show which variable the passage's meanings belong to ("" if none)
+
+Reply with JSON only."""
+SCHEMA = {"type": "object", "required": ["decision", "evidence"],
+          "properties": {"decision": {"type": "string", "enum": ["this column", "another variable", "not established"]},
+                         "evidence": {"type": "string"}}}
+
+
+# --- pairs (no model) ------------------------------------------------------------------------------------------------
+
+def quotes_of(e):
+    return list(e.get("quotes") or []) + list(e.get("quotes_text") or [])
+
+
+def bundles():
+    """The structured bundle of every gold column, rebuilt as step 3A built it (deterministic)."""
+    head = fr.head_runs()
+    G = [c for c in db.gold() if (c["paper"], c["column"]) not in cr.SKIP]
+    out = []
+    for p in sorted({c["paper"] for c in G}):
+        P = db.Paper(p, head)
+        S = ss.Structure(P, head.get(p, []))
+        cols = [c for c in G if c["paper"] == p]
+        for col in cols:
+            k, c = db.tk(col["column"])
+            codes = db.column_codes(P, k, c, col)
+            header = S.header(k, c)
+            src = S.header_from.get(k)
+            shown = f"{header} (the head of table {src}, which this table continues)" if src is not None else header
+            cap = cr.caption_of(P, k) or (cr.caption_of(P, src) if src is not None else "")
+            take, used = db.bundle(ss.candidates_structured(P, S, k, c, codes, header, CHANNEL), codes, *BUDGET)
+            out.append((P, S, col, cols, k, c, shown, cap, take))
+        print(f"  {p:22s} done", flush=True)
+    return out
+
+
+def gold_class(col, cols, x, labels):
+    own = [q for e in col["codes"].values() if e["status"] in DEF or e["status"] == "convention" for q in quotes_of(e)]
+    if own and db.covered([x], own):
+        return "this column"
+    lab = labels.get(f"{col['paper']}|{col['column']}|{x['u']['uid']}")
+    if lab:
+        return lab
+    for other in cols:
+        if other is col:
+            continue
+        oq = [q for e in other["codes"].values() if e["status"] in DEF for q in quotes_of(e)]
+        if oq and db.covered([x], oq):
+            return "sibling"
+    return "other"
+
+
+def cmd_pairs():
+    lf = OUT / "identity_labels_2026-12-01.json"
+    labels = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
+    recs, L = [], []
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        idn = col.get("identity") or {}
+        for i, x in enumerate(take, 1):
+            cls = gold_class(col, cols, x, labels)
+            codes_next = [code for code in col["codes"] if db.next_to_word(code, x["text"])]
+            recs.append({"paper": col["paper"], "column": col["column"], "uid": x["u"]["uid"], "position": i,
+                         "gold": cls, "identity_kind": idn.get("kind"), "compositional": (col["paper"], col["column"]) in COMPOSITIONAL,
+                         "statuses": sorted({e["status"] for e in col["codes"].values()}), "codes_next_to_word": codes_next})
+            if cls in ("other", "sibling") and codes_next:
+                L.append(f"  [{cls}] {col['paper']}|{col['column']}|{x['u']['uid']}  header {shown[:50]!r} codes {codes_next[:5]}: "
+                         f"{x['text'][:260]!r}")
+    c = collections.Counter(r["gold"] for r in recs)
+    L.insert(0, f"{len(recs)} pairs: " + ", ".join(f"{k} {v}" for k, v in c.most_common()) +
+             "; negatives printing a code of the column next to a word, for labelling by eye:")
+    (OUT / "identity_pairs_2026-12-01.json").write_text(json.dumps(recs, indent=1, ensure_ascii=False), encoding="utf-8")
+    (OUT / "IDENTITY_PAIRS_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(L[0], f"({len(L) - 1} listed)")
+
+
+# --- run -------------------------------------------------------------------------------------------------------------
+
+def chat(prompt, model, timeout=600):
+    body = {"model": model, "stream": False, "format": SCHEMA, "think": False,
+            "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0, "num_ctx": 16384}}
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=json.dumps(body).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                res = json.loads(r.read())
+            usage = {k: res.get(k) for k in ("prompt_eval_count", "eval_count")}
+            try:
+                return json.loads(res.get("message", {}).get("content", "")), usage
+            except json.JSONDecodeError:
+                return None, usage
+        except urllib.error.HTTPError as ex:
+            msg = ex.read().decode(errors="replace")
+            if "think" in msg and "think" in body:
+                body.pop("think")
+                continue
+            if attempt == 2:
+                raise RuntimeError(msg)
+            time.sleep(10)
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(10)
+
+
+def cmd_run(model):
+    hits = []
+    for f in sorted(_paths.PAPERS.glob("*/*_full.md")):
+        t = f.read_text(encoding="utf-8", errors="replace")
+        hits += [(f.parent.name, e) for e in EXAMPLES if e in t]
+    if hits:
+        sys.exit(f"prompt examples printed in papers: {hits[:5]}")
+    pairs = {(r["paper"], r["column"], r["uid"]): r for r in
+             json.loads((OUT / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
+    stamp, res, n = time.strftime("%Y-%m-%d_%H%M"), [], 0
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        cnt = collections.Counter(P.body(k, c))
+        values = ", ".join(f"{v[:30]} ({m})" for v, m in cnt.most_common(20))
+        for i, x in enumerate(take, 1):
+            key = (col["paper"], col["column"], x["u"]["uid"])
+            assert key in pairs, key                     # the bundles are the frozen ones the pairs were built on
+            prompt = PROMPT.format(header=shown or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+                                   values=values, examples=cr.examples(P, k, c), where=cr.where(x["u"]), passage=x["text"])
+            t0 = time.time()
+            ans, usage = chat(prompt, model)
+            ans = ans if isinstance(ans, dict) else {}
+            res.append({"paper": key[0], "column": key[1], "uid": key[2], "position": i,
+                        "decision": ans.get("decision") or "not established", "evidence": db.flat(ans.get("evidence")),
+                        "passage_text": x["text"], "header": shown, "caption": cap, "usage": usage,
+                        "seconds": round(time.time() - t0, 1)})
+            n += 1
+        print(f"  {col['paper']:20s} {col['column']:7s} " + " ".join(r["decision"][:4] for r in res if r["column"] == col["column"]
+                                                               and r["paper"] == col["paper"]), flush=True)
+    v1.unload(model)
+    f = OUT / f"identity_run_{model.split(':')[0]}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt": PROMPT, "runs": res}, indent=1, ensure_ascii=False),
+                 encoding="utf-8")
+    print(f"-> {f} ({n} calls)")
+
+
+# --- score -----------------------------------------------------------------------------------------------------------
+
+READERS = {"gemma4": "reader2_base-gemma4-struct_2026-12-01_1256", "granite4.2": "reader2_base-granite4.2-struct_2026-12-01_1258"}
+
+
+def cmd_score(run_files):
+    G = {(c["paper"], c["column"]): c for c in db.gold()}
+    pairs = {(r["paper"], r["column"], r["uid"]): r for r in
+             json.loads((OUT / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
+    runs = {}
+    for f in run_files:
+        R = json.loads(Path(f).read_text(encoding="utf-8"))
+        runs[R["model"].split(":")[0]] = {(r["paper"], r["column"], r["uid"]): r for r in R["runs"]}
+    L = ["step 3B: the legend -> column decision (structured bundles, gold 2026-12-01); no reader answer shown", ""]
+    DEC = ("this column", "another variable", "not established")
+    for m, D in runs.items():
+        L.append(f"== {m}: {len(D)} pairs")
+        for name, sel in (("all pairs", lambda p: not p["compositional"]),
+                          ("same-unit columns (named with the legend)", lambda p: p["identity_kind"] == "named with the legend"),
+                          ("named in another unit", lambda p: p["identity_kind"] == "named in another unit"),
+                          ("columns with no printed meaning", lambda p: p["identity_kind"] is None and not p["compositional"]),
+                          ("the named sibling papers", lambda p: p["paper"] in SIBLING_PAPERS),
+                          ("compositional (apart)", lambda p: p["compositional"])):
+            cm = collections.Counter()
+            for key, r in D.items():
+                p = pairs[key]
+                if sel(p):
+                    cm[(p["gold"], r["decision"])] += 1
+            if not cm:
+                continue
+            L.append(f"  {name}: gold class x decision ({', '.join(DEC)})")
+            for g in ("this column", "sibling", "other"):
+                row = [cm[(g, d)] for d in DEC]
+                if sum(row):
+                    L.append(f"     {g:12s} " + "  ".join(f"{v:4d}" for v in row) + f"   (n {sum(row)})")
+            tp, fn = cm[("this column", "this column")], sum(cm[("this column", d)] for d in DEC[1:])
+            fps = cm[("sibling", "this column")]
+            fpo = cm[("other", "this column")]
+            neg = sum(cm[(g, d)] for g in ("sibling", "other") for d in DEC)
+            L.append(f"     recall {tp}/{tp + fn}; false associations: siblings {fps}/{sum(cm[('sibling', d)] for d in DEC)}, "
+                     f"others {fpo}/{sum(cm[('other', d)] for d in DEC)}; precision {tp}/{tp + fps + fpo}")
+        # evidence on true positives
+        ok_p = ok_n = n = 0
+        for key, r in D.items():
+            p = pairs[key]
+            if p["gold"] != "this column" or r["decision"] != "this column":
+                continue
+            n += 1
+            ev = r["evidence"]
+            hay = db.key(" ".join([r["passage_text"], r["header"] or "", r["caption"] or ""]))
+            ok_p += bool(ev) and db.key(ev) in hay
+            idw = lc.informative((G[key[:2]].get("identity") or {}).get("words", "") + " " + (r["header"] or ""))
+            ok_n += bool(lc.informative(ev) & idw)
+        L.append(f"  evidence on right 'this column' decisions: printed {ok_p}/{n}; names the variable (shares a word with the "
+                 f"gold's identity words or the header) {ok_n}/{n}")
+        L.append("")
+    # the gate on the 3A readers' answers
+    L.append("the gate on the step 3A readers (a decoded meaning stands only if the passage it cites is judged 'this column'):")
+    scored = []
+    for reader, rstamp in READERS.items():
+        RR = json.loads((OUT / f"reader2_{rstamp}.json").read_text(encoding="utf-8"))
+        S = {(x["paper"], x["column"], x["code"]): x for x in json.loads((OUT / f"reader2_scored_{rstamp}.json").read_text(encoding="utf-8"))}
+        lab = json.loads((OUT / f"reader2_labels_{rstamp}.json").read_text(encoding="utf-8"))
+        for judge, D in runs.items():
+            stats = collections.Counter()
+            removed = collections.defaultdict(list)
+            for r in RR["runs"]:
+                col = G[(r["paper"], r["column"])]
+                kind = (col.get("identity") or {}).get("kind")
+                for code, d in r["codes"].items():
+                    x = S[(r["paper"], r["column"], code)]
+                    a = d["answer"]
+                    if a.get("status") != "stated" or not a.get("meaning"):
+                        continue
+                    m = re.fullmatch(r"[Pp]?\s*(\d+)", str(a.get("passage") or "").strip())
+                    uids = [r["bundle"][int(m.group(1)) - 1]] if m and 1 <= int(m.group(1)) <= len(r["bundle"]) else \
+                        [u for j, u in enumerate(r["bundle"]) if db.key(a.get("quote", "")) and
+                         db.key(a["quote"]) in db.key(D.get((r["paper"], r["column"], u), {}).get("passage_text", ""))]
+                    keep = any(D.get((r["paper"], r["column"], u), {}).get("decision") == "this column" for u in uids)
+                    raw = x["raw"]
+                    if x["status"] not in DEF:
+                        raw = "invented"
+                    acc = x["outcome"]
+                    for layer, val in (("raw", raw), ("accepted", acc)):
+                        stats[(layer, val, keep)] += 1
+                        stats[(layer, val, keep, "rows")] += x["rows"]
+                    if not keep and raw == "right":
+                        removed[kind].append(f"{r['paper']} {r['column']} {code!r}")
+                    scored.append(dict(reader=reader, judge=judge, paper=r["paper"], column=r["column"], code=code,
+                                       status=x["status"], rows=x["rows"], raw=raw, accepted=acc, keep=keep, kind=kind,
+                                       cited=uids))
+            L.append(f"  reader {reader}, judge {judge}:")
+            for layer, wrong_vals in (("raw", ("wrong", "invented")), ("accepted", ("wrong legend", "hallucination"))):
+                rk, rr = stats[(layer, "right", True)], stats[(layer, "right", False)]
+                wk = sum(stats[(layer, v, True)] for v in wrong_vals)
+                wr = sum(stats[(layer, v, False)] for v in wrong_vals)
+                wkr = sum(stats[(layer, v, True, "rows")] for v in wrong_vals)
+                wrr = sum(stats[(layer, v, False, "rows")] for v in wrong_vals)
+                L.append(f"     {layer:8s}: right kept {rk}, removed {rr} ({stats[(layer, 'right', False, 'rows')]} rows); "
+                         f"wrong/invented kept {wk} ({wkr} rows), removed {wr} ({wrr} rows)")
+            L.append("     right raw readings removed, by identity kind: " +
+                     "; ".join(f"{k}: {len(v)} ({', '.join(v[:6])})" for k, v in removed.items()))
+    (OUT / "IDENTITY_REPORT_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (OUT / "identity_scored_2026-12-01.json").write_text(json.dumps(scored, indent=1, ensure_ascii=False), encoding="utf-8")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "pairs"
+    if cmd == "pairs":
+        cmd_pairs()
+    elif cmd == "run":
+        cmd_run(sys.argv[2])
+    elif cmd == "score":
+        cmd_score(sys.argv[2:])
+    else:
+        sys.exit(f"unknown command {cmd}")
