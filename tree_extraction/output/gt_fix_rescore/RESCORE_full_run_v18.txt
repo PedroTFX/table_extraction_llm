@@ -1,0 +1,30 @@
+GT fix re-score, full_run_v18, old GT = git 5398e084, new GT = working tree; repeatable scorer (use_llm=False)
+all: 109 papers  micro F1 0.851 -> 0.870  mean F1 0.611 -> 0.622  TP 124552 -> 127278  FN 33769 -> 31040  FP 9679 -> 7055
+dev: 54 papers  micro F1 0.815 -> 0.847  mean F1 0.584 -> 0.598  TP 66515 -> 69168  FN 22388 -> 19733  FP 7779 -> 5228
+held_a: 28 papers  micro F1 0.934 -> 0.935  mean F1 0.777 -> 0.783  TP 55856 -> 55900  FN 6838 -> 6794  FP 1043 -> 999
+held_b: 27 papers  micro F1 0.447 -> 0.453  mean F1 0.494 -> 0.502  TP 2181 -> 2210  FN 4543 -> 4513  FP 857 -> 828
+tuning (dev + held_a): 82 papers  micro F1 0.865 -> 0.884  mean F1 0.650 -> 0.661  TP 122371 -> 125068  FN 29226 -> 26527  FP 8822 -> 6227
+
+papers whose score changed (old F1 -> new F1; TP / FN / FP old -> new); held_b papers are counted, not named:
+  held_b papers changed: 2
+  Keller1998               0.108 -> 0.343  +0.235  TP 19->69  FN 178->127  FP 136->137
+  Tonelli2021              0.419 -> 0.582  +0.163  TP 402->575  FN 704->531  FP 410->295
+  Nelson2020               0.818 -> 0.977  +0.159  TP 160->191  FN 31->0  FP 40->9
+  GibbParr2013             0.918 -> 0.998  +0.080  TP 380->413  FN 34->1  FP 34->1
+  Orr2024                  0.926 -> 1.000  +0.074  TP 11888->12838  FN 950->0  FP 950->0
+  Wang2021                 0.938 -> 1.000  +0.062  TP 45->48  FN 3->0  FP 3->0
+  Raine2018                0.919 -> 0.955  +0.035  TP 36242->37637  FN 4893->3498  FP 1482->87
+  Taillefer2018            0.149 -> 0.166  +0.017  TP 163->182  FN 1602->1583  FP 260->241
+  Oliveira2022             0.469 -> 0.485  +0.016  TP 232->240  FN 158->150  FP 367->359
+  Uemori2022               0.408 -> 0.420  +0.012  TP 177->182  FN 256->251  FP 257->252
+  Torok2022                0.801 -> 0.813  +0.011  TP 349->354  FN 152->147  FP 21->16
+  Araujo2021               0.750 -> 0.760  +0.011  TP 211->214  FN 62->59  FP 79->76
+  Korosi2022               0.990 -> 1.000  +0.010  TP 618->624  FN 6->0  FP 6->0
+  Leong2023                0.992 -> 1.000  +0.008  TP 234->236  FN 2->0  FP 2->0
+  Scalercio2020            0.739 -> 0.745  +0.005  TP 725->730  FN 433->428  FP 78->73
+  Khayati2024              0.944 -> 0.948  +0.005  TP 412->414  FN 47->45  FP 2->0
+  Tsai2020                 0.180 -> 0.184  +0.004  TP 97->99  FN 882->881  FP 2->0
+  Uemori2021               0.748 -> 0.750  +0.002  TP 320->321  FN 108->107  FP 108->107
+  Schirmel2012             0.414 -> 0.416  +0.002  TP 183->184  FN 12->11  FP 507->506
+  Cerini2023               0.894 -> 0.896  +0.002  TP 1305->1307  FN 134->130  FP 174->172
+  CamargoVanegas2024       0.546 -> 0.547  +0.001  TP 1109->1110  FN 908->907  FP 937->929
