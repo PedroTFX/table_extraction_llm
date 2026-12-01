@@ -210,6 +210,117 @@ def cmd_run(model):
     print(f"-> {f} ({n} calls)")
 
 
+# --- design A (2026-12-01, after the review of 3B): one legend within a passage ---------------------------------------
+#
+# The same 536 pairs, gold, frozen bundles. A passage is cut into legend spans by geometry only (code; nothing
+# judged): a label that opens a key ('Voltinism: U: …', 'overwintering stage: E = …', '2. Colony population: 1, …'),
+# each structural-context block ('[same block: …]'), and, outside labelled spans, sentences and ';' items. The spans
+# that print one of the column's codes next to a word are asked about, one call each, with the whole passage shown
+# and the span marked; a passage with no such span is asked about whole, as in 3B. The pair's decision is 'this
+# column' if any span is, else 'another variable' if any span is, else 'not established'.
+
+MARKER = re.compile(r"\[(?:heading|introduced by|continues|row of|same list|same block|continued by): ")
+LABEL = re.compile(r"(?:\d{1,2}\.\s+)?[A-Za-z][\w/&'()-]{2,}(?:[ _-][\w/&'()-]+){0,5}\s?:\s")
+KEYSTART = re.compile(r"\(?[A-Za-z0-9.]{1,6}\)?\s*(?:,|=|:|–|—|-)\s")
+PRE = re.compile(r"(?:^|[.;]\s+|\]\s*|\[[a-z ]{3,20}:\s*|\s[–—]\s)$")
+SENT = re.compile(r"(?<=[.;])\s+(?=[A-Z0-9(\[])")
+
+
+def segments(text):
+    """Legend spans of a passage as shown: [(start, end)]."""
+    marks = {m.start() for m in MARKER.finditer(text)}
+    labels = {m.start() for m in LABEL.finditer(text)
+              if PRE.search(text[:m.start()]) and KEYSTART.match(text, m.end()) and m.start() not in marks}
+    starts = sorted({0} | marks | labels)
+    out = []
+    for a, b in zip(starts, starts[1:] + [len(text)]):
+        if a in labels:
+            out.append((a, b))
+            continue
+        cuts = [a] + [a + m.end() for m in SENT.finditer(text[a:b])] + [b]
+        out += [(x, y) for x, y in zip(cuts, cuts[1:]) if text[x:y].strip()]
+    return out
+
+
+def legend_spans(text, codes):
+    """The spans that print one of the codes next to a word (else the whole passage)."""
+    spans = [(a, b) for a, b in segments(text) if any(db.next_to_word(code, text[a:b]) for code in codes)]
+    return spans or [(0, len(text))]
+
+
+PROMPT_A = """Below is one column of a table from a scientific paper, and one passage from the same paper, shown with the context the paper prints around it (a heading, the list or block it belongs to, the sentence it continues). A passage can define several variables; the question is about ONE legend in it, marked below.
+
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+
+Passage ({where}): {passage}
+
+The legend in question (part of the passage above): «{legend}»
+
+Does THIS legend give the meanings of the codes of THIS column?
+- decision: "this column" if this legend's meanings are for the variable this column records; "another variable" if this legend's meanings are for a different variable (another column or another table that uses the same codes: a legend "Diet: H, herbivore" does not define a column "Habitat" that also holds H); "not established" if this legend gives no meanings for codes, or nothing printed shows which variable it belongs to. Other definitions elsewhere in the passage are evidence neither for nor against this legend.
+- evidence: the printed words, copied exactly from the passage, its context, the column header or the caption, that show which variable THIS legend's meanings belong to ("" if none)
+
+Reply with JSON only."""
+
+
+def cmd_segments():
+    """No model: the spans of every pair, for checking by eye before the run."""
+    L, n_calls = [], 0
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        for x in take:
+            sp = legend_spans(x["text"], list(col["codes"]))
+            n_calls += len(sp)
+            if len(sp) > 1 or len(segments(x["text"])) > 1:
+                L.append(f"== {col['paper']} {col['column']} {x['u']['uid']} header {shown[:40]!r}: {len(sp)} span(s) asked")
+                L += [f"     «{x['text'][a:b][:170]}»" for a, b in sp]
+    L.insert(0, f"design A: {n_calls} calls for 536 pairs; passages with more than one segment:")
+    (OUT / "IDENTITY_SEGMENTS_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(L[0])
+
+
+def cmd_run_a(model):
+    hits = []
+    for f in sorted(_paths.PAPERS.glob("*/*_full.md")):
+        t = f.read_text(encoding="utf-8", errors="replace")
+        hits += [(f.parent.name, e) for e in EXAMPLES if e in t]
+    if hits:
+        sys.exit(f"prompt examples printed in papers: {hits[:5]}")
+    pairs = {(r["paper"], r["column"], r["uid"]): r for r in
+             json.loads((OUT / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
+    stamp, res, n = time.strftime("%Y-%m-%d_%H%M"), [], 0
+    for P, S, col, cols, k, c, shown, cap, take in bundles():
+        cnt = collections.Counter(P.body(k, c))
+        values = ", ".join(f"{v[:30]} ({m})" for v, m in cnt.most_common(20))
+        for i, x in enumerate(take, 1):
+            key = (col["paper"], col["column"], x["u"]["uid"])
+            assert key in pairs, key
+            segs = []
+            for a, b in legend_spans(x["text"], list(col["codes"])):
+                prompt = PROMPT_A.format(header=shown or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+                                         values=values, examples=cr.examples(P, k, c), where=cr.where(x["u"]),
+                                         passage=x["text"], legend=x["text"][a:b].strip())
+                ans, usage = chat(prompt, model)
+                ans = ans if isinstance(ans, dict) else {}
+                segs.append({"span": [a, b], "text": x["text"][a:b], "decision": ans.get("decision") or "not established",
+                             "evidence": db.flat(ans.get("evidence")), "usage": usage})
+                n += 1
+            ds = [s["decision"] for s in segs]
+            dec = "this column" if "this column" in ds else "another variable" if "another variable" in ds else "not established"
+            pick = next(s for s in segs if s["decision"] == dec)
+            res.append({"paper": key[0], "column": key[1], "uid": key[2], "position": i, "decision": dec,
+                        "evidence": pick["evidence"], "passage_text": x["text"], "header": shown, "caption": cap,
+                        "segments": segs})
+        print(f"  {col['paper']:20s} {col['column']:7s} " + " ".join(r["decision"][:4] for r in res if r["column"] == col["column"]
+                                                               and r["paper"] == col["paper"]), flush=True)
+    v1.unload(model)
+    f = OUT / f"identity_runA_{model.split(':')[0]}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt": PROMPT_A, "design": "A", "runs": res}, indent=1,
+                            ensure_ascii=False), encoding="utf-8")
+    print(f"-> {f} ({n} calls)")
+
+
 # --- score -----------------------------------------------------------------------------------------------------------
 
 READERS = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
@@ -325,5 +436,9 @@ if __name__ == "__main__":
         cmd_run(sys.argv[2])
     elif cmd == "score":
         cmd_score(sys.argv[2:])
+    elif cmd == "segments":                              # design A, no model
+        cmd_segments()
+    elif cmd == "run-a":                                 # design A: one legend within a passage
+        cmd_run_a(sys.argv[2])
     else:
         sys.exit(f"unknown command {cmd}")
