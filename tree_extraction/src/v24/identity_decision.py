@@ -551,26 +551,47 @@ ROLE_TEXT = {"opens the legend": "it opens the legend", "heading or introduction
 NOT_A_LABEL = ("no label", "not printed", "entry")
 
 
+def opens_key(t, text):
+    """The label part of a copied label that opens a key ('Diet: 1, …', or a label printed in the passage right before
+    its key), else None."""
+    m = re.match(r"(.{3,90}?)\s?[:–—]\s", t)
+    if m and KEYSTART.match(t, m.end()):                 # the copy runs on into its key
+        return m.group(1).strip()
+    core = t.rstrip(" :;,.–—")
+    for mm in re.finditer(r"\s+".join(map(re.escape, core.split())), text):
+        n = re.match(r"\s?[:–—]\s", text[mm.end():])
+        if n and KEYSTART.match(text, mm.end() + n.end()):
+            return core
+    return None
+
+
 def label_role(lab, src, text, codes):
-    """The copied label's role: 'no label', 'not printed' (not in the passage as shown), 'entry' (one of the legend's
-    own entries: a bare code, a code followed by its meaning, or a whole 'meaning (CODE)' item), else its source. A
-    label printed inside a recognised heading is a heading, whatever its enumeration number."""
+    """(role, label shown to the decision call) for a copied label. Roles: 'no label'; 'not printed' (not in the
+    passage as shown); 'heading or introduction' when it is printed inside a recognised heading; 'opens the legend'
+    when it is printed right before its key ('6. Diet: 1, …'; a copy that runs on into its key is cut before it);
+    'entry' when it is one of the legend's own entries: a bare code, a code with a separator and its meaning
+    ('P = pasture', '5. Paracoprid 1: …', '(1) Small'), or a whole 'meaning (CODE)' item; else the source call 1 gave.
+    A number followed by a short name and a colon is ambiguous by geometry ('(1) Trophic level: The …' is a variable,
+    '5. Paracoprid 1: large …' a category); unless a key follows it, it counts as an entry."""
     t = lab.strip()
     if not t:
-        return "no label"
+        return "no label", ""
     if db.key(t) not in db.key(text):
-        return "not printed"
+        return "not printed", ""
     if any(db.key(t) in db.key(h) for h in re.findall(r"\[heading:\s*([^\]]*)\]", text)):
-        return "heading or introduction"
+        return "heading or introduction", t
+    core = opens_key(t, text)
+    if core:
+        return "opens the legend", core
     for code in codes:
         for f in v1.forms(code):
             if not f:
                 continue
             e = re.escape(f)
-            if (re.fullmatch(rf"\(?{e}\)?[\s.,;:]*", t) or re.match(rf"\(?{e}\)?(?:\s*[,=:–—-]|[.)])?\s+\(?[A-Za-z]", t)
+            if (re.fullmatch(rf"\(?{e}\)?[\s.,;:]*", t) or re.match(rf"(?:\({e}\)|{e}\s*[,=:–—-]|{e}[.)])\s*\(?[A-Za-z]", t)
                     or re.fullmatch(rf"[^()]{{1,80}}\(\s*{e}\s*\)[\s.,;:]*", t)):
-                return "entry"
-    return src
+                return "entry", ""
+    return src, t
 
 
 def shown_scope(scope, text):
@@ -586,13 +607,13 @@ def cmd_roles_b2(run_b_file):
     cnt, L = collections.Counter(), []
     for r in json.loads((OUT / run_b_file).read_text(encoding="utf-8"))["runs"]:
         for s in r["segments"]:
-            role = label_role(s["label"], s["label_source"], r["passage_text"], G[(r["paper"], r["column"])])
+            role, shown = label_role(s["label"], s["label_source"], r["passage_text"], G[(r["paper"], r["column"])])
             cnt[role] += 1
-            if role in ("entry", "not printed") or (role == "heading or introduction" and s["label_source"] != role):
+            if role in ("entry", "not printed") or (role != s["label_source"] and role not in ("no label",)):
                 L.append(f"  [{role:11s}] {r['paper']} {r['column']} {r['uid']} B:{s['decision'][:4]} label {s['label'][:70]!r} "
-                         f"({s['label_source']}) scope shown {shown_scope(s['scope'], r['passage_text'])[:40]!r}")
+                         f"({s['label_source']}) shown {shown[:50]!r} scope shown {shown_scope(s['scope'], r['passage_text'])[:40]!r}")
     L = [f"prompt examples printed in papers: {hits}", "roles of one-call B's labels: " +
-         ", ".join(f"{k} {v}" for k, v in cnt.most_common()), "labels classed as not a label, or moved to heading:"] + sorted(L)
+         ", ".join(f"{k} {v}" for k, v in cnt.most_common()), "labels classed as not a label, or whose role code changed:"] + sorted(L)
     (OUT / "IDENTITY_ROLES_B2_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[:3]), f"({len(L) - 3} listed)")
 
@@ -627,8 +648,7 @@ def cmd_run_b2(model):
                         copies[ck] = (db.flat(ans.get("label")), ans.get("label_source") or "none", db.flat(ans.get("scope")), u1)
                         n1 += 1
                     lab, src, scope, u1 = copies[ck]
-                    role = label_role(lab, src, x["text"], codes)
-                    lab_shown = "" if role in NOT_A_LABEL else lab
+                    role, lab_shown = label_role(lab, src, x["text"], codes)
                     scope_shown = shown_scope(scope, x["text"])
                     prompt = PROMPT_B2_DECIDE.format(
                         label=f'"{lab_shown}"' if lab_shown else "(no label printed with this legend)",
