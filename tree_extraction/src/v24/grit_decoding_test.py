@@ -191,6 +191,7 @@ def build_gold():
             for e2 in col["codes"].values():
                 e2["multi"] = bool(set(e2["evidence_uids"]) & set(col.get("multi_uids", [])))
                 acc["definition in the bundle, in a multi-variable passage"] += e2["multi"]
+        for col in built:                                # every column's own bundle was needed above
             del col["_take"], col["_legend"]
         cols += built
     GOLD.write_text(json.dumps({"version": "grit-only blind gold 2026-12-01", "procedure": "GRIT_TEST_PLAN_2026-12-01.md",
