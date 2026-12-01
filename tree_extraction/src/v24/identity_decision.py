@@ -416,6 +416,95 @@ def cmd_run_a2(model, reuse_file):
     print(f"-> {f} (asked {asked}, reused {reused})")
 
 
+# --- design B (2026-12-01, after the review of corrected A): the legend's own label, then the decision ----------------
+#
+# A replacement for A, not a cascade: the same spans as corrected A ('heading+rank'), pairs, gold, bundles; gemma only.
+# The model first copies the label printed WITH this legend (the words or mark that say what this key describes: its
+# opening label, the heading or introduction it sits under, its block label, its table or caption, or a mark it shares
+# with a header), where that label is printed, and the printed scope that limits it (a taxon, a table, a part of the
+# study); then decides. The target column's header is what is being identified and never counts as the legend's label;
+# a mention that maps no codes is not a label; other definitions in the passage count for nothing; a header that
+# names nothing (a data value, a family name) cannot establish identity. Made-up examples, checked against all papers.
+
+EXAMPLES_B = ["Diet: H, herbivore", "Body size of birds", "F, forest; G, grassland"]
+PROMPT_B = """Below is one column of a table from a scientific paper, and one passage from the same paper, shown with the context the paper prints around it (a heading, the list or block it belongs to, the sentence it continues). A passage can define several variables; the question is about ONE legend in it, marked below.
+
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+
+Passage ({where}): {passage}
+
+The legend in question (part of the passage above): «{legend}»
+
+Work in two steps.
+1. Copy the label of THIS legend: the words printed with this key that say what it describes (the label that opens it, the heading or introduction it sits under, the label of its block or row, its table or caption), or a mark it shares with a column header (such as * or †). Copy it from the passage or its context, never from the column header above. If nothing printed with this legend says what it describes, the label is "". A sentence that only mentions a variable, without giving its codes, is not a label.
+   Also copy the scope printed with the label, if any: words that limit what it applies to (a group of organisms, a table, a part of the study). A key under the heading "Body size of birds" does not describe the body size of a column in a table of bats.
+2. Decide, from that label and scope only:
+   - "this column" if they identify the variable this column records (in the same or other words, or by a mark the column header also carries: a note "* F, forest; G, grassland" defines a column headed "Habitat*")
+   - "another variable" if they identify a different variable (a key "Diet: H, herbivore" does not define a column "Habitat" that also holds H)
+   - "not established" if the label is "", or nothing printed ties it to this column (for example, the column header shown is only a data value or a group name)
+Other definitions elsewhere in the passage are evidence neither for nor against this legend.
+
+Reply with JSON only."""
+SCHEMA_B = {"type": "object", "required": ["label", "label_source", "scope", "decision"],
+            "properties": {"label": {"type": "string"},
+                           "label_source": {"type": "string", "enum": ["opens the legend", "heading or introduction",
+                                                                        "block or row label", "table or caption",
+                                                                        "mark shared with the column header", "none"]},
+                           "scope": {"type": "string"},
+                           "decision": {"type": "string", "enum": ["this column", "another variable", "not established"]}}}
+
+
+def cmd_run_b(model):
+    hits = []
+    for f in sorted(_paths.PAPERS.glob("*/*_full.md")):
+        t = f.read_text(encoding="utf-8", errors="replace")
+        hits += [(f.parent.name, e) for e in EXAMPLES_B if e in t]
+    if hits:
+        sys.exit(f"prompt examples printed in papers: {hits[:5]}")
+    global SCHEMA
+    pairs = {(r["paper"], r["column"], r["uid"]): r for r in
+             json.loads((OUT / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
+    stamp, res, n = time.strftime("%Y-%m-%d_%H%M"), [], 0
+    saved, SCHEMA = SCHEMA, SCHEMA_B                     # chat() sends SCHEMA
+    try:
+        for P, S, col, cols, k, c, shown, cap, take in bundles():
+            cnt = collections.Counter(P.body(k, c))
+            values = ", ".join(f"{v[:30]} ({m})" for v, m in cnt.most_common(20))
+            for i, x in enumerate(take, 1):
+                key = (col["paper"], col["column"], x["u"]["uid"])
+                assert key in pairs, key
+                segs = []
+                for a, b in legend_spans(x["text"], list(col["codes"]), **VERSIONS["heading+rank"]):
+                    prompt = PROMPT_B.format(header=shown or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+                                             values=values, examples=cr.examples(P, k, c), where=cr.where(x["u"]),
+                                             passage=x["text"], legend=x["text"][a:b].strip())
+                    ans, usage = chat(prompt, model)
+                    ans = ans if isinstance(ans, dict) else {}
+                    lab = db.flat(ans.get("label"))
+                    segs.append({"span": [a, b], "text": x["text"][a:b], "decision": ans.get("decision") or "not established",
+                                 "label": lab, "label_source": ans.get("label_source") or "none", "scope": db.flat(ans.get("scope")),
+                                 "label_printed": bool(lab) and db.key(lab) in db.key(x["text"]),
+                                 "evidence": " ".join(z for z in (lab, db.flat(ans.get("scope"))) if z), "usage": usage})
+                    n += 1
+                ds = [sg["decision"] for sg in segs]
+                dec = "this column" if "this column" in ds else "another variable" if "another variable" in ds else "not established"
+                pick = next(sg for sg in segs if sg["decision"] == dec)
+                res.append({"paper": key[0], "column": key[1], "uid": key[2], "position": i, "decision": dec,
+                            "evidence": pick["evidence"], "passage_text": x["text"], "header": shown, "caption": cap,
+                            "segments": segs})
+            print(f"  {col['paper']:20s} {col['column']:7s} " + " ".join(r["decision"][:4] for r in res if r["column"] == col["column"]
+                                                                   and r["paper"] == col["paper"]), flush=True)
+    finally:
+        SCHEMA = saved
+    v1.unload(model)
+    f = OUT / f"identity_runB_{model.split(':')[0]}_{stamp}.json"
+    f.write_text(json.dumps({"model": model, "stamp": stamp, "prompt": PROMPT_B, "design": "B", "spans": "heading+rank",
+                             "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"-> {f} ({n} calls)")
+
+
 # --- score -----------------------------------------------------------------------------------------------------------
 
 READERS = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
@@ -535,6 +624,8 @@ if __name__ == "__main__":
         cmd_segments()
     elif cmd == "run-a":                                 # design A: one legend within a passage
         cmd_run_a(sys.argv[2])
+    elif cmd == "run-b":                                 # design B: the legend's own label, then the decision
+        cmd_run_b(sys.argv[2])
     elif cmd == "segments2":
         cmd_segments2()
     elif cmd == "run-a2":                                # corrected A: run-a2 <model> <earlier run-a file>
