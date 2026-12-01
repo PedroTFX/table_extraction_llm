@@ -215,7 +215,7 @@ def cmd_run(model):
 # The same 536 pairs, gold, frozen bundles. A passage is cut into legend spans by geometry only (code; nothing
 # judged): a label that opens a key ('Voltinism: U: …', 'overwintering stage: E = …', '2. Colony population: 1, …'),
 # each structural-context block ('[same block: …]'), and, outside labelled spans, sentences and ';' items (never cut
-# after an enumeration number). The spans that print one of the column's codes next to a word, as 'CODE (meaning)' or
+# after an enumeration number or inside round brackets). The spans that print one of the column's codes next to a word, as 'CODE (meaning)' or
 # as 'meaning (… CODE)' are asked about, one call each, with the whole passage shown
 # and the span marked; a passage with no such span is asked about whole, as in 3B. The pair's decision is 'this
 # column' if any span is, else 'another variable' if any span is, else 'not established'.
@@ -238,7 +238,13 @@ def segments(text):
         if a in labels:
             out.append((a, b))
             continue
-        cuts = [a] + [a + m.end() for m in SENT.finditer(text[a:b])] + [b]
+        depth, inside = 0, set()                         # never cut inside round brackets ('(…; rank 1)')
+        for j in range(a, b):
+            depth = depth + (text[j] == "(") - (text[j] == ")") if depth or text[j] == "(" else 0
+            depth = max(depth, 0)
+            if depth:
+                inside.add(j)
+        cuts = [a] + [a + m.end() for m in SENT.finditer(text[a:b]) if a + m.start() not in inside] + [b]
         out += [(x, y) for x, y in zip(cuts, cuts[1:]) if text[x:y].strip()]
     return out
 
