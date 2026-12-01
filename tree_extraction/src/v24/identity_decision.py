@@ -212,7 +212,7 @@ def cmd_run(model):
 
 # --- score -----------------------------------------------------------------------------------------------------------
 
-READERS = {"gemma4": "reader2_base-gemma4-struct_2026-12-01_1256", "granite4.2": "reader2_base-granite4.2-struct_2026-12-01_1258"}
+READERS = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
 
 
 def cmd_score(run_files):
