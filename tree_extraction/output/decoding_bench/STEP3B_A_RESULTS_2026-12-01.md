@@ -38,6 +38,12 @@ span is asked about whole. The pair is "this column" if any span is.
 rejected wholesale: Arnan's list, Teder's and Taillefer's keys, Forrest's Lecty table. Rejections that contradict the
 model's own evidence fall from 50 to 8 for gemma. Same-unit controls are almost never rejected.
 
+> **Correction (later the same day, `STEP3B_A2_RESULTS_2026-12-01.md`).** The heading-number spans below were not the
+> cause of gemma's three Tonelli false accepts. With them removed, the same passages still contain sibling-list
+> items that gemma judged "this column", so the pair-level results are unchanged. Also, the "meaning (… CODE)" rule
+> listed above never matched in this run: a stray control character stood where the word boundary should be. This
+> run's spans are therefore those of the next-to-word and "CODE (meaning)" rules only.
+
 **The cost is precision.** The models now accept more spans that are not this column's legend.
 - **Geometry artefacts:** a heading's own number read as a code. "[heading: 5) Nesting patterns]" was asked about for
   code 5 of the nest-type column, and "2) Nest type" for phenology. These are 3 of gemma's 7 accepted siblings.

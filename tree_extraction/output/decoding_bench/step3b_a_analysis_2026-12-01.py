@@ -15,9 +15,25 @@ HERE = Path(__file__).parent
 P = {(r["paper"], r["column"], r["uid"]): r for r in json.loads((HERE / "identity_pairs_2026-12-01.json").read_text(encoding="utf-8"))}
 AUD = json.loads((HERE / "identity_labels_audit_2026-12-01.json").read_text(encoding="utf-8"))
 G = {(c["paper"], c["column"]): c for c in json.loads((HERE / "gold_2026-12-01.json").read_text(encoding="utf-8"))["columns"]}
-RUNS = {"3B gemma4": "identity_run_gemma4_2026-12-01_1520.json", "3B granite4.2": "identity_run_granite4.2_2026-12-01_1524.json",
-        "A gemma4": sys.argv[1], "A granite4.2": sys.argv[2]}
-J = {m: {(r["paper"], r["column"], r["uid"]): r for r in json.loads((HERE / f).read_text(encoding="utf-8"))["runs"]} for m, f in RUNS.items()}
+if any("=" in a for a in sys.argv[1:]):              # label=file[#version] (corrected A: version 'heading' or 'heading+rank')
+    RUNS = dict(a.split("=", 1) for a in sys.argv[1:])
+else:
+    RUNS = {"3B gemma4": "identity_run_gemma4_2026-12-01_1520.json", "3B granite4.2": "identity_run_granite4.2_2026-12-01_1524.json",
+            "A gemma4": sys.argv[1], "A granite4.2": sys.argv[2]}
+
+
+def load(spec):
+    f, _, v = spec.partition("#")
+    out = {}
+    for r in json.loads((HERE / f).read_text(encoding="utf-8"))["runs"]:
+        if v:
+            r = dict(r, decision=r[f"decision_{v}"], evidence=r[f"evidence_{v}"], segments=r[f"segments_{v}"])
+        out[(r["paper"], r["column"], r["uid"])] = r
+    return out
+
+
+J = {m: load(spec) for m, spec in RUNS.items()}
+OUTF = HERE / ("STEP3B_A2_ANALYSIS_2026-12-01.txt" if any("#" in v for v in RUNS.values()) else "STEP3B_A_ANALYSIS_2026-12-01.txt")
 READ = {"gemma4": "base-gemma4-struct_2026-12-01_1256", "granite4.2": "base-granite4.2-struct_2026-12-01_1258"}
 DEC = ("this column", "another variable", "not established")
 DEF = ("defined", "abbreviation")
@@ -82,7 +98,7 @@ for reader, stamp in READ.items():
                 ks = [(r["paper"], r["column"], r["bundle"][int(mm.group(1)) - 1])]
             else:
                 ks = [(r["paper"], r["column"], u) for u in r["bundle"]
-                      if q and q in key(J["3B gemma4"].get((r["paper"], r["column"], u), {}).get("passage_text"))]
+                      if q and q in key(next(iter(J.values())).get((r["paper"], r["column"], u), {}).get("passage_text"))]
             cited[(r["paper"], r["column"], code)] = (ks, q)
     combos = [("none", None, "-")] + [(j, j, lvl) for j in J for lvl in (("passage", "span") if j.startswith("A") else ("passage",))] + \
              [("perfect", "perfect", "passage")]
@@ -136,5 +152,5 @@ for reader, stamp in READ.items():
         L.append(f"  {reader:10s} {jname:16s} {lvl:8s} {c1:4d} {c1 / ev:5.1%} {ok(c1 >= 0.9 * ev)} {c2:3d}, {c2r / rows:5.2%} "
                  f"{ok(c2 <= 0.03 * n and c2r <= 0.015 * rows)} {c3:2d} {ok(c3 <= 2)} {c4r / rows:6.1%} {ok(c4r >= 0.83 * rows)} | "
                  f"{rem['right']}/{rem['rows']}; {rem['same-unit']}, {rem['wrong']}")
-(HERE / "STEP3B_A_ANALYSIS_2026-12-01.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+OUTF.write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L))
