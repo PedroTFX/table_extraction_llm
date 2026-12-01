@@ -300,11 +300,8 @@ def cmd_headings(n=40, seed=20261201):
     L += [f"  {p}: [{h}] governs (+{d} units) {t!r}" for p, h, t, d in links[:n]]
     L += ["", f"links into units holding a gold quote: {len(gold_links)}"]
     L += [f"  {p}: [{h}] governs (+{d} units) {t!r}" for p, h, t, d in gold_links]
-    (OUT / f"STRUCTURE_HEADINGS_{time.strftime('%Y-%m-%d')}.txt").write_text("
-".join(L) + "
-", encoding="utf-8")
-    print("
-".join(L))
+    (OUT / f"STRUCTURE_HEADINGS_{time.strftime('%Y-%m-%d')}.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 # --- coverage: what reaches the bundle -------------------------------------------------------------------------------
