@@ -1,0 +1,27 @@
+evidence audit 2026-12-01: 80 codes, 30 columns, 15 papers
+
+all failing codes: explicit 21 codes / 592 rows, compositional 12 codes / 331 rows, sibling 5 codes / 84 rows, conflicting 2 codes / 62 rows, missing 20 codes / 331 rows, undefined 20 codes / 1169 rows
+gemma's failures: explicit 10 codes / 480 rows, compositional 12 codes / 331 rows, sibling 4 codes / 80 rows, conflicting 2 codes / 62 rows, missing 20 codes / 331 rows, undefined 18 codes / 798 rows
+granite's failures: explicit 19 codes / 203 rows, compositional 12 codes / 331 rows, sibling 4 codes / 51 rows, conflicting 2 codes / 62 rows, missing 18 codes / 321 rows, undefined 4 codes / 402 rows
+
+gemma by class and outcome: compositional/wrong 12; conflicting/wrong 2; explicit/not stated 6; explicit/wrong 4; missing/not stated 6; missing/wrong 14; sibling/wrong 4; undefined/hallucination 18
+granite by class and outcome: compositional/not stated 12; conflicting/wrong 2; explicit/not stated 15; explicit/wrong 4; missing/not stated 15; missing/wrong 3; sibling/not stated 2; sibling/wrong 2; undefined/hallucination 4
+
+gemma, what it did (66 codes):
+   took another variable's legend                           22 codes   917 rows
+   compositional: half the meaning                          12 codes   331 rows
+   invented a meaning (no legend for this column)            9 codes   124 rows
+   silent with the evidence present                          6 codes    74 rows
+   evidence not in the bundle: silent                        6 codes    53 rows
+   misread the right legend                                  5 codes   407 rows
+   evidence not in the bundle: guessed                       3 codes   109 rows
+   followed the paper's other key                            2 codes    62 rows
+   no error (the paper's own definition; audit correction)   1 codes     5 rows
+granite, what it did (59 codes):
+   silent with the evidence present                         17 codes   204 rows
+   evidence not in the bundle: silent                       15 codes   236 rows
+   compositional: silent                                    12 codes   331 rows
+   took another variable's legend                            7 codes   121 rows
+   misread the right legend                                  4 codes    45 rows
+   invented a meaning (no legend for this column)            2 codes   371 rows
+   followed the paper's other key                            2 codes    62 rows
