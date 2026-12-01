@@ -37,16 +37,26 @@ to judge the passage that v4 names as the evidence:
 The decoding benchmark used the 32 tuning papers (dev 19, held_a 13) that have GT-coded columns. The GT answer key
 (`decode_key/all/key.json`) covers 69 papers. Counted by group only, without names:
 
-| Set | Papers | With GT-coded columns | Seen by this redesign (since 2026-11-28) | Seen before |
-|---|---|---|---|---|
-| held_b | 27 | 15 | no | yes: the October decoder v1/v2 runs scored the held papers; nothing in the bundles, A2 or v4 was shaped on them |
-| grit-only | – | unknown (needs the key built blind, counts only) | no | no |
-| newly annotated papers | – | – | no | no |
+| Set | Papers | With any key column | With GT-coded columns (columns / codes) | Seen by this redesign (since 2026-11-28) | Seen before |
+|---|---|---|---|---|---|
+| held_b | 27 | 15 | **4 (6 / 19)** | no | yes: the October decoder v1/v2 runs scored the held papers; nothing in the bundles, A2 or v4 was shaped on them |
+| grit-only | 51 (50 with a GT workbook) | 29 | **21 (51 / 253)**, rules only (`GRIT_KEY_INVENTORY_2026-12-01.txt`) | no | no |
+| newly annotated papers | – | – | – | no | no |
+
+**Correction.** This table first gave held_b as "15 papers with GT-coded columns". 15 is the number with any key
+column; only 4 have coded columns (6 columns, 19 codes).
+
+For comparison, the tuning papers' key (dev and held_a, rules plus the by-eye exclusions) has 29 papers with coded
+columns, 65 columns and 211 codes.
 
 **What each set supports:**
-- **held_b** is the only set ready now. It is a held-aside test with old leakage, not an untouched one. It runs once,
-  and is reported as totals only.
-- **grit-only** has never been looked at, but whether it has coded columns at all is unknown.
+- **grit-only** has never been looked at, and its key is about the size of the tuning key: 21 papers, 51 coded
+  columns, 253 codes.
+  - It was built by the rules alone. The by-eye exclusions (`decode_key.NOT_LEGENDS`) name tuning papers only, so
+    some of its coded columns may not be legends.
+  - How many of the 253 codes print a definition is not yet known. That is the C1 denominator, and it will be smaller.
+- **held_b** is too small to test on its own (4 papers, 19 codes), and it has old leakage. At most it is a secondary
+  transfer check.
 - **Newly annotated papers** are the only fully independent test. They need annotation by someone other than me.
 
 ## How the test would run (fixed before any run)
