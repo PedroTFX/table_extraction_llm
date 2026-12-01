@@ -52,6 +52,13 @@ Reported apart:
     python column_reader3.py reader <base|C|Q> <model> [papers]  a prompt with check v3 on any model (2026-11-30);
                                                       Q = the base prompt with a stricter quote contract
     python column_reader3.py regold <run.json> <tag>      an earlier run scored on the current gold (db.GOLD)
+    python column_reader3.py reader-struct <base> <model>   step 3A (2026-12-01): the same reader on the structured
+                                                          bundles of source_structure (frozen). Fixed before the run:
+                                                          criteria C1–C4 of column_reader.py on gold 2026-12-01 (201
+                                                          codes, 7,836 rows; Uemori2022 t3c6 'conflicting', apart);
+                                                          compared with the flat runs of 2026-11-30 rescored on the
+                                                          same gold; raw readings and accepted outputs reported apart;
+                                                          Tonelli, Vidal, Wallon and Uemori examined case by case.
 """
 from __future__ import annotations
 
@@ -120,9 +127,12 @@ def _printed(a, take, quote):
     m = re.fullmatch(r"[Pp]?\s*(\d+)", str(a.get("passage") or "").strip())
     xs = [take[int(m.group(1)) - 1]] if m and 1 <= int(m.group(1)) <= len(take) else list(take)
     out = []
-    for x in xs:
-        t = x["u"]["flat"] if x.get("u") else x["text"]
-        out += [(t, s, e) for s, e in _locate(quote, t)]
+    for x in xs:                                         # the whole unit, then the passage as shown (with its
+        texts = [x["u"]["flat"]] if x.get("u") else []   # structural context, when it has one)
+        if x.get("text") and not any(x["text"] in t for t in texts):   # only a passage with context adds text:
+            texts.append(x["text"])                                      # a window of the unit stays as before
+        for t in texts:
+            out += [(t, s, e) for s, e in _locate(quote, t)]
     return out
 
 
@@ -455,12 +465,12 @@ EXAMPLES += ["Habitat: K = karst slope, M = meadow", "Habitat: M = meadow"]
 PROMPTS = {"C": PROMPT_C, "base": cr.PROMPT, "Q": PROMPT_Q}
 
 
-def prompt_for(P, k, c, col, take, variant="C"):
+def prompt_for(P, k, c, col, take, variant="C", header=None, caption=None):
     cnt = collections.Counter(P.body(k, c))
     values = ", ".join(f"{v[:30]} ({n})" for v, n in cnt.most_common(20))
-    cap = cr.caption_of(P, k)
+    cap = cr.caption_of(P, k) if caption is None else caption
     passages = "\n".join(f"P{i} ({cr.where(x['u'])}): {x['text']}" for i, x in enumerate(take, 1))
-    return PROMPTS[variant].format(header=P.header(k, c) or "(no header printed)",
+    return PROMPTS[variant].format(header=(P.header(k, c) if header is None else header) or "(no header printed)",
                                    caption=f"Table caption: {cap}\n" if cap else "", values=values,
                                    examples=cr.examples(P, k, c), passages=passages or "(none)",
                                    codes=", ".join(f'"{code}"' for code in col["codes"]))
@@ -497,11 +507,17 @@ def chat(prompt, model, timeout=900):
             time.sleep(10 * (attempt + 1))
 
 
-def cmd_run(papers, variant="C", model=None):
+def cmd_run(papers, variant="C", model=None, structured=False):
     """variant 'C' (the disciplined abbreviation prompt) or 'base' (column_reader's prompt), with check v3, on any
-    model. The condition is named 'C' for the original run (gemma), else '<variant>-<model name>'."""
+    model. The condition is named 'C' for the original run (gemma), else '<variant>-<model name>'.
+    structured (step 3A, 2026-12-01): the bundles of source_structure (frozen): every passage carries its structural
+    context, ranked on the passage with its context; a column of a continuation table shows the header of the table it
+    continues, with that provenance. Prompt, check v3, budget and model settings unchanged. Condition
+    '<variant>-<model name>-struct'."""
+    import source_structure as ss
     model = model or v1.GEMMA
     cond = "C" if variant == "C" and model == v1.GEMMA else f"{variant}-{model.split(':')[0]}"
+    cond += "-struct" if structured else ""
     hits = examples_printed()
     if hits:
         sys.exit(f"prompt examples printed in papers: {hits[:5]}")
@@ -511,12 +527,21 @@ def cmd_run(papers, variant="C", model=None):
     res = []
     for p in sorted({c["paper"] for c in G}):
         P = db.Paper(p, head)
+        S = ss.Structure(P, head.get(p, [])) if structured else None
         for col in (c for c in G if c["paper"] == p):
             k, c = db.tk(col["column"])
-            header = P.header(k, c)
             codes = db.column_codes(P, k, c, col)
-            take, used = db.bundle(db.candidates(P, k, c, codes, header, CHANNEL), codes, *cr.BUDGET)
-            prompt = prompt_for(P, k, c, col, take, variant)
+            if structured:
+                header = S.header(k, c)
+                src = S.header_from.get(k)
+                shown_header = f"{header} (the head of table {src}, which this table continues)" if src is not None else header
+                cap = cr.caption_of(P, k) or (cr.caption_of(P, src) if src is not None else "")
+                take, used = db.bundle(ss.candidates_structured(P, S, k, c, codes, header, CHANNEL), codes, *cr.BUDGET)
+                prompt = prompt_for(P, k, c, col, take, variant, header=shown_header, caption=cap)
+            else:
+                header = P.header(k, c)
+                take, used = db.bundle(db.candidates(P, k, c, codes, header, CHANNEL), codes, *cr.BUDGET)
+                prompt = prompt_for(P, k, c, col, take, variant)
             t0 = time.time()
             ans, usage = chat(prompt, model)
             entries = [a for a in (ans or {}).get("codes", []) if isinstance(a, dict)]
@@ -531,7 +556,9 @@ def cmd_run(papers, variant="C", model=None):
                              "rows": len(P.cells_with(k, c, code, set(col["codes"])))}
             res.append({"paper": p, "column": col["column"], "condition": cond, "units": len(take), "chars": used,
                         "prompt_chars": len(prompt), "usage": usage, "seconds": round(time.time() - t0, 1),
-                        "reused": False, "codes": per, "bundle": [x["u"]["uid"] for x in take]})
+                        "reused": False, "codes": per, "bundle": [x["u"]["uid"] for x in take],
+                        **({"related": [x.get("related", []) for x in take], "header_shown": shown_header}
+                           if structured else {})})
             print(f"  {p:20s} {col['column']:7s} {cond} {len(take)} passages {time.time() - t0:5.1f}s  decoded "
                   f"{sum(v['check'] for v in per.values())}/{len(per)}", flush=True)
     v1.unload(model)                                     # one model at a time
@@ -580,6 +607,8 @@ if __name__ == "__main__":
         cmd_run(set(sys.argv[2:]))
     elif cmd == "reader":                                # reader <base|C> <model> [papers]
         cmd_run(set(sys.argv[4:]), sys.argv[2], sys.argv[3])
+    elif cmd == "reader-struct":                         # reader-struct <base|C|Q> <model> [papers]: step 3A
+        cmd_run(set(sys.argv[4:]), sys.argv[2], sys.argv[3], structured=True)
     elif cmd == "regold":                                # regold <run.json> <tag>
         cmd_regold(sys.argv[2], sys.argv[3])
     elif cmd == "score":
