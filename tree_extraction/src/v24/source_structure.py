@@ -5,8 +5,9 @@ and keep their provenance. This module records how they relate, as printed layou
 bundle carry a passage's related units as context.
 
 Relations (each general; none names a paper):
-  furniture   a running head, page number or download line: prose whose text, digits ignored, is printed two or more
-              times in the paper, or 'n of m'. Skipped when looking for a neighbour.
+  furniture   a running head, page number or download line: prose whose text, digits ignored, is printed three or
+              more times (twice when shorter than 80 characters), or a page number ('5 of 9', 'Page 3 of 14', '10/35');
+              a heading counts only when printed three or more times. Skipped when looking for a neighbour.
   heading     a markdown heading ('#') governs the prose units after it, up to the next heading.
   list run    consecutive body units that carry one enumeration: a unit starting with an enumeration mark whose
               number is the previous unit's last number + 1 continues it ('0. No-nester' | '1. … 11.'; items 1–9 |
@@ -15,8 +16,8 @@ Relations (each general; none names a paper):
   block       a table row whose leading cells are empty belongs to the row its empty cells inherit from (the anchor):
               the anchor's row and the rows anchored to it are one block, and the inherited cells are the row's label
               ('(2) Group' -> 'Persistence | Foraging strategy | Categorical').
-  continued   a body prose unit that stops mid-sentence (no final . ! ? : ;) continues in the next body prose unit,
-              skipping furniture and captions (a paragraph cut by a page break or a float).
+  continued   a body prose unit that stops mid-sentence (on a word) continues in the next body prose unit of 40+
+              characters, skipping furniture and captions (a paragraph cut by a page break or a float).
   header      a table whose head gives no column name and whose width equals the previous table's continues it (the
               production rule of head_to_table, v12): its columns take the previous table's header.
 
@@ -58,9 +59,15 @@ class Structure:
         self.pos = {u["uid"]: i for i, u in enumerate(self.prose)}
         self.byuid = {u["uid"]: u for u in P.units}
         cnt = collections.Counter(norm_furniture(u["flat"]) for u in self.prose)
-        self.furniture = {u["uid"] for u in self.prose
-                          if (cnt[norm_furniture(u["flat"])] >= 2 and len(u["flat"]) < 300)
-                          or re.fullmatch(r"\d+\s+of\s+\d+", u["flat"])}
+
+        def furniture(u):
+            n, t = cnt[norm_furniture(u["flat"])], u["flat"]
+            if re.fullmatch(r"(?i)(page\s*)?\d+(\s*(of|/)\s*\d+)?", t):
+                return True                              # a page number
+            if t.startswith("#"):
+                return n >= 3                            # a heading printed on every page is a running head
+            return (n >= 3 and len(t) <= 600) or (n >= 2 and len(t) < 80)
+        self.furniture = {u["uid"] for u in self.prose if furniture(u)}
         self.heading_of, self.run_of, self.intro_of, self.cont_next, self.cont_prev = {}, {}, {}, {}, {}
         self._headings()
         self._runs()
@@ -138,10 +145,10 @@ class Structure:
 
     def _continued(self):
         for i, u in enumerate(self.prose):
-            if self.kind(u) != "body" or len(u["flat"]) < 100 or re.search(r"[.!?:;]\W*$", u["flat"]):
-                continue
+            if self.kind(u) != "body" or len(u["flat"]) < 100 or not re.search(r"[A-Za-z]{2,},?$", u["flat"]):
+                continue                                 # it must stop on a word, mid-sentence
             nxt = self._next_body(i, skip_captions=True)
-            if nxt is not None and nxt["uid"] not in self.run_of:
+            if nxt is not None and nxt["uid"] not in self.run_of and len(nxt["flat"]) >= 40:
                 self.cont_next[u["uid"]] = nxt["uid"]
                 self.cont_prev[nxt["uid"]] = u["uid"]
 
