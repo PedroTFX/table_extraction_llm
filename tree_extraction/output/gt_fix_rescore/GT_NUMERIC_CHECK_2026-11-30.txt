@@ -1,0 +1,441 @@
+GT numeric values checked by hand against the paper (text, tables, supplements), 2026-11-30
+Only numeric traits. "wrong" = the GT value differs from what the paper prints for that species.
+Format: paper / trait: wrong of checked (examples GT -> paper). "format" = right number, odd text form (e.g. '09.04').
+
+Recheck 2026-12-01: every GT file is identical to the committed version except three. Araujo2021 has the same values as
+the commit (a sorted value column was put back). Xia2022 and Xu2024 hold uncommitted fixes made on 2026-11-20. The check
+above was made on those fixed files, so the committed versions still carry 9 wrong Xia2022 values (e.g. diaoluoensis body
+length 9.02 -> 9.2, chrysites '9.5-1.00' -> 9.5-10.0) and one Xu2024 trait-name typo ('terior angles of pronotum').
+Every wrong value listed below was confirmed to still be in the current GT file.
+
+AmbspergTraun1991: no numeric traits.
+
+Araujo2021 (S1 bee table, S2 wasp table): 3 wrong (rechecked 2026-12-01, all 39 species)
+  Left mandibula: 2 of 25 wrong (Auplopus sp1 1.02 -> 1.2; Priochilus sp2 1.02 -> 1.2)
+  Left wing length: 1 of 39 wrong (Auplopus sp1 8.07 -> 8.7); format: Centris tarsata '09.04' (= 9.04)
+  Tongue length: 0 of 14 wrong; format: Andrena vilhenae '01.05' (= 1.05), Euglossa modestior '07.05' (= 7.05)
+  Body Size (ITS), Left posterior tibia length, Left tibia posterior, Elevation: 0 wrong
+    (Auplopus sp1 tibia 24.44 is what the paper prints; Elevation 254 m is printed in the Methods text)
+  name: Polistes guadeloupensis is printed 'P. guadulpensis' in S2
+
+Arnan2012 (Tables 1-2): 0 wrong
+  Body Length 31, Critical Thermal Maximum 30, Maximum Activity Temperature 30: all match.
+
+Attiwilli2022: no numeric traits.
+
+Baine2024 (species description): 0 wrong
+  body length: female 6, male 4 match; one extra row "both" = 4 is not printed as such (questionable row, not a wrong number).
+  notopleural 2, marginal spots 2, vertical bands 2, rimae 3, puparium 4.00 x 1.62: match ('4.00' stored as text).
+
+Barber2017 (S1 trait table): 0 wrong
+  Body Length: 56 of 56 match.
+
+Batista2024 (S1 table): 0 wrong
+  Medium length: 87 of 87 match.
+
+Beyer2021 (S1 tables): 0 wrong
+  Intertegular Distance 57, Tongue Length 9, Relative Tonghe Length 9: all match.
+
+Boetzl2024 (Table S5; GT file is Boetzl_2024.xlsx): 0 wrong
+  body size: 241 of 241 match (paper spells "Cylinderera germanica/paludosa"; GT "Cylindera").
+
+Borges2024 (Table 1): 1 wrong
+  Sex ratio when fed Myzus persicae: 1 of 2 wrong. 67.5 is the A. fabae value; GT files it under M. persicae
+    (paper: A. fabae 67.5 (25:12), M. persicae 54.3 (19:16)). sampleSize "25:12"/"19:16" became time values.
+  Immature survival A. fabae 0.97, M. persicae 0.95: match.
+
+Brant2021 (S1 csv, per individual, same order): 0 wrong
+  head width 240, intertegular distance 240: all match.
+
+Braschler2021 (S1 ants, S2 rove beetles): 0 wrong
+  Body size: 113 of 113 match.
+
+Brasil2024, Cady1993, Cajaiba2022, Cajaiba2023: no numeric traits.
+
+CamargoVanegas2024 (S1 pdf table; the S2 csv shifts the N=1 rows, the pdf is the reference): 4 wrong of ~2,000
+  Interocular distance: 3 wrong (Holcoponera strigata mean 0.94 -> 0.944; Odontomachus bauri SD 0.398 -> 0.308;
+    Odontomachus opaciventris SD 0.0572 -> 0.572)
+  Weber length: 1 wrong (Mayaponera constricta mean 1.508 -> 2.508)
+  Head length/width, Mandible, Scape, Eye, Femur: 0 wrong. Site values (N1-N3) match the text
+    (N2 mandible "536 mm" is the paper's own typo).
+
+Cao2024: no numeric traits.
+
+Cappellari2022 (Table S3): 0 wrong
+  Proboscis length 325, Body size 325: all match (the 25 "Genus sp." rows read by eye).
+
+Cawood2026 (S1 tables; GT file is Cawood_2026.xlsx): 0 wrong
+  Body length 66, Dispersal 66, No. of spines 21, Pilosity 21: all match.
+
+Cecala2021: no numeric traits.
+
+Cerini2023 (S1 csv; note the S1 xlsx turned flight-season dates like "6/5" into 5.06): 4 wrong of 298
+  body lengths: 2 of 120 wrong (Amphiagrion saucium 67 -> NA in paper, the value is Aeshna verticalis's;
+    Plathemis lydia 42 -> 45)
+  hindwing lengths: 2 of 120 wrong (Amphiagrion saucium 44 -> NA, Aeshna verticalis's value; Lestes dryas 20.5 -> 22.5)
+  wing pigment extent continuous 28, discrete 30: all match.
+
+Chichorro2022 (S1 Dataset sheet): 0 wrong
+  Body Size 177, Altitude 177 (min/max labels right), Offspring Size 52, Dispersal Ability 60, Generation Length 16,
+  Fecundity 1: all match.
+
+CortesGomez2023, Cortés-Goméz2023, DawesGromadzki2008, Dejean2019: no numeric traits.
+
+Derhe2016 (S1 table): 0 wrong
+  Body mass: 39 of 39 match.
+
+Eckert2023 (S1 Table S2 ants, springtail table): 0 wrong
+  Body length 228 (129 ants + 99 springtails), Femur length 129, Colour value 129: all match
+  (Pheidole sp. 5 is printed twice in the paper with different values; the GT has both).
+
+Eskilden2015 (S1 Table S6): 0 wrong
+  Forewing Length 79, Voltinity 79: match; Heteropterus morpheus 15.3 and Polyommatus amandus 15.8 are the sheet's
+  15.25 / 15.833 shown at one decimal (rounding, not an error).
+
+Espinosa2023 (S1 table): 0 wrong
+  Size of the mesonotum 27, Length head size 27, Width head size 27: all match (the small head lengths such as
+  0.718 are printed so in the paper).
+
+Fiedler2021 (S1): 0 wrong
+  Number of associated ant genera: 523 of 523 match.
+
+Figueroa2021 (Table S4): 0 wrong
+  Peak activity 36, Activity range 36, Intertegular Distance 64 (female and male columns): all match.
+  Name differences (not values): GT "Lasioglossum piosum" (paper "pilosum"), GT "Bombus griseocollis"
+  (paper "griseocolis").
+
+Fondjo2024 (Table 3, male and female columns; text ranges): 0 wrong
+  All mean ± SD measurements (head, pronotum, tegmina, femur, tibia, interocular, body length, femur width) and
+  the text ranges match; frons 45 matches "~45°". Name: some GT rows say "karschi zenkeri" without the genus Pteropera.
+
+Fontanilla2019 (S1 tables, compared row by row in table order): 0 wrong
+  Weber's Length, Relative Eye/Scape/Mandible/Hindleg Length: 263 each, all match.
+  Names: GT "Temnothorax cf. pisarski" (paper "pisarskii"), GT "Paraparatrechina sauteri" (paper "Parapatrechina").
+
+Forrest2015 (S1 table): 0 wrong
+  Intertegular distance 139, Flight season median date 120, Flight season duration 46: all match.
+
+Franzen2025 (text): 0 wrong
+  farthest movement recorded 822 (female) and 601 (male): match.
+
+GarciaAtencia2024 (S1 table; GT file is GarcíaAtencia2024.xlsx): 2 wrong of 512
+  wing width: 2 of 32 wrong (Barybas sp 19.5 -> 10.5; Cyclocephala fulgurata '19.' -> 19.3)
+  the other 15 traits (32 species each): all match.
+
+Gathof2022 (S1 Bees and Hoverflies sheets): 0 wrong
+  Body size 137, Active flight time 137: all match.
+
+Geraghty2007 (Table 1): 11 wrong of 315 (all read as dates: day.month)
+  Latitude: 11 of 105 wrong (Amblyopone pallipes range 9.15 -> 15.90; Aphaenogaster fulva min 6.28 -> 28.60 and
+    range 5.13 -> 13.05; Camponotus americanus 2.16 -> 16.02; Lasius alienus min 8.29 -> 29.08; Myrmecina americana
+    7.18 -> 18.07; Pyramica ohioensis 8.08 -> 8.80; Pyramica rostrata 2.08 -> 8.20; Stenamma diecki 3.13 -> 13.03;
+    Stenamma impar 7.1 -> 10.07; Tapinoma sessile min 7.27 -> 27.70)
+    also: the third latitude value (the range) is labelled "mean" for several species.
+  Elevation 105, Body size 35, Colony size 35: all match.
+
+Gibb2005: no numeric traits.
+
+GibbParr2013 (S1 table): 33 wrong of 417 (all read as dates; they are the GT cells stored as numbers)
+  Femur length: 7 of 60 (Formica aquilonia 7.02 -> 2.07; F. lugubris 5.02 -> 2.50; Iridomyrmex sp. B 8.01 -> 1.08;
+    Myrmecia sp. A 9.06 -> 6.90; Notoncus sp. A 4.01 -> 1.40; Polyrhachis sp. A 4.03 -> 3.04;
+    Rhytidoponera metallica gp sp. B 11.01 -> 1.11)
+  Head length: 7 of 60 (F. lugubris 3.02 -> 2.03; Iridomyrmex sp. A 4.01 -> 1.04; Iridomyrmex sp. AA 11.01 -> 1.11;
+    Myrmica lobicornis 9.01 -> 1.09; Myrmicaria natalensis 6.01 -> 1.60; Notoncus sp. A 2.01 -> 1.20;
+    Rhytidoponera metallica gp sp. B 9.01 -> 1.09)
+  Head width behind the eyes: 5 of 60 (Camponotus cinctellus 2.01 -> 1.20; C. herculeanus 2.02 -> 2.20;
+    Formica lemani 2.01 -> 1.20; Myrmica ruginodis 5.01 -> 1.05; Pachycondyla sp. A 3.01 -> 1.30)
+  Head width between the eyes: 4 of 57 (Dolichoderus sp. B 2.01 -> 1.02; F. aquilonia 8.01 -> 1.08;
+    Pachycondyla sp. A 4.01 -> 1.04; Rhytidoponera metallica gp sp. A 6.01 -> 1.06)
+  Pronotum width: 4 of 60 (Dolichoderus sp. B 9.01 -> 1.09; Meranoplus sp. B 4.01 -> 1.04;
+    Myrmicaria natalensis 3.01 -> 1.30; Odontomachus sp. A 8.01 -> 1.08)
+  Weber's length: 5 of 60 (C. herculeanus 6.03 -> 3.06; F. aquilonia 2.02 -> 2.20; F. lemani 1.02 -> 2.01;
+    Iridomyrmex sp. B 8.01 -> 1.08; Melophorus sp. B 5.01 -> 1.50)
+  Eye position: 1 of 57 (Myrmecia sp. A 7.01 -> 1.07)
+
+Gomez2022 (Tables 1-4, major and minor workers; GT holds either the range or the mean in brackets): 5 wrong of 1,014
+  Petiole Length: 1 (P. batrachorum major '0.511-0.57' -> 0.51-0.57)
+  Eye Index: 1 (P. glabrella major 11.01 -> 11-13 (12); read as a date)
+  Postpetiole Length Index.: 2 (P. semidea major '148-65' -> 148-165; P. christinae minor '137-177' -> 137-171)
+  Petiolar node Width: 1 (P. heloisa minor '0.1-0.13' -> 0.12-0.13)
+  all other traits: match. Names: paper prints "P. dea" and "P. beliosa"; GT has "Pheidole dae" and "Pheidole heloisa".
+
+Gonzalez2016 (Table 1): 0 wrong
+  Intertegular distance: 31 of 31 match.
+
+Gossner2013 (Appendix S3): 0 wrong
+  Body size 752, Diameter 752, Dead-wood decay 752, Canopy cover 752: all match.
+
+Graf2021, Guareschi2015, Habustova2017, Heiva2013, Hendriks2013: no numeric traits.
+
+Guariento2020 (Additional file 2): 0 wrong
+  Wingspan 447 and Number of host plant families 398: match; the 49 "1 genus" entries decode the paper's 0.5
+  ("species known to feed on plant species in just one genus are scored as 0.5").
+
+Harmon2013 (S1 table): 0 wrong
+  Tongue Length: 84 of 84 are exactly exp() of the printed ln(tongue length) (back-transformed, not printed as such).
+
+Hill2024 (species measurement paragraphs, by sex): 14 wrong of 752
+  silverheelsi female: 9 wrong; the GT carries A. aristus's female values (body length 26.9 / 25.5-27.6 -> paper
+    26.2 / 25.2-27.2; pronotum 7 / 6.5-7.3 -> 6.8 / 6.5-7.2; tegmen 4.4 / 3.3-6.5 -> 4.8 / 4.5-5.1; hind femur
+    14.7 / 13.3-15.5 -> 14.2 / 13.2-15.2; dorsal ovipositor range 1.5-2.1 -> 1.2-2.1)
+  texmex phallus lateral basal width: 2 wrong (mean 0.6 -> 0.4; range 0.2-0.4 -> 0.2-0.6)
+  turneri phallus length: 2 wrong (0.1 -> 1.1, two rows)
+  glochinos female ventral ovipositor valve length: 1 wrong (mean 1.3 -> 1.4)
+  everything else matches (silverheelsi lateral basal width 0.5-0.7: the paper prints "05-0.7").
+
+Ibarra2021 (Table 1): 0 wrong
+  Body weight 85, Body Length ("mean ± SD") 85: all match. Name: GT "Anthaxia cupriceps", paper "cupiceps".
+
+Ji2024 (S1 csv, per individual, same order): 0 wrong
+  13 traits x 432 rows: all match. Label: GT "Total Length" is the csv's leg length column ("leglenth").
+
+Jones2015 (Table 2): 0 wrong
+  Total Distance 24, Maximum Speed 24: all match.
+
+Keller1998 (Table 1 and termite table, footnotes): 22 wrong of 89 (21 read as dates)
+  maximum lifespan: 9 wrong (Diacamma cf. rugosum 1.09 -> 1.9; Ectatomma ruidum 8.08 -> 8.8; Myrmecia gulosa
+    12.08 -> 12.8; M. nigriceps 7.02 -> 7.2; M. vindex 10.08 -> 10.8; Odontomachus haematoda 4.05 -> 4.5;
+    O. insularis 4.05 -> 4.5; Rhytidoponera purpurea 12.05 -> 12.5; Zootermopsis angusticollis 5.09 -> 5.9)
+  mean lifespan: 12 wrong (Aphaenogaster rudis 8.07 -> 8.7; Diacamma 1.06 -> 1.6; Leptothorax lichtensteini
+    12.15 -> 12-15; L. melas 9.03 -> 9.3; L. rabaudi 5.09 -> 5.9; Myrmecia limanica 1.08 -> 1.8; M. nigriceps
+    5.08 -> 5.8; M. sabuleti 2.05 -> 2.5; M. sulcinodis 4.05 -> 4-5; M. vindex 7.06 -> 7.6; Wasmannia auropunctata
+    1.01 -> 1.1; Mastotermes darwiniensis ">17" not printed: footnote says "between 7-17 years")
+  minimum lifespan: 1 wrong (Camponotus lateralis 5.06 -> 5.6, footnote f)
+
+Khayati2024 (S1 Trait_ant): 2 wrong of 326
+  Worker body size: 2 of 43 wrong (Cataglyphis cubica 6.05 -> 6.5, read as a date; Temnothorax curtulus 5.192 ->
+    the sheet holds 5193, itself broken, probably 5.193)
+  Worker polymorphism, Colony size, Food types, Colony foundation, Number of queens, Diurnality: all match.
+
+Korosi2022 (Table S1): 6 wrong of 416
+  Nymphalis antiopa and N. polychloros: Voltinism 1.05 -> 1; Number of Habitats 2 -> 1; Number of Subhabitats 3 -> 2
+  Mobility 104 and the other species: all match.
+
+Kovacs2008, Kovacs2010: no numeric traits.
+
+Kratschmer2019 (S1 country sheets): 0 wrong
+  Intertegular Distance: 159 of 159 match.
+
+Laha2020 (S1 table): 0 wrong
+  Body length, Intertegular distance, Foreleg, Midleg, Tongue Length (98 values, "mean ± SE"): all match.
+
+Leong2023 (S1 table): 2 wrong of 206
+  Relative hind femur length corrected by body size: 2 of 30 wrong (Carebara sp. 1 0.99 -> 0.60 and Carebara sp. 2
+    0.60 -> 0.99; the two values are swapped)
+  CTmax, Weber's length, mandible, eye position, eye width, scape: all match.
+
+Lichtenberg2017 (Table 1): 2 wrong of 47
+  Colony size: 2 of 14 wrong (Scaptotrigona pectoralis 437 -> 4375; Trigona corvina 13.625 -> 13,625 i.e. 13625)
+  Body Size 18 (the paper's head width), Diet breadth 15: match.
+
+Lizee2016, McCune2023, Melo2021: no numeric traits.
+
+Luo2023 (S1 sheet, per individual, same order): 0 wrong
+  Head width, Mandible length, Eye width, Scape length, Weber's length, Hindleg length (163 each): all match.
+
+MacDonald2021 (S1 functional_trait_data): 0 wrong
+  wingspan: 34 of 34 match.
+
+McCravy2019 (Table 1): 0 wrong
+  Body length: 58 of 58 match. Names broken in the GT: "Andrenaii" x2 (paper Andrena cressonii, A. robertsonii),
+  "Lasioglossumii" (paper Lasioglossum cressonii).
+
+Mirzaee2023 (ootheca table): 1 wrong of 30
+  Ootheca SD incubation duration: 2.7 -> 1.7. The four oothecae, the means and the other SDs match.
+
+Nelson2020 (S1 table): 31 wrong of 40 (all read as dates; only the 9 whole numbers are right)
+  size: Notiophilus semistriatus 1.05 -> 5.1; Bembidion sp.1 2.02 -> 2.2; Amara turbata 2.09 -> 9.2; Calathus
+    gregarius and C. opaculus 3.09 -> 9.3; Anisodactylus ovularis 3.11 -> 11.3; Chlaenius tomentosus and Pterostichus
+    stygicus 3.15 -> 15.3; Cyclotrachelus sodalis 3.16 -> 16.3; Dicheirotrichus cognatus 4.04 -> 4.4; Amara familiaris
+    4.06 -> 6.4; Agonum muelleri 4.08 -> 8.4; Harpalus rubripes 4.1 -> 10.4; Bembidinii sp. 1 5.02 -> 2.5; Poecilus
+    lucublandus 5.11 -> 11.5; Cicindela punctulata 5.12 -> 12.5; Pterostichus melanarius 5.15 -> 15.5; Cyclotrachelus
+    seximpressus 5.16 -> 16.5; Galerita janus 5.19 -> 19.5; Amara rubrica/musculis 6.05 -> 5.6; Amara angustata 6.06 ->
+    6.6; Harpalus herbivagus/somnulentus and Notiobia terminata 7.09 -> 9.7; Diplocheila obtusa 7.1 -> 10.7; Harpalus
+    pensylvanicus 7.12 -> 12.7; Chlaenius platyderus 7.14 -> 14.7; Ophonus puncticeps and Pterostichus commutabilis
+    8.07 -> 7.8; Anisodactylus harrisii and Poecilus chalcites 8.11 -> 11.8; Selenophorus ellipticus/granarius 9.05 -> 5.9
+
+Nelson2021 (S1 table; GT file is Nelson_2021.xlsx): 0 wrong
+  size: 40 of 40 match.
+
+Normandin2017 (S1): 0 wrong
+  Intertegular Distance: 197 of 197 match.
+
+Nunes2016 (S1 table): 19 wrong of 56 (all read as dates)
+  Biomass: Agamopus unguicularis 3.08 -> 3.8; Anomiopus virescens 11.02 -> 11.2; Canthidium aff barbacenicum 8.06 -> 8.6;
+    Canthidium sp 1 6.08 -> 6.8; sp 2 8.03 -> 8.3; sp 3 11.02 -> 11.2; sp 4 8.02 -> 8.2; sp 5 7.02 -> 7.2; sp 6 11.08 ->
+    11.8; sp 8 7.09 -> 7.9; Canthon aff podagricus 6.04 -> 6.4; Canthon sp 1 5.09 -> 5.9; Eurysternus nigrovirens 8.07 ->
+    8.7; Genieridium bidens 6.06 -> 6.6; Onthophagus aff buculus 11.01 -> 11.1; O. aff hirculus 9.07 -> 9.7; Uroxys sp 1
+    1.01 -> 1.1; Uroxys sp 3 1.05 -> 1.5; Uroxys sp 4 2.02 -> 2.2
+
+Odanaka2019: no numeric traits.
+
+Oliveira2022 (Table S1 plot means, matched by species and plot order): 8 wrong of 390
+  Pheidole radoskowiskii: plot 2 Antenna 1.711 -> 2.258 and Leg 2.258 -> 1.711 (swapped); plot 10 Eye length 1.704 ->
+    0.174, Leg 2.25 -> 1.704, Antenna 2 -> 2.250 (shifted one column); plot 6 Mandible 0.25 -> 0.425
+  Dinoponera quadriceps Mesosoma length: 8.772 -> 8.722; 8.99 -> 8.900
+  Name: GT "Dorymyrex goeldii" (paper "Dorymyrmex goeldii"; the S1 table calls it D. thoracicus).
+
+Orlofsk2014 (Appendix S2 "Total" columns; taxa I-M read from the PDF, the markdown dropped them): 22 wrong of 198
+  All are GT cells stored as numbers (x.01 style) where the paper has a body size in micrometres:
+  min: Hydroptila 8.01 -> 2441.08; Paraleptophlebia 7.01 -> 2131.7; Taenionema 3.01 -> 2368.03
+  max: Baetidae 7.01 -> 3349.7; Capniidae 11.01 -> 4102.11; Ephemerellidae 2.01 -> 6327.2; Oxyethira 9.01 -> 2307.09;
+    Perlodidae 1.01 -> 4626.1; Taeniopterygidae 11.01 -> 3292.11; Lepidostoma 1.01 -> 8413.1; Lepidostomatidae 6.01 ->
+    4938.06; Leptoceridae 12.01 -> 2690.12; Maccaffertium 2.01 -> 6745.2
+  mean/min/max (single specimen): Choroterpes 9.01 x3 -> 5168.9; Isogenoides 12.01 x3 -> 9641.12; Mystacides 7.01 x3
+    -> 3322.7
+  all "mean ± SD" strings and the other min/max: match.
+
+Pereira2016: no numeric traits.
+
+OsorioCanadas2018 (S1 and S2 tables, decimal commas): 3 wrong of 92 (all read as dates)
+  Intertegular Span: 3 of 27 (Hylaeus taeniolatus 5.01 -> 1,05; Osmia bicornis 8.03 -> 3,08; Osmia submicans 7.02 -> 2,07)
+  Body Length 19 and Altitude 46 (443 m): all match.
+
+Penick2017 (Table 1): 0 wrong of 62 checked
+  Pupal development 56, Activity season length 6: all match.
+  Elevation (14 rows for Aphaenogaster rudis / Temnothorax): not printed anywhere in the paper files; cannot be checked.
+
+Pessoa2017 (S2 species table; S1 per-individual sheets): 0 wrong
+  Size, Wing load, Anterior Tibiae Area, Protorax Height, Tibial Ratio (35 each), Generalism 27: match S2.
+  Wing area, Pronotum length, Elytron length, Apical width, Tibia length (35 each): not printed per species; they equal
+  the rounded means of the S1 individual sheets (computed by the GT author, not copied from the paper).
+
+Quicke2023 (species descriptions): 0 wrong
+  body, fore wing, ovipositor lengths and flagellomere count (7 values): all match.
+
+Raine2018 (S1 sheets "Synapsis ritsemae" and "All Data", per individual, same order): 1,424 wrong rows of ~40,900
+  Thorax Roundness (Synapsis, 29 rows): all 29 hold the thorax-size values (0.27) instead of roundness (~1.8).
+  Left Wing length / width (All Data): the GT has wing length only for the first 296 individuals; for the other 1,395
+    the wing width is entered twice (both labelled "Left Wing width") and the wing length is missing.
+  All other traits (Synapsis 19 traits x 29; All Data 21 traits x 1,691; Abdomen length and Body size over both): match.
+
+Rebrina2022 (Table 1): 0 wrong
+  Body Length 42, Femur Length (ratio) 42: all match.
+
+Renoz2020: no numeric traits.
+
+Russo2017 (S1 table): 0 wrong
+  Body size 91, Intertegular Distance 100: all match.
+
+Scalercio2020 (S1 butterfly_data): 5 wrong of 1,012 (all read as dates)
+  Higher Thermal Tolerance: 5 of 73 (Argynnis paphia 9.02 -> 9.2; Callophrys rubi 8.08 -> 8.8; Lasiommata maera 8.08 ->
+    8.8; Lycaena phlaeas 9.05 -> 9.5; Polyommatus daphnis 9.09 -> 9.9)
+  Wingspan 355 (all five wingspan columns), Voltinism, Flight period, Lower/Overall thermal, the three precipitation
+  traits, Hostplant genera (73 each): all match.
+
+Schirmel2012 (Appendix table): 1 wrong of 66
+  Body size: Harpalus servus 7.5 -> 7.70
+
+Taillefer2018 (Table S1): 66 wrong of 288 (all read as dates; the GT cells stored as numbers)
+  Size: e.g. Anthomyzidae sp.3 2.06 -> 2.60; Apallates neocoxendix 1.07 -> 1.70; Brachicoma devia 7.05 -> 7.50;
+    Chaetopsis massyla 4.07 -> 4.70; Drosophila sp.7 1.09 -> 1.90; Gaurax montanus 2.01 -> 2.10; Suilla longipennis
+    6.02 -> 6.20; Urophora quadrifasciata 2.08 -> 2.80; ... (66 species in all; the full list can be regenerated by
+    comparing the GT with Table S1).
+
+Teder2020 (S1 data sheet): 0 wrong
+  Body Size: 731 of 731 match.
+
+Tonelli2021 (S2 sheet; GT values rounded): 174 rows under the wrong trait, numbers themselves all present
+  "Number of teeth in the mandibles profile" has 174 rows: the first 58 are the teeth counts (right); rows 59-116 are
+    the "Area conjunctive/total mandible area" values and rows 117-174 the "% Filtering molar area" values.
+  "Area conjunctive/total mandible area" (58 rows) holds the Zigum codes (1/2/3), not the area ratio.
+  Biomass, Sphericity, Head area/total area, Hind tibiae length, Metamesosternal area, Abdomen length, Wing load,
+  Trophic diversity (58 each): all match.
+
+Torok2022 (Tables A1 bees, A2 wasps): 5 wrong of 91
+  Body Size: five bees shifted by one row, each holds the previous species' size (Nomioides minutissimus 11.5 -> 4.5;
+    Osmia brevicornis 4.5 -> 11; Osmia melanogaster 11 -> 9; Sphecodes puncticeps 9 -> 6; Trachusa interrupta 6 -> 12)
+
+Tran2022 (Tables 1-3): 0 wrong
+  32 summary statistics (min, median, mean, max of 8 flight measures): all match.
+
+Tsai2020 (S1 Fig5): 0 wrong
+  standardized ovary weight 98: all present in the paper (the GT skips one of the 99 rows, so the order is shifted by one).
+  Bury or Not 558: equal, in order, to the two "bury" columns of Fig5 (314 + 244).
+
+Uemori2021 (S1 Table S1): 1 wrong of 214
+  Mean body size: Spilomena curruca 4 -> 3 (Ceratina iwatai 7.95 and Dryinus indicus 5.95 are the sheet's 7.9499... rounded)
+  Altitudinal range: 107 of 107 match.
+
+Uemori2022 (S1 TableS1): 7 wrong of 124
+  Body size: 5 of 62 (Alysson monticola 1.5 -> 6; Lasioglossum sp. 1.4 -> 5; Nysson trimaculatus 1.6 -> 7;
+    Rhopalum jessonicum 1.5 -> 6; Trypoxylon fronticorne 1.8 -> 9)
+  Elevational range: 2 of 62 (Anteon sp. 9 -> 0; Sphecodes simillimus 9 -> 0)
+
+Ustjuzhanin2024 (species descriptions and material lists): 1 wrong of 51
+  wingspan: Alucita fako 12.09 -> "9 to 12 mm" (read as a date)
+  holotype wingspan 4, the other wingspans, Altitude 41 (each value printed in that species' material list): match.
+
+Viza2023 (S1 Table S4 one-hot voltinism): 0 wrong
+  Voltinism numeric "1" (25 species): each is coded NC1 only in the paper.
+
+Wallon2024 (Table S1 standardized sizes; Table S2 beetle body sizes, 20 of them read from the PDF): 5 wrong of 203
+  Body Size: 5 of 71 (all read as dates: Aeolus melliculus moreleti 6.05 -> 6.5; Aspidapion radiolus 1.09 -> 1.9;
+    Ophonus ardosiacus 8.07 -> 8.7; Phenolia limbata tibialis 6.01 -> 6.1; Rhyzobius lophanthae 2.03 -> 2.3)
+  Standardized Body SIze: 132 of 132 match.
+
+Vidal2023 (S1 ant.traits sheet; checked first, by hand): 48 wrong of 159
+  Body size: 48 of 61 ant body sizes wrong, all read as dates (e.g. Aphaenogaster iberica 6.04 -> 6.4; Amblyopone gaetulica
+    3.05 -> 3.5; Plagiolepis pygmaea 1.06 -> 1.6). The 13 whole numbers are right; bee size classes not affected.
+  (other Vidal numeric traits: match)
+
+Wang2021 (S1 table): 3 wrong of 16 (read as dates)
+  Length: Anchomenus turkestanicus 7.08 -> 7.8; Poecilus cupreus 12.05 -> 12.5; Pterostichus macer 11.05 -> 11.5
+
+Wang2021_1 (S1 table): 1 wrong of 119
+  Body Size: Scarites terricola 27.62 -> 17.61 (27.62 is Scarites sulcatus's value)
+
+Weber2023: no numeric traits.
+
+Wiescher2012 (Table 1): 10 wrong of 283, plus 1 malformed
+  Solenopsis globularia littoralis: 6 values shifted one column (Mass 0.33 -> 0.04; head width 0.04 -> 0.43; head length
+    0.43 -> 0.52; leg length 0.52 -> 1.18; relative leg length 1.18 -> 1.86; diurnality index 1.86 -> "-")
+  read as dates: leg length Paratrechina arenivaga 2.01 -> 2.10, Pheidole metallescens 1.03 -> 1.30; relative leg length
+    Hypoponera opacior 1.09 -> 1.90
+  diurnality index: Pheidole floridana 0.1 -> 0.61
+  malformed: Pheidole adrianoi water loss '.0.467' (paper 0.467)
+
+Wijas2021: no numeric traits.
+
+Wilker2022 (Table S1, per sample): 0 wrong
+  9 traits, 189 values: all match. Name: one Pheidole jelskii sample is filed as "Pheidole jelski".
+
+Wölfling2020 (S1 all_spec): 0 wrong
+  Wingspan: 300 of 300 match (258 are the sheet's value rounded to one decimal, e.g. 40.25 -> 40.3).
+
+Xia2022 (species "Measurements" paragraphs, by sex): 0 wrong
+  17 measurement and ratio ranges per species/sex (368 values): all match.
+
+Xu2024 (species material lists): 0 wrong
+  Altitude: 482 of 482 printed in that species' material list.
+
+Zhao2024 (S1 trait table, "mean ± SD"): 0 wrong
+  Weber's length, Head width, Scape length, Eye length, Mandible length, Hind leg length (42 each): all match.
+
+Shi2022 (S1 table; GT file shi_2022.xlsx): 0 wrong
+  body size: 34 of 34 match.
+
+Stemkovski2020 (Table S3; GT file Stemkovski_2020.xlsx): 1 wrong of 67
+  Intertegular distance: Hylaeus rudbeckiae 0.95 -> 0.97. Format: 13 values stored as '02.04', '01.01' etc. (numbers right).
+
+Sultaire2021 (S1 table; GT file Sultaire_2021.xlsx): 1 wrong of 86
+  Body length: Anisodactylus binotatus 0.98 -> 11.65. Mandible Length/Width 43: match.
+
+
+Noriega2023 (S5 species summary; S6 per-specimen raw data): 0 wrong of ~37,750
+  Species summaries (10 traits x 287): match (the 5 NaN body masses are NaN in the paper too).
+  Per-specimen values (11 traits, ~34,900): each species' set of values equals the paper's; the GT is in a different
+  order and leaves out 10 of the paper's raw biomass rows.
+
+Orr2024 (S1 Morphological Data, per individual; the GT sorted each column): 950 wrong of 12,838
+  All 950 are small "x.01" values (1.01 ... 12.01) standing where the paper has a measurement of ~1,900-9,600 um
+  (same corruption as Orlofsk2014). By trait: Body Length 2, Forewing length 21, Submarginal cell 1 length 128,
+  Head width 87, Interorbital distance maximum 105, Interorbital distance minimum 48, Antenna length 80, Pronotum width
+  99, Gaster segment length 45, Femur length 163, Tibia length 50, Tarsus length 122.
+  Body mass 920 and Reslin joint area length 918: all match. Other values match up to float noise/truncation.
+
+Zhang2022 (S1 sheet; GT file Zhang_2022.xlsx): 0 wrong
+  Eye diameter, Distance between eyes, Femur length, Weber's length (288 values incl. "mean ± SD"): all match.
+  Names: 21 GT rows carry a different author year from the paper (e.g. "Terayama & Hashimoto, 1997" vs 1996).
+
+ALL PAPERS CHECKED.
