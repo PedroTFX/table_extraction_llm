@@ -1,0 +1,909 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Decoder misses on tuning, 2026-12-02</title><style>body{font:14px/1.45 system-ui,Segoe UI,sans-serif;margin:24px auto;max-width:1250px;padding:0 16px;color:#1d1d1f}
+h1{font-size:22px}h2{font-size:18px;margin-top:34px;border-bottom:1px solid #ddd;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px}th,td{border:1px solid #ddd;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#f4f4f6}td.n{text-align:right;white-space:nowrap}.card{border:1px solid #ccc;border-radius:6px;padding:10px 14px;margin:14px 0}
+.card h3{margin:0 0 4px;font-size:15px}.meta{color:#555;font-size:13px}.ctx{white-space:pre-wrap;font:12.5px/1.4 Consolas,monospace;
+background:#fafafa;border:1px solid #e5e5e5;padding:8px;max-height:340px;overflow:auto}mark{background:#ffe27a}
+.never{color:#a40000}.left{color:#8a5a00}.wrong{color:#5b2a86}.ok{color:#1f6f2b}code{background:#f2f2f2;padding:0 3px}</style></head><body>
+<h1>What production's decoder does not pick up from the papers (tuning, 2026-12-02)</h1>
+<p class='meta'>Production = the frozen <code>full_run_v24</code>. Codes = the decode bench gold of 2026-11-30: the 77 GT-coded columns of the tuning papers, by-eye labels. Only codes whose meaning the paper prints are counted here (statuses defined, abbreviation, compound, set aside). Rows = the column's body rows that hold the code. Unclear production values were judged by eye (baseline_review_labels_2026-11-30.csv). Coded columns the GT does not cover are not in this benchmark. No model was run for this page.</p>
+<h2>1. Totals</h2><table><tr><th>Production's result</th><th>Codes</th><th>Rows</th><th>Share of rows</th></tr>
+<tr><td class='ok'>right</td><td class='n'>114</td><td class='n'>6,253</td><td class='n'>73.2%</td></tr>
+<tr><td class='never'>never decoded</td><td class='n'>8</td><td class='n'>644</td><td class='n'>7.5%</td></tr>
+<tr><td class='left'>left as the code</td><td class='n'>69</td><td class='n'>1,333</td><td class='n'>15.6%</td></tr>
+<tr><td class='wrong'>wrong meaning</td><td class='n'>22</td><td class='n'>314</td><td class='n'>3.7%</td></tr>
+<tr><th>printed codes</th><th class='n'>213</th><th class='n'>8,544</th><th></th></tr></table>
+<ul><li><b class='never'>never decoded</b>: The column never reached the decoder (no decode record), so every code went out as printed.</li><li><b class='left'>left as the code</b>: The decoder had the column, but this code went out as printed.</li><li><b class='wrong'>wrong meaning</b>: The decoder wrote a meaning the paper does not give this code.</li></ul>
+<p class='meta'>Not counted (the paper prints no key for them): convention 10 codes / 753 rows, not defined 11 codes / 49 rows, readable 13 codes / 687 rows.</p>
+<p><b>Would the gemma reader pick them up?</b> Its raw reading (before any check) of the 99 missed codes: right 66 codes / 1,075 rows, wrong 18 codes / 469 rows, not read 8 codes / 644 rows, not stated 5 codes / 41 rows, wrong (the paper prints two keys; scored against the table&#x27;s) 2 codes / 62 rows.</p>
+<h2>2. By paper (rows missed)</h2><table><tr><th>Paper</th><th>never decoded</th><th>left as the code</th><th>wrong meaning</th><th>right</th><th>missed share</th></tr>
+<tr><td><a href='#Chichorro2022'>Chichorro2022</a></td><td class='n'>644</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Vidal2023'>Vidal2023</a></td><td class='n'>0</td><td class='n'>193</td><td class='n'>202</td><td class='n'>80</td><td class='n'>83%</td></tr>
+<tr><td><a href='#Tonelli2021'>Tonelli2021</a></td><td class='n'>0</td><td class='n'>329</td><td class='n'>19</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Noriega2023'>Noriega2023</a></td><td class='n'>0</td><td class='n'>287</td><td class='n'>0</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Uemori2022'>Uemori2022</a></td><td class='n'>0</td><td class='n'>124</td><td class='n'>62</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Forrest2015'>Forrest2015</a></td><td class='n'>0</td><td class='n'>120</td><td class='n'>0</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Taillefer2018'>Taillefer2018</a></td><td class='n'>0</td><td class='n'>61</td><td class='n'>11</td><td class='n'>42</td><td class='n'>63%</td></tr>
+<tr><td><a href='#Viza2023'>Viza2023</a></td><td class='n'>0</td><td class='n'>67</td><td class='n'>0</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Arnan2012'>Arnan2012</a></td><td class='n'>0</td><td class='n'>45</td><td class='n'>0</td><td class='n'>105</td><td class='n'>30%</td></tr>
+<tr><td><a href='#Normandin2017'>Normandin2017</a></td><td class='n'>0</td><td class='n'>44</td><td class='n'>0</td><td class='n'>0</td><td class='n'>100%</td></tr>
+<tr><td><a href='#Graf2021'>Graf2021</a></td><td class='n'>0</td><td class='n'>35</td><td class='n'>0</td><td class='n'>798</td><td class='n'>4%</td></tr>
+<tr><td><a href='#Uemori2021'>Uemori2021</a></td><td class='n'>0</td><td class='n'>24</td><td class='n'>0</td><td class='n'>83</td><td class='n'>22%</td></tr>
+<tr><td><a href='#Teder2020'>Teder2020</a></td><td class='n'>0</td><td class='n'>2</td><td class='n'>20</td><td class='n'>2,847</td><td class='n'>1%</td></tr>
+<tr><td><a href='#Keller1998'>Keller1998</a></td><td class='n'>0</td><td class='n'>2</td><td class='n'>0</td><td class='n'>38</td><td class='n'>5%</td></tr>
+</table><p class='meta'>Nothing missed in 14 papers: AmbspergTraun1991, Cao2024, Cappellari2022, Derhe2016, Espinosa2023, Gathof2022, Guariento2020, Heiva2013, Korosi2022, Kratschmer2019, Lizee2016, McCune2023, Wallon2024, Wang2021.</p>
+<h2>3. Every column with a miss, worst first</h2><p class='meta'>Each card: the column, where the paper prints its key (the gold's note), every printed code with production's value, and the paper's own text around the definition (highlighted; searched in the paper's .md files, the pipeline's <code>_full.md</code> first).</p>
+<div class='card' id='Chichorro2022'><h3>Chichorro2022 t9c59 — 447 rows missed (<span class='never'>5 never decoded</span>)</h3>
+<div class='meta'>Header: <b>?</b> · GT trait: Microhabitat<br>Where the paper prints the key: in-row key of a long table (set aside by the user)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1.0</code></td><td class='n'>189</td><td class='never'>1.0<br><small>never decoded</small></td><td>troglobiont</td><td>1 = troglobiont</td><td>not read<br><small></small></td></tr>
+<tr><td><code>2.0</code></td><td class='n'>174</td><td class='never'>2.0<br><small>never decoded</small></td><td>terricolous</td><td>2 = terricolous</td><td>not read<br><small></small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>40</td><td class='never'>3.0<br><small>never decoded</small></td><td>graminicolous/forbicolous</td><td>3 = graminicolous/forbicolous</td><td>not read<br><small></small></td></tr>
+<tr><td><code>4.0</code></td><td class='n'>31</td><td class='never'>4.0<br><small>never decoded</small></td><td>arbusticolous</td><td>4 = arbusticolous</td><td>not read<br><small></small></td></tr>
+<tr><td><code>5.0</code></td><td class='n'>13</td><td class='never'>5.0<br><small>never decoded</small></td><td>arboricolous</td><td>5 = arboricolous</td><td>not read<br><small></small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Chichorro2022_full.md</code> (around “1 = troglobiont”)</summary><div class='ctx'>…
+    NA | NA | NA | NA | NA | NA | 1.0 | generation length | 1: less than one year/2: more than a year | species | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | 3.0 | expansion of the forewing_FINAL | 1 = flightless, 2 = dimorphic, 3 = winged | NA | NA | NA | 2.0 | substrate verticality | 1<mark> = troglobiont,</mark> 2 = terricolous, 3 = graminicolous/forbicolous, 4 = arbusticolous, 5 = arboricolous | species | NA | NA | 2.0 | nr of IUCN habitats | - | species | NA | IUCN 2018-2 | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | 6.26859705330284 | mean index of human footprint of 2009 within species range (Venter et al 2016) | from 0 (no human footprint) to 50 (very high human footprint) | species | NA | IUCN 20…</div></details>
+</div>
+<div class='card' id='Noriega2023'><h3>Noriega2023 t7c11 — 287 rows missed (<span class='left'>10 left as the code</span>)</h3>
+<div class='meta'>Header: <b>reloc.size / behav</b> · GT trait: Relocation Size<br>Where the paper prints the key: codes abbreviate the guild and the size class the methods name</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>endo.sma</code></td><td class='n'>99</td><td class='left'>endo.sma<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>endocoprids</small></td></tr>
+<tr><td><code>para.sma</code></td><td class='n'>96</td><td class='left'>para.sma<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>paracoprids</small></td></tr>
+<tr><td><code>para.med</code></td><td class='n'>32</td><td class='left'>para.med<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>paracoprids</small></td></tr>
+<tr><td><code>para.big</code></td><td class='n'>29</td><td class='left'>para.big<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>paracoprids</small></td></tr>
+<tr><td><code>tele.sma</code></td><td class='n'>9</td><td class='left'>tele.sma<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>telecoprids</small></td></tr>
+<tr><td><code>endo.med</code></td><td class='n'>7</td><td class='left'>endo.med<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>endocoprids</small></td></tr>
+<tr><td><code>tele.big</code></td><td class='n'>7</td><td class='left'>tele.big<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>telecoprids</small></td></tr>
+<tr><td><code>tele.med</code></td><td class='n'>4</td><td class='left'>tele.med<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>telecoprids</small></td></tr>
+<tr><td><code>klep.sma</code></td><td class='n'>3</td><td class='left'>klep.sma<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>kleptocoprids</small></td></tr>
+<tr><td><code>endo.big</code></td><td class='n'>1</td><td class='left'>endo.big<br><small>left as the code</small></td><td></td><td>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</td><td>wrong<br><small>endocoprids</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Noriega2023_full.md</code> (around “large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids”)</summary><div class='ctx'>…tocols can be found in ref. 65.
+Dung beetles comprising Geotrupidae and Scarabaeidae (including subfamilies Aphodiinae and Scarabaeinae) were identified to the level of species or morphospecies using regional monographs and taxonomic keys. Each species was assigned to one of the traditional four guilds defined by food relocation behavior70: paracoprids (tunnelers), telecoprids (rollers), endocoprids (dwellers), and kleptocoprids (kleptoparasites). Species classification into these groups was based on the expert knowledge of the dung beetle specialists in each field group (all of them authors of this paper), as well as in specialized literature from each study area. Each of these four guilds was combined with the average body size of each species (large: &gt;18.0 mm; medium: 18.0 mm to 10.0 mm; and small: <mark>large, medium, and small paracoprids, telecoprids, endocoprids, and kleptocoprids</mark>; as in ref. 71).
+## Functional diversity measurements
+A number of dung beetle traits have been shown to relate to dung removal (see ref. 23 for a review). The limited number of studies and the nature of our experimental design prevent an assessment of whether the effects of single traits on this ecosystem function vary between management regimes. However, we can assess their joint effects through composite metrics of functional diversity. Functional diversity was measured at each locality from ten randomly chosen individuals of each species using nine morphological traits that are potentially associated with dung removal: (i) head length, (ii) head width, (iii) pronotum length, (iv) pronotum width, (v) pronotum height, (vi) elytra length, (vii) protibia length, (viii) protibia width, and (ix) metatibia length64. When fewer than ten individuals of a species were collected, a…</div></details>
+</div>
+<div class='card'><h3>Chichorro2022 t9c41 — 197 rows missed (<span class='never'>3 never decoded</span>)</h3>
+<div class='meta'>Header: <b>?</b> · GT trait: Diet Breadth<br>Where the paper prints the key: in-row key of a long table (set aside by the user)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2.0</code></td><td class='n'>92</td><td class='never'>2.0<br><small>never decoded</small></td><td>oligophagous</td><td>2:oligophagous</td><td>not read<br><small></small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>63</td><td class='never'>1.0<br><small>never decoded</small></td><td>monophagous</td><td>1: monophagous</td><td>not read<br><small></small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>42</td><td class='never'>3.0<br><small>never decoded</small></td><td>polyphagous</td><td>3: polyphagous</td><td>not read<br><small></small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Chichorro2022_full.md</code> (around “2:oligophagous”)</summary><div class='ctx'>… egg volume | mm^3 | species | NA | Garcia-Barros, E. (1996) Egg size in butterflies (Lepidoptera: Papilionoidea and Hesperiidae): a summary of data. Journal of Research on Lepidoptera, 35, 90-136. | NA | NA | NA | NA | NA | NA | 1.0 | number of generations per year | 1: one generation per year/ 2: two generations per year | species | NA | Garcia-Barros, E. (1996) Egg size in butterflies (Lepidoptera: Papilionoidea and Hesperiidae): a summary of data. Journal of Research on Lepidoptera, 35, 90-136. | 2.0 | range of host plants | 1: monophagous/2<mark>:oligophagous/</mark>3: polyphagous | species | NA | Vári, L. 1971. South African Lepidoptera 5. Revision of the genus Tarsocera Butler, 1898 and descriptions of new Satyrinae (Lepidoptera, Nymphalidae).  Annals of Transvaal Museum, 27, 193-223. | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | NA | 5.0 | nr of IUCN habitats | - | species | NA | IUCN 2018-2 | NA
+    …</div></details>
+</div>
+<div class='card' id='Forrest2015'><h3>Forrest2015 t4c10 — 120 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Lecty</b> · GT trait: Lecty<br>Where the paper prints the key: the trait table names the categories without codes</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>poly</code></td><td class='n'>89</td><td class='left'>poly<br><small>left as the code</small></td><td>polylectic</td><td>Polylectic (pollen generalist) | Lecty (oligolectic or polylectic)</td><td>right<br><small>Polylectic (pollen generalist)</small></td></tr>
+<tr><td><code>oligo</code></td><td class='n'>31</td><td class='left'>oligo<br><small>left as the code</small></td><td>oligolectic</td><td>Oligolectic (pollen specialist) | Lecty (oligolectic or polylectic)</td><td>right<br><small>Oligolectic (pollen specialist)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Forrest2015_full.md</code> (around “Polylectic (pollen generalist)”)</summary><div class='ctx'>…
+Body size (mm) | Continuous | N/A | Mean intertegular distance of five haphazardly selected female individuals (or, if fewer than five, as many as possible) from our collection, supplemented by museum specimens when necessary. Worker bumble bees were measured
+Flight season duration, rarefied (days) | Continuous | N/A | Difference between 90th and 10th percentile collection dates, calculated from 100 random draws of 30 specimens per species. Collection data from various independent Central Valley sources (Appendix S3)
+Flight season median date (day of year) | Continuous | N/A | Collection data as above
+Lecty (dietary specialization) | Categorical | Oligolectic (pollen specialist) | Krombein et al. (1979)
+<mark>Polylectic (pollen generalist</mark>)
+Cleptoparasitic
+Nesting location | Categorical | Above-ground | Krombein (1967); Michener (2000); Cane, Griswold &amp;amp; Parker (2007); Sheffield et al. (2011)
+Below-ground
+Mixed*
+Nest construction | Categorical | Excavate | Michener (2000)
+Rent
+Cleptoparasitic
+Sociality | Categorical | Social (including multiple forms of sociality) | Michener (2000)
+Solitary
+Cleptoparasitic
+\*Species that nest both above-ground and below-ground were treated as 50% above-ground nesting for quantitative analyses.
+© 2015 The Authors. Journal of Applied Ecology …</div></details>
+</div>
+<div class='card' id='Viza2023'><h3>Viza2023 t5c4 — 67 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Predictor Variables / Bio4</b> · GT trait: Flight Season<br>Where the paper prints the key: a predictor column of a model table; the GT trait &#x27;Flight Season&#x27; was keyed to it by chance (key artefact); &#x27;x&#x27; is also BRT&#x27;s selection mark</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>x2 + x</code></td><td class='n'>52</td><td class='left'>x2 + x<br><small>left as the code</small></td><td>quadratic regression</td><td>x2 + x =: quadratic regression</td><td>right<br><small>quadratic regression</small></td></tr>
+<tr><td><code>x</code></td><td class='n'>15</td><td class='left'>x<br><small>left as the code</small></td><td>linear regression</td><td>x =: linear regression</td><td>right<br><small>linear regression</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Viza2023_full.md</code> (around “x2 + x =: quadratic regression”)</summary><div class='ctx'>…    x2 + x | x2 + x | x2 + x | x2 + x | x2 + x
+    Zygonyx torridus | GLM | 0.93 | x2 + x | x2 + x | x2 + x | x2 + x | x2 + x
+     |  |  |  |  |  |  | 
+    Table S2. Model performances by each species. Columns of predictor variables showed variables selected and the corresponded distribution for each model. Distribution codes for GLM: <mark>x2 + x =: quadratic regression</mark>; x =: linear regression. In BRT, variables selected were indicated with a “x”
+&lt;!-- page 3 of 5 --&gt;
+## Table\_S3
+     | Stage | TRAITS | CODE | CATEGORIES | CODE
+    MORPHOLOGY | ADULTS | Body length | B | &amp;lt; 40 mm | BS
+    40 - 60 mm | BM
+    &amp;gt; 60 mm | BL
+    DISTRIBUTIONAL CHARACTERISTICS | ALL | Distribution | D | Continuum…</div></details>
+<details><summary>The paper's text: <code>Viza2023_full.md</code> (around “x =: linear regression”)</summary><div class='ctx'>…nurev.ecolsys.33.010802.150448](https://doi.org/10.1146/annurev.ecolsys.33.010802.150448)
+- Woodward, G., Perkins, D.M. &amp; Brown, L.E. (2010) Climate change and freshwater ecosystems: impacts across multiple levels of organization. Philosophical Transactions of the Royal Society of London Series B, Biological Sciences, 365, 2093–2106. Available from: [https://doi.org/10.1098/rstb.2010.0055](https://doi.org/10.1098/rstb.2010.0055)
+## SUPPORTING INFORMATION
+Additional supporting information can be found online in the Supporting Information section at the end of this article.
+Supporting information S1. Species records used to each distribution model.
+Supporting information S2. Model performances by each species. Columns of predictor variables showed variables selected and the corresponded distribution for each model. Distribution codes for GLM: x2 + x =: quadratic regression; <mark>x =: linear regression</mark>. In BRT, variables selected were indicated with a ‘x’.
+Supporting information S3. Codes and abbreviations of traits and categories selected.
+Supporting information S4. Matrix of traits and their categories for each species.
+Supporting information S5. GenBank accession numbers for used sequences of Odonata and Ephemeroptera outgroups for each of the five genes.
+Supporting information S6. Phylogenetic tree procedure.
+Supporting information S7. Species classification in the proposed categories of range shift and their coordinates in the two different scenarios. Categories: Exp = Expanded; Dis = Displaced; NC = Unchanged; R&amp;D = Reduced &amp; Displaced; Red = Reduced.
+Supporting information S8. Species coordinates of functional space axes.
+Supporting information S9. Correlation of trait categories with functional space axes.
+How to cite this article: Viza, A., Garcia-Raventos, A., Ll. Ri…</div></details>
+</div>
+<div class='card' id='Uemori2022'><h3>Uemori2022 t3c1 — 62 rows missed (<span class='left'>3 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Table S1. All functional traits, distribution index, and feeding guild of each species / Trophic level</b> · GT trait: Trophic level<br>Where the paper prints the key: definitions table rows whose numbers are glued to the words</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>3</code></td><td class='n'>25</td><td class='left'>3<br><small>left as the code</small></td><td>hyper predators</td><td>3. hyper predators</td><td>right<br><small>hyper predators feeding Araneae, Diptera, and predator Hymenoptera</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>22</td><td class='left'>1<br><small>left as the code</small></td><td>herbivorous</td><td>Trophic level | 1. herbivorous | pollinator bees (rank 1)</td><td>right<br><small>pollinator bees</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>15</td><td class='left'>2<br><small>left as the code</small></td><td>primary predators</td><td>2. primary predators</td><td>right<br><small>primary predators feeding on Hemiptera, Lepidoptera, Orthoptera, and pollinator Hymenoptera</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Uemori2022_full.md</code> (around “3. hyper predators”)</summary><div class='ctx'>…) West Honshu and Shikoku, (5) Kyushu (including Osumi islands), (6) Amami islands and Okinawa islands, and (7) Yaeyama islands and
+20457758, 2022, 8, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/ece3.9171 by Faculdade Medicina De Lisboa, Wiley Online Library on [31/10/2025]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+&lt;!-- page 5 of 11 --&gt;
+UEMORI et al.
+Ecology and Evolution
+Open Access
+-WILEY-
+5 of 11
+TA B L E 2  Trait description includes value definition, expected change with increasing elevation, and reference for each trait
+Trait | Definition of value | Expected change with increasing elevation | Reference
+Trophic level | 1. herbivorous2. primary predators<mark>3. hyper predators</mark> | Decrease | Uemori et al. (2021)
+Seasonal duration | Total number of collecting seasons | Decrease | Randall et al. (1981); Macgregor et al. (2019); Uemori et al. (2021)
+Body size | The mean of the literature data | Increase | Hodkinson (2005); Hoiss et al. (2012)
+Elevational range | The highest elevation - the lowest elevation | Increase | Rapoport (1982); Hoiss et al. (2012); McCain (2009)
+Nesting position | 1. below-ground2. above-ground | Decrease (increase below-ground species) | Hoiss et al. (2012)
+Soil dependence of food resource | 1. herbivorous cycle2. detritivorous cycle | Increase (increase detritivorous cycle species) | 
+Distribution index | 1. north of Hokkaido2. Hok…</div></details>
+</div>
+<div class='card'><h3>Uemori2022 t3c5 — 62 rows missed (<span class='wrong'>2 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>Table S1. All functional traits, distribution index, and feeding guild of each species / Nesting position</b> · GT trait: Nesting position<br>Where the paper prints the key: printed: the GT-wording check missed it (&#x27;below-ground&#x27; against the GT&#x27;s &#x27;below ground&#x27;)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1</code></td><td class='n'>45</td><td class='wrong'>North of Hokkaido<br><small>wrong meaning</small></td><td>below-ground</td><td>Nesting position | 1. below-ground | below-ground nesting (including parasitoids of soil insects; rank 1)</td><td>right<br><small>below-ground nesting (including parasitoids of soil insects; rank 1)</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>17</td><td class='wrong'>Hokkaido<br><small>wrong meaning</small></td><td>above-ground</td><td>2. above-ground | above-ground nesting (e.g. stems and wood; rank 2)</td><td>right<br><small>above-ground nesting (e.g. stems and wood; rank 2)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Uemori2022_full.md</code> (around “Nesting position | 1. below-ground”)</summary><div class='ctx'>…Open Access
+-WILEY-
+5 of 11
+TA B L E 2  Trait description includes value definition, expected change with increasing elevation, and reference for each trait
+Trait | Definition of value | Expected change with increasing elevation | Reference
+Trophic level | 1. herbivorous2. primary predators3. hyper predators | Decrease | Uemori et al. (2021)
+Seasonal duration | Total number of collecting seasons | Decrease | Randall et al. (1981); Macgregor et al. (2019); Uemori et al. (2021)
+Body size | The mean of the literature data | Increase | Hodkinson (2005); Hoiss et al. (2012)
+Elevational range | The highest elevation - the lowest elevation | Increase | Rapoport (1982); Hoiss et al. (2012); McCain (2009)
+<mark>Nesting position | 1. below-ground</mark>2. above-ground | Decrease (increase below-ground species) | Hoiss et al. (2012)
+Soil dependence of food resource | 1. herbivorous cycle2. detritivorous cycle | Increase (increase detritivorous cycle species) | 
+Distribution index | 1. north of Hokkaido2. Hokkaido3. east Honshu4. west Honshu &amp;amp;amp; Shikoku5. Kyushu6. Amami Is. &amp;amp;amp; Okinawa Is.7. south of Yaeyama Is. | Decrease (increase northern species) | Uemori et al. (2021)
+TA B L E 3  Linear regression correlation coefficient between elevation and abundance, species richness (SR), species diversity (SD), functional diversities (FDs), and community-weighted means (CWMs) of each functional traits in all Aculeata and each guild. A negative r value indicates a decrease in the response variable with increasing elevation. Trophic le…</div></details>
+</div>
+<div class='card'><h3>Uemori2022 t3c6 — 62 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Table S1. All functional traits, distribution index, and feeding guild of each species / Soil dependence</b> · GT trait: Soil dependence<br>Where the paper prints the key: </div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2</code></td><td class='n'>50</td><td class='left'>2<br><small>left as the code</small></td><td>detritivorous cycle</td><td>2. detritivorous cycle</td><td>wrong (the paper prints two keys; scored against the table&#x27;s)<br><small>Aculeata feeding flowers and above-ground animals (herbivorous cycle; as in grasshoppers, caterpillars, and nesting spiders; rank 2) as a food resource for their young.</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>12</td><td class='left'>1<br><small>left as the code</small></td><td>herbivorous cycle</td><td>Soil dependence of food resource | 1. herbivorous cycle</td><td>wrong (the paper prints two keys; scored against the table&#x27;s)<br><small>Aculeata feeding soil animals (detritivorous cycle; as in beetle larvae, flies, and non-nesting spiders; rank 1)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Uemori2022_full.md</code> (around “2. detritivorous cycle”)</summary><div class='ctx'>…Expected change with increasing elevation | Reference
+Trophic level | 1. herbivorous2. primary predators3. hyper predators | Decrease | Uemori et al. (2021)
+Seasonal duration | Total number of collecting seasons | Decrease | Randall et al. (1981); Macgregor et al. (2019); Uemori et al. (2021)
+Body size | The mean of the literature data | Increase | Hodkinson (2005); Hoiss et al. (2012)
+Elevational range | The highest elevation - the lowest elevation | Increase | Rapoport (1982); Hoiss et al. (2012); McCain (2009)
+Nesting position | 1. below-ground2. above-ground | Decrease (increase below-ground species) | Hoiss et al. (2012)
+Soil dependence of food resource | 1. herbivorous cycle<mark>2. detritivorous cycle</mark> | Increase (increase detritivorous cycle species) | 
+Distribution index | 1. north of Hokkaido2. Hokkaido3. east Honshu4. west Honshu &amp;amp;amp; Shikoku5. Kyushu6. Amami Is. &amp;amp;amp; Okinawa Is.7. south of Yaeyama Is. | Decrease (increase northern species) | Uemori et al. (2021)
+TA B L E 3  Linear regression correlation coefficient between elevation and abundance, species richness (SR), species diversity (SD), functional diversities (FDs), and community-weighted means (CWMs) of each functional traits in all Aculeata and each guild. A negative r value indicates a decrease in the response variable with increasing elevation. Trophic level, nesting position, and soil dependence in pollinator were not shown because the trait values were the same for all pollinator species. The significant values are shown bold.
+…</div></details>
+</div>
+<div class='card' id='Vidal2023'><h3>Vidal2023 t11c11 — 61 rows missed (<span class='wrong'>1 wrong meaning</span>, <span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>liquids</b> · GT trait: Sugary liquids in diet<br>Where the paper prints the key: defined in supplement S2, Table S3 (added 2026-11-30); before: a two-valued property column (header &#x27;liquids&#x27;)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1.0</code></td><td class='n'>38</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>yes</td><td>(Binary) | (1) Yes</td><td>wrong<br><small>Sugary liquids</small></td></tr>
+<tr><td><code>0.0</code></td><td class='n'>23</td><td class='left'>0.0<br><small>left as the code</small></td><td>no</td><td>Sugary liquids | Categorical | (0) No</td><td>wrong<br><small>Sugary liquids</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(Binary) | (1) Yes”)</summary><div class='ctx'>…y | 
+  |   |   | (1) Polygyny | 
+  | Diurnality | Categorical | (1) Non-strictly diurnal (NSD) | 
+  |   |  (Binary) | (2) Strictly diurnal (SD) | SD
+  | Foraging strategy | Categorical | (1) Individual | for.str
+  |  |   | (2) Group | 
+  |   |   | (3) Collective | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (<mark>Binary) | (1) Yes</mark> | 
+  | Seeds | Categorical | (0) No | see.die
+  |   |  (Binary) | (1) Yes | 
+  | Sugary liquids | Categorical | (0) No | liq.die
+  |   |  (Binary) | (1) Yes | 
+  | Degree of 
+worker polymorphism | Categorical | (1) Low | poly
+  |   |   | (2) Medium | 
+  |   |   | (3) High | 
+Colonization | Colony foundation type | Categorical…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t11c14 — 61 rows missed (<span class='wrong'>3 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>pol</b> · GT trait: Degree of worker polymorphism<br>Where the paper prints the key: defined in supplement S2, Table S3 (added 2026-11-30); before: numbers never mapped to the polymorphism degrees</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1.0</code></td><td class='n'>38</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>low</td><td>Degree of worker polymorphism | Categorical | (1) Low</td><td>wrong<br><small>fire occurred 0 to 4 years ago</small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>13</td><td class='wrong'>fire occurred 15 to 41 years ago<br><small>wrong meaning</small></td><td>high</td><td>(3) High</td><td>wrong<br><small>fire occurred 15 to 41 years ago</small></td></tr>
+<tr><td><code>2.0</code></td><td class='n'>10</td><td class='wrong'>fire occurred 7 to 12 years ago<br><small>wrong meaning</small></td><td>medium</td><td>(2) Medium</td><td>wrong<br><small>fire occurred 7 to 12 years ago</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “Degree of worker polymorphism | Categorical | (1) Low”)</summary><div class='ctx'>…r.str
+  |  |   | (2) Group | 
+  |   |   | (3) Collective | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (Binary) | (1) Yes | 
+  | Seeds | Categorical | (0) No | see.die
+  |   |  (Binary) | (1) Yes | 
+  | Sugary liquids | Categorical | (0) No | liq.die
+  |   |  (Binary) | (1) Yes | 
+  | <mark>Degree of 
+worker polymorphism | Categorical | (1) Low</mark> | poly
+  |   |   | (2) Medium | 
+  |   |   | (3) High | 
+Colonization | Colony foundation type | Categorical | (0) Dependent colony foundation (DCF) | col.fou
+  |   |   | (0.5) Both dependent and independent CF | 
+  |   |   | (1) Independent colony foundation (ICF) | 
+\* Arnan X, Cerdá X, Retana (2012) Distinctive life traits and distribution along environmental gradients of dominant and subordinate Mediterranean ant species. Oecologia 170: 489–500. Electronic Supplementary Material: Table S1, https://doi.…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t11c9 — 61 rows missed (<span class='left'>1 left as the code</span>, <span class='wrong'>1 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>seeds</b> · GT trait: Seeds in diet<br>Where the paper prints the key: defined in supplement S2, Table S3 (added 2026-11-30); before: a two-valued property column (header &#x27;seeds&#x27;)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>0.0</code></td><td class='n'>45</td><td class='left'>0.0<br><small>left as the code</small></td><td>no</td><td>Seeds | Categorical | (0) No</td><td>right<br><small>No</small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>16</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>yes</td><td>(Binary) | (1) Yes</td><td>right<br><small>Yes</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “Seeds | Categorical | (0) No”)</summary><div class='ctx'>…(1) Polygyny | 
+  | Diurnality | Categorical | (1) Non-strictly diurnal (NSD) | 
+  |   |  (Binary) | (2) Strictly diurnal (SD) | SD
+  | Foraging strategy | Categorical | (1) Individual | for.str
+  |  |   | (2) Group | 
+  |   |   | (3) Collective | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (Binary) | (1) Yes | 
+  | <mark>Seeds | Categorical | (0) No</mark> | see.die
+  |   |  (Binary) | (1) Yes | 
+  | Sugary liquids | Categorical | (0) No | liq.die
+  |   |  (Binary) | (1) Yes | 
+  | Degree of 
+worker polymorphism | Categorical | (1) Low | poly
+  |   |   | (2) Medium | 
+  |   |   | (3) High | 
+Colonization | Colony foundation type | Categorical | (0) Dependent colony foundation (DCF) | col.fou
+ …</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t11c8 — 60 rows missed (<span class='wrong'>3 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>rec</b> · GT trait: Foraging strategy<br>Where the paper prints the key: defined in supplement S2, Table S3 (added 2026-11-30); before: the categories are in a supplement table the paper does not print; numbers never mapped</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2.0</code></td><td class='n'>28</td><td class='wrong'>fire occurred 7 to 12 years ago<br><small>wrong meaning</small></td><td>group</td><td>(2) Group</td><td>wrong<br><small>fire occurred 7 to 12 years ago</small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>18</td><td class='wrong'>fire occurred 15 to 41 years ago<br><small>wrong meaning</small></td><td>collective</td><td>(3) Collective</td><td>wrong<br><small>fire occurred 15 to 41 years ago</small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>14</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>individual</td><td>Foraging strategy | Categorical | (1) Individual</td><td>wrong<br><small>fire occurred 0 to 4 years ago</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(2) Group”)</summary><div class='ctx'>…  |   | (1) Polydomy | 
+  | Number of queens | Categorical | (0) Monogyny | num.que
+  |   |   | (0.5) Both monogyny and polygyny | 
+  |   |   | (1) Polygyny | 
+  | Diurnality | Categorical | (1) Non-strictly diurnal (NSD) | 
+  |   |  (Binary) | (2) Strictly diurnal (SD) | SD
+  | Foraging strategy | Categorical | (1) Individual | for.str
+  |  |   | (<mark>2) Group</mark> | 
+  |   |   | (3) Collective | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (Binary) | (1) Yes | 
+  | Seeds | Categorical | (0) No | see.die
+  |   |  (Binary) | (1) Yes | 
+  | Sugary liquids | Categorical | (0) No | liq.die
+  |   |  (Binary) | (1) Yes | 
+  | Degree of 
+worker polymorphism | Categorical | (1)…</div></details>
+</div>
+<div class='card' id='Tonelli2021'><h3>Tonelli2021 t7c11 — 58 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Zigum (1: underdeveloped; 2: developed 3: epizygum)</b> · GT trait: Zigum<br>Where the paper prints the key: the legend is printed in the column&#x27;s own header cell and in the methods</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2</code></td><td class='n'>41</td><td class='left'>2<br><small>left as the code</small></td><td>developed</td><td>2: developed | 2) developed</td><td>right<br><small>developed</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>17</td><td class='left'>1<br><small>left as the code</small></td><td>underdeveloped</td><td>1: underdeveloped | 1) underdeveloped</td><td>right<br><small>underdeveloped</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “2: developed”)</summary><div class='ctx'>…his trait of great interest, at least from a heuristic standpoint. Indeed, Holter and Scholtz (2011), demonstrated a strong reduction in the conjunctive in pellet feeders compared to wet-dung feeders (Figure S1).
+## 3) The percentage of filtering/masticator area of mandibular molars
+We differentiate the area of the mandibular molar area into filtering and masticator areas based on the degree of sclerotization and the directionality of transverse ridges. Although Holter (2000) and Holter et al. (2002) assert that molars of dung beetle do not achieve any grinding, Verdú and Galante, (2004) found a strongly developed masticator area in the mandibular molars of hard-feeding dung beetles (Figure S1).
+## 4) Zygum
+The zygum is the central apical part of epipharynx, and it is formed by setae, which were categorized depending on their adaptation toward a hard-feeding diet: 1) underdeveloped, <mark>2) developed</mark> and 3) strong prolongation of spatula-shaped epizygum (Verdú and Galante, 2004) (Figure S1).
+1 The morphology of mouth parts is an important trait that can divide dung beetles into different trophic niches by enabling them to feed or preventing them from feeding on particular trophic resources. Some studies show that variations in the morphology of denticles of mandibles, molar areas, paraglossae, setae of zygum, setae of acropariae and zygum, may differentiate between “softdiet consumers” and “hard-diet consumers” (for more details on mouthpart morphology, its ecological significance and dung beetle feeding behavior see: Madle, 1934, Halffter, 1961; Halffter and Matthews, 1966; Bürgis, 1982a, 1982b, 1984a, 1984b; Verdú and Galante, 2004; Dellacasa et al., 2010; Miller, 1961; Hata and Edm…</div></details>
+</div>
+<div class='card'><h3>Tonelli2021 t7c13 — 58 rows missed (<span class='left'>6 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Nesting patterns (see supplementary material S1 for details)</b> · GT trait: Nesting Patterns<br>Where the paper prints the key: a numbered list in the supplement; items 10 and 11 after a page break (boundary queue)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>11</code></td><td class='n'>33</td><td class='left'>11<br><small>left as the code</small></td><td>No-nest building</td><td>11. No-nest building</td><td>right<br><small>No-nest building: eggs are laid within dung pat without brood ball construction</small></td></tr>
+<tr><td><code>7</code></td><td class='n'>13</td><td class='left'>7<br><small>left as the code</small></td><td>Paracoprid 3</td><td>7. Paracoprid 3</td><td>right<br><small>Paracoprid 3: small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass</small></td></tr>
+<tr><td><code>8</code></td><td class='n'>5</td><td class='left'>8<br><small>left as the code</small></td><td>Paracoprid 4</td><td>8. Paracoprid 4</td><td>right<br><small>Paracoprid 4: small body size species burying dung slowly and at shallow depth (≤ 10 cm) without well-developed brood mass</small></td></tr>
+<tr><td><code>5</code></td><td class='n'>5</td><td class='left'>5<br><small>left as the code</small></td><td>Paracoprid 1</td><td>5. Paracoprid 1</td><td>right<br><small>Paracoprid 1: large body size species burying dung rapidly and at great depth (≥ 50 cm)</small></td></tr>
+<tr><td><code>10</code></td><td class='n'>1</td><td class='left'>10<br><small>left as the code</small></td><td>Cleptocoprid</td><td>10. Cleptocoprid</td><td>right<br><small>Cleptocoprid: use of brood masses/balls of other species</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>1</td><td class='left'>2<br><small>left as the code</small></td><td>Telecoprid 2</td><td>2. Telecoprid 2</td><td>right<br><small>Telecoprid 2: medium-little sized beetles which produce brood balls and show a high interaction with the excrement</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “11. No-nest building”)</summary><div class='ctx'>…rse, etc.) without dung molding (i.e., Bolbites, Chalcocopris, Trypocopris, etc.);
+5. Paracoprid 1: large body size species burying dung rapidly and at great depth (≥ 50 cm) (i.e., Copris, Bubas, etc.);
+6. Paracoprid 2: large body size species burying dung slowly and at great depth (≥ 50 cm) (i.e., Onitis, etc.);
+7. Paracoprid 3: small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass (i.e., Onthophagus);
+8. Paracoprid 4: small body size species burying dung slowly and at shallow depth (≤ 10 cm) without well-developed brood mass (i.e., Aphodius);
+9. Endocoprid 1: brood balls developed within dung pat (i.e., Eurysternus, Canthon, Oniticellus, etc.);
+&lt;!-- page 6 of 9 --&gt;
+Life 2021, 11, 873
+6 of 9
+10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu lato, Caccobius sensu lato, etc.);
+<mark>11. No-nest building</mark>: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.).
+Based on its daily activity pattern we categorized the species as either 1) diurnal or 2) crepuscular/nocturnal.
+Because of the strong seasonality of the dung beetle species, we identified the following phenological patterns based on species activity:
+## 6) Daily activity
+## 7) Phenology
+1. Autumn, winter and spring;
+2. Winter and spring;
+3. Spring;
+4. Winter, spring and summer;
+5. Spring and summer;
+6. Summer;
+7. Spring, summer and autumn;
+8. Summer and autumn;
+9. Summer, autumn and winter;
+10. Spring and autumn;
+11. Autumn;
+12. Autumn and winter;
+13. Winter;
+14. All year.
+## References
+1. Bai, M.; Li, S.; Lu, Y.; Yang, H.; Tong, Y.; Yang, X. Mandible evolution in the Scarabaeinae (Coleoptera: Scarabaeidae) and adaptations to coprophagous habits. Front. Zoöl. 2015, 12, 1…</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “2. Telecoprid 2”)</summary><div class='ctx'>…n species with the same nesting pattern, we differentiated the species based on nest depth into: 0) within excrement, 1) dungsoil interphase, 2) little depth and 3) great depth.
+## 4) Horizontal nest distance
+Based on the horizontal distance of the nest relative to the food source, we defined four categories: 0) within food source, 1) starting within food source but with a horizontal extension, 2) a short distance out from the food source and 3) a great distance out from the food source.
+## 5) Nesting patterns
+Following the classification of Doube (1990), with some modifications (Tonelli, 2021), we identified the following categories based on nesting behavior and beetle–resource interaction and spatial relationships:
+1. Telecoprid 1: large-sized beetles which produce brood balls and show a high interaction with the excrement (i.e., Scarabaeus, Kheper, Malagoniella, Megathopa etc.);
+<mark>2. Telecoprid 2</mark>: medium-little sized beetles which produce brood balls and show a high interaction with the excrement (i.e., Gymnopleurus, Sisyphus, Canthon etc.);
+3. Telecoprid 3: species not producing brood balls but relocating small-sized dung (rabbit, goat, llama, mara, etc.) without dung molding (i.e., Eucraniina, Thorectes, Jekelius, etc.);
+4. Telecoprid 4: species not producing brood balls but relocating small pieces of big dung pats (cow, horse, etc.) without dung molding (i.e., Bolbites, Chalcocopris, Trypocopris, etc.);
+5. Paracoprid 1: large body size species burying dung rapidly and at great depth (≥ 50 cm) (i.e., Copris, Bubas, etc.);
+6. Paracoprid 2: large body size species burying dung slowly and at great depth (≥ 50 cm) (i.e., Onitis, etc.);
+7. Paracoprid 3: small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass (i.e., Onthophagus);
+8. …</div></details>
+</div>
+<div class='card'><h3>Tonelli2021 t7c14 — 58 rows missed (<span class='left'>4 left as the code</span>, <span class='wrong'>2 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>Nest type (see supplementary material S1 for details)</b> · GT trait: Nesting Type<br>Where the paper prints the key: a numbered list; &#x27;0. No-nester&#x27; is its own paragraph (boundary queue)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>0</code></td><td class='n'>34</td><td class='left'>0<br><small>left as the code</small></td><td>no-nester</td><td>0. No-nester</td><td>right<br><small>No-nester</small></td></tr>
+<tr><td><code>5</code></td><td class='n'>17</td><td class='left'>5<br><small>left as the code</small></td><td>nest composed of several isolated brood masses located underground in a compound nest</td><td>5. Nest composed of several isolated brood masses located underground in a compound nest</td><td>right<br><small>Nest composed of several isolated brood masses located underground in a compound nest</small></td></tr>
+<tr><td><code>3</code></td><td class='n'>4</td><td class='wrong'>small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass (i.e., Onthophagus)<br><small>wrong meaning</small></td><td>nest composed of a single brood mass located underground in a simple nest</td><td>3. Nest composed of a single brood mass located underground in a simple nest | Nest type 3 (Nest composed of a single brood mass located underground in a simple nest)</td><td>right<br><small>Nest composed of a single brood mass located underground in a simple nest</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>1</td><td class='wrong'>brood balls developed within dung pat (i.e., Eurysternus, Canthon, Oniticellus, etc.)<br><small>wrong meaning</small></td><td>nest composed of a single brood mass located within the excrement</td><td>1. Nest composed of a single brood mass located within the excrement</td><td>right<br><small>Nest composed of a single brood mass located within the excrement</small></td></tr>
+<tr><td><code>9</code></td><td class='n'>1</td><td class='left'>9<br><small>left as the code</small></td><td>nest composed of several brood balls per chamber located underground in a simple nest</td><td>9. Nest composed of several brood balls per chamber located underground in a simple nest</td><td>right<br><small>Nest composed of several brood balls per chamber located underground in a simple nest</small></td></tr>
+<tr><td><code>7</code></td><td class='n'>1</td><td class='left'>7<br><small>left as the code</small></td><td>nest composed of a single brood ball located underground in a simple nest</td><td>7. Nest composed of a single brood ball located underground in a simple nest | Nest type 7 (Nest composed of a single brood ball located underground in a simple nest)</td><td>right<br><small>Nest composed of a single brood ball located underground in a simple nest</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “0. No-nester”)</summary><div class='ctx'>…Arthropod carrion
+Live | Fresh resource | Invertebrates | Arthropod predation
+## 2) Nest type
+Due to the high variability of nests (Chapman, 1869, 1870; Halffter and Matthews, 1966; Halffter and Edmonds, 1982; Bornemissza, 1969, 1971; Borghesio and Palestrini, 2002; Brussaard, 1985, 1987; Kirk, 1983; Klemperer, 1978, 1979, 1980, 1981, 1982a. 1982b; Kühne, 1995, 1996; Lumaret, 1975, 1983; Palestrini and Barbero, 1994; Rojewski, 1983;
+&lt;!-- page 5 of 9 --&gt;
+Life 2021, 11, 873
+5 of 9
+Romero-Samper and Martín-Piera, 2007; Yoshida and Katakura, 1992; Zunino and Barbero, 1990; Goidanich and Malan, 1964), we differentiated the nester species based on the dung manipulation (masses or balls), nest location (within dung or underground) and nest complexity (simple or compound). The following categories were identified:
+<mark>0. No-nester</mark>
+1. Nest composed of a single brood mass located within the excrement;
+2. Nest composed of several brood masses located within the excrement;
+3. Nest composed of a single brood mass located underground in a simple nest;
+4. Nest composed of several brood masses located underground in a simple nest;
+5. Nest composed of several isolated brood masses located underground in a compound nest;
+6. Nest composed of several brood masses per chamber, located underground in a compound nest;
+7. Nest composed of a single brood ball located underground in a simple nest;
+8. Nest composed of several isolated brood balls located underground in a simple nest;
+9. Nest composed of several brood balls per chamber located underground in a simple nest;
+10. Nest composed of several isolated brood balls located underground in a compound nest;
+11. Nest composed of several brood balls per chamber located undergroun…</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “3. Nest composed of a single brood mass located underground in a simple nest”)</summary><div class='ctx'>… |  |  | 
+Hind tibiae length | X |  |  |  |  | 
+Abdomen length | X |  |  |  |  | 
+Wing load | X |  |  |  |  | 
+Mouthpart Morphology | Conjunctive/total mandible area ratio |  |  | X |  |  | 
+Percentage of filtering area of mandibular molars |  |  |  |  |  | X
+Zygum developed |  | X |  |  |  | 
+Zygum underdeveloped | X |  |  |  |  | 
+Ethological | Nest type 0 (non-nester) |  | X |  |  |  | 
+Nest type <mark>3 (Nest composed of a single brood mass located underground in a simple nest</mark>) | X |  |  |  |  | 
+Nest type 7 (Nest composed of a single brood ball located underground in a simple nest) | X |  |  |  |  | 
+Nest depth 0 (within excrement) |  | X |  |  |  | 
+Horizontal nest distance 0 (within food source) |  | X |  |  |  | 
+Horizontal nest distance 1 (starting within food source but with a horizontal extension) | X |  |  |  |  | 
+Horizontal nest distance 3 (a great distance out from the food source) | X |  |  |  |  | 
+Nesting patterns 2 (Telecoprid medium-little sized) | X |  |  |  |  | 
+Nesting patter…</div></details>
+</div>
+<div class='card'><h3>Tonelli2021 t7c15 — 58 rows missed (<span class='left'>4 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth)</b> · GT trait: Nest Depth<br>Where the paper prints the key: the legend is printed in the column&#x27;s own header cell and in the methods</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>0</code></td><td class='n'>33</td><td class='left'>0<br><small>left as the code</small></td><td>within excrement</td><td>0=within excrement | 0) within excrement | Nest depth 0 (within excrement)</td><td>right<br><small>within excrement</small></td></tr>
+<tr><td><code>3</code></td><td class='n'>12</td><td class='left'>3<br><small>left as the code</small></td><td>great depth</td><td>3=great depth | 3) great depth</td><td>right<br><small>great depth</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>8</td><td class='left'>2<br><small>left as the code</small></td><td>little depth</td><td>2=little depth | 2) little depth</td><td>right<br><small>little depth</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>5</td><td class='left'>1<br><small>left as the code</small></td><td>dung soil interphase</td><td>1=dung soil interphase | 1) dungsoil interphase</td><td>right<br><small>dung soil interphase</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “0=within excrement”)</summary><div class='ctx'>…thpart Morphology | Conjunctive/total mandible area ratio |  |  | X |  |  | 
+Percentage of filtering area of mandibular molars |  |  |  |  |  | X
+Zygum developed |  | X |  |  |  | 
+Zygum underdeveloped | X |  |  |  |  | 
+Ethological | Nest type 0 (non-nester) |  | X |  |  |  | 
+Nest type 3 (Nest composed of a single brood mass located underground in a simple nest) | X |  |  |  |  | 
+Nest type 7 (Nest composed of a single brood ball located underground in a simple nest) | X |  |  |  |  | 
+Nest depth <mark>0 (within excrement</mark>) |  | X |  |  |  | 
+Horizontal nest distance 0 (within food source) |  | X |  |  |  | 
+Horizontal nest distance 1 (starting within food source but with a horizontal extension) | X |  |  |  |  | 
+Horizontal nest distance 3 (a great distance out from the food source) | X |  |  |  |  | 
+Nesting patterns 2 (Telecoprid medium-little sized) | X |  |  |  |  | 
+Nesting patterns 5 (Paracoprid with large body size) | X |  |  |  |  | 
+Nesting patterns 8 (Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass) | X | …</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “3=great depth”)</summary><div class='ctx'>…od masses located underground in a simple nest;
+5. Nest composed of several isolated brood masses located underground in a compound nest;
+6. Nest composed of several brood masses per chamber, located underground in a compound nest;
+7. Nest composed of a single brood ball located underground in a simple nest;
+8. Nest composed of several isolated brood balls located underground in a simple nest;
+9. Nest composed of several brood balls per chamber located underground in a simple nest;
+10. Nest composed of several isolated brood balls located underground in a compound nest;
+11. Nest composed of several brood balls per chamber located underground in a compound nest.
+## 3) Nest depth
+Due to the great variability in nest depth even in species with the same nesting pattern, we differentiated the species based on nest depth into: 0) within excrement, 1) dungsoil interphase, 2) little depth and <mark>3) great depth</mark>.
+## 4) Horizontal nest distance
+Based on the horizontal distance of the nest relative to the food source, we defined four categories: 0) within food source, 1) starting within food source but with a horizontal extension, 2) a short distance out from the food source and 3) a great distance out from the food source.
+## 5) Nesting patterns
+Following the classification of Doube (1990), with some modifications (Tonelli, 2021), we identified the following categories based on nesting behavior and beetle–resource interaction and spatial relationships:
+1. Telecoprid 1: large-sized beetles which produce brood balls and show a high interaction with the excrement (i.e., Scarabaeus, Kheper, Malagoniella, Megathopa etc.);
+2. Telecoprid 2: medium-little sized beetles which produce brood balls and show a high interaction with the excrement (i.e., Gymnopleurus, Sisyphus, Canthon etc.);
+3. Telecopri…</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “1=dung soil interphase”)</summary><div class='ctx'>…omplementary: Tonelli2021_S2.xlsx.md ===== --&gt;
+&lt;!-- page 1 of 1 --&gt;
+see supplementary material S1 for further details about each trait | Biomass (fw, mg) | Sphericity | Head area/Area total | Hind tibiae lenght (mm) | Metamesosternal area (mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt;**)** | Abdomen lenght (mm) | Wing load (mg/mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt;**)** | Number of teeth in the mandibles profile | Area conjunctive/total mandible area (mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2)&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt; | % Filtering molar area | Zigum (1: underdeveloped; 2: developed 3: epizygum) | Trophic diversity | Nesting patterns (see supplementary material S1 for details) | Nest type (see supplementary material S1 for details) | Nest depth (0=within excrement; <mark>1=dung soil interphase</mark>; 2=little depth; 3=great depth) | Horizontal nest distance (0=within trophic source; 1=starting within food source but with a horizontal extension; 2=short distance; 3=great distance) | Daily activity (1: diurnal; 2: crepuscolar/nocturnal) | Phenology
+Acanthobodilus immundus | 16.429901179519174 | 0.5847975473728657 | 0.10294628056305379 | 1.0385007382487188 | 0.5127299715820872 | 1.589439567086743 | 1.409626457854161 | 0 | 0.11906833269978617 | 0.8062590549505854 | 2 | 38.1 | 11 | 0 | 0 | 0 | 1 | 7
+Acrossus luridus | 39.169999999999995 | 0.5805555902910108 | 0.11291730729196936 | 1.7948576515123453 | 0.7968615573036318 | 2.4397016812689336 | 0.8190231736825518 | 0 | 0.0982404…</div></details>
+</div>
+<div class='card'><h3>Tonelli2021 t7c17 — 58 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Daily activity (1: diurnal; 2: crepuscolar/nocturnal)</b> · GT trait: Daily Activity<br>Where the paper prints the key: the legend is printed in the column&#x27;s own header cell and in the methods</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1</code></td><td class='n'>49</td><td class='left'>1<br><small>left as the code</small></td><td>diurnal</td><td>1: diurnal | 1) diurnal</td><td>right<br><small>diurnal</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>9</td><td class='left'>2<br><small>left as the code</small></td><td>crepuscular/nocturnal</td><td>2: crepuscolar/nocturnal | 2) crepuscular/nocturnal</td><td>right<br><small>crepuscolar/nocturnal</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “1: diurnal”)</summary><div class='ctx'>… Paracoprid 2: large body size species burying dung slowly and at great depth (≥ 50 cm) (i.e., Onitis, etc.);
+7. Paracoprid 3: small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass (i.e., Onthophagus);
+8. Paracoprid 4: small body size species burying dung slowly and at shallow depth (≤ 10 cm) without well-developed brood mass (i.e., Aphodius);
+9. Endocoprid 1: brood balls developed within dung pat (i.e., Eurysternus, Canthon, Oniticellus, etc.);
+&lt;!-- page 6 of 9 --&gt;
+Life 2021, 11, 873
+6 of 9
+10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu lato, Caccobius sensu lato, etc.);
+11. No-nest building: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.).
+Based on its daily activity pattern we categorized the species as either <mark>1) diurnal</mark> or 2) crepuscular/nocturnal.
+Because of the strong seasonality of the dung beetle species, we identified the following phenological patterns based on species activity:
+## 6) Daily activity
+## 7) Phenology
+1. Autumn, winter and spring;
+2. Winter and spring;
+3. Spring;
+4. Winter, spring and summer;
+5. Spring and summer;
+6. Summer;
+7. Spring, summer and autumn;
+8. Summer and autumn;
+9. Summer, autumn and winter;
+10. Spring and autumn;
+11. Autumn;
+12. Autumn and winter;
+13. Winter;
+14. All year.
+## References
+1. Bai, M.; Li, S.; Lu, Y.; Yang, H.; Tong, Y.; Yang, X. Mandible evolution in the Scarabaeinae (Coleoptera: Scarabaeidae) and adaptations to coprophagous habits. Front. Zoöl. 2015, 12, 1–10, doi:10.1186/s12983-015-0123-z.
+2. Barbero, E.; Palestrini, C.; Rolando, A. Dung Beetle Conservation: Effects of Habitat and Resource Selection (Coleoptera: Scarabaeoidea). J. Insect Conserv.…</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “2: crepuscolar/nocturnal”)</summary><div class='ctx'>…ght (mm) | Metamesosternal area (mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt;**)** | Abdomen lenght (mm) | Wing load (mg/mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt;**)** | Number of teeth in the mandibles profile | Area conjunctive/total mandible area (mm&amp;lt;strong&amp;gt;&amp;lt;sup&amp;gt;2)&amp;lt;/sup&amp;gt;&amp;lt;/strong&amp;gt; | % Filtering molar area | Zigum (1: underdeveloped; 2: developed 3: epizygum) | Trophic diversity | Nesting patterns (see supplementary material S1 for details) | Nest type (see supplementary material S1 for details) | Nest depth (0=within excrement; 1=dung soil interphase; 2=little depth; 3=great depth) | Horizontal nest distance (0=within trophic source; 1=starting within food source but with a horizontal extension; 2=short distance; 3=great distance) | Daily activity (1: diurnal; <mark>2: crepuscolar/nocturnal</mark>) | Phenology
+Acanthobodilus immundus | 16.429901179519174 | 0.5847975473728657 | 0.10294628056305379 | 1.0385007382487188 | 0.5127299715820872 | 1.589439567086743 | 1.409626457854161 | 0 | 0.11906833269978617 | 0.8062590549505854 | 2 | 38.1 | 11 | 0 | 0 | 0 | 1 | 7
+Acrossus luridus | 39.169999999999995 | 0.5805555902910108 | 0.11291730729196936 | 1.7948576515123453 | 0.7968615573036318 | 2.4397016812689336 | 0.8190231736825518 | 0 | 0.09824049028294793 | 0.8854881343332206 | 1 | 61.9 | 11 | 0 | 1 | 0 | 1 | 2
+Acrossus rufipes | 149.25688241251746 | 0.6158750762510501 | 0.09996492095790012 | 2.134…</div></details>
+</div>
+<div class='card'><h3>Tonelli2021 t7c18 — 58 rows missed (<span class='left'>5 left as the code</span>, <span class='wrong'>3 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>Phenology</b> · GT trait: Phenology<br>Where the paper prints the key: a numbered list; its name only in a separate heading (boundary queue)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>5</code></td><td class='n'>20</td><td class='left'>5<br><small>left as the code</small></td><td>spring and summer</td><td>5. Spring and summer</td><td>right<br><small>Spring and summer</small></td></tr>
+<tr><td><code>7</code></td><td class='n'>12</td><td class='left'>7<br><small>left as the code</small></td><td>spring, summer and autumn</td><td>7. Spring, summer and autumn</td><td>right<br><small>Spring, summer and autumn</small></td></tr>
+<tr><td><code>1</code></td><td class='n'>9</td><td class='wrong'>brood balls developed within dung pat (i.e., Eurysternus, Canthon, Oniticellus, etc.)<br><small>wrong meaning</small></td><td>autumn, winter and spring</td><td>1. Autumn, winter and spring | Phenology 1 (Autumn, winter and spring)</td><td>right<br><small>Autumn, winter and spring</small></td></tr>
+<tr><td><code>8</code></td><td class='n'>5</td><td class='left'>8<br><small>left as the code</small></td><td>summer and autumn</td><td>8. Summer and autumn | Phenology 8 (Summer and autumn)</td><td>right<br><small>Summer and autumn</small></td></tr>
+<tr><td><code>11</code></td><td class='n'>5</td><td class='left'>11<br><small>left as the code</small></td><td>autumn</td><td>11. Autumn;</td><td>right<br><small>Autumn</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>3</td><td class='wrong'>large body size species burying dung slowly and at great depth (≥ 50 cm) (i.e., Onitis, etc.)<br><small>wrong meaning</small></td><td>winter and spring</td><td>2. Winter and spring</td><td>right<br><small>Winter and spring</small></td></tr>
+<tr><td><code>14</code></td><td class='n'>2</td><td class='left'>14<br><small>left as the code</small></td><td>all year</td><td>14. All year | Phenology 14 (All year)</td><td>right<br><small>All year</small></td></tr>
+<tr><td><code>3</code></td><td class='n'>2</td><td class='wrong'>small body size species burying dung slowly and at shallow depth (≤ 30 cm) with well-developed brood mass (i.e., Onthophagus)<br><small>wrong meaning</small></td><td>spring</td><td>3. Spring;</td><td>right<br><small>Spring</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “5. Spring and summer”)</summary><div class='ctx'>…ly and at shallow depth (≤ 10 cm) without well-developed brood mass (i.e., Aphodius);
+9. Endocoprid 1: brood balls developed within dung pat (i.e., Eurysternus, Canthon, Oniticellus, etc.);
+&lt;!-- page 6 of 9 --&gt;
+Life 2021, 11, 873
+6 of 9
+10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu lato, Caccobius sensu lato, etc.);
+11. No-nest building: eggs are laid within dung pat without brood ball construction (i.e., Aphodius, Trichillum, Pedaridium, etc.).
+Based on its daily activity pattern we categorized the species as either 1) diurnal or 2) crepuscular/nocturnal.
+Because of the strong seasonality of the dung beetle species, we identified the following phenological patterns based on species activity:
+## 6) Daily activity
+## 7) Phenology
+1. Autumn, winter and spring;
+2. Winter and spring;
+3. Spring;
+4. Winter, spring and summer;
+<mark>5. Spring and summer</mark>;
+6. Summer;
+7. Spring, summer and autumn;
+8. Summer and autumn;
+9. Summer, autumn and winter;
+10. Spring and autumn;
+11. Autumn;
+12. Autumn and winter;
+13. Winter;
+14. All year.
+## References
+1. Bai, M.; Li, S.; Lu, Y.; Yang, H.; Tong, Y.; Yang, X. Mandible evolution in the Scarabaeinae (Coleoptera: Scarabaeidae) and adaptations to coprophagous habits. Front. Zoöl. 2015, 12, 1–10, doi:10.1186/s12983-015-0123-z.
+2. Barbero, E.; Palestrini, C.; Rolando, A. Dung Beetle Conservation: Effects of Habitat and Resource Selection (Coleoptera: Scarabaeoidea). J. Insect Conserv. 1999, 3, 75–84, doi:10.1023/a:1009609826831.
+3. Barnes, A.D.; Emberson, R.M.; Krell, F.-T.; Didham, R.K. The Role of Species Traits in Mediating Functional Recovery during Matrix Restoration. PLOS ONE 2014, 9, e115385, doi:10.1371/journal.pone.0115385.
+4. Borghesio, L., Palestrini, C., 2002. Reproductive behavior and la…</div></details>
+<details><summary>The paper's text: <code>Tonelli2021_full.md</code> (around “1. Autumn, winter and spring”)</summary><div class='ctx'>… | 
+Horizontal nest distance 1 (starting within food source but with a horizontal extension) | X |  |  |  |  | 
+Horizontal nest distance 3 (a great distance out from the food source) | X |  |  |  |  | 
+Nesting patterns 2 (Telecoprid medium-little sized) | X |  |  |  |  | 
+Nesting patterns 5 (Paracoprid with large body size) | X |  |  |  |  | 
+Nesting patterns 8 (Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass) | X |  |  |  |  | 
+Nesting patterns 11 (non-nester) |  | X |  |  |  | 
+Phenology <mark>1 (Autumn, winter and spring</mark>) |  | X |  |  |  | 
+Phenology 8 (Summer and autumn) | X |  |  |  |  | 
+Phenology 14 (All year) | X |  | X |  |  | 
+## 4. Discussion
+In the present study we investigated the attractiveness of horse and cow dung to dung beetles using a comprehensive range of functional diversity indices and functional traits. Our investigation showed the presence of dung beetle species with a trophic preference for horse or cow dung. We also found quantitative differences in some mouthpart traits (zygum, conjunctive and molar filtering area) between dung beetles attracted to horse dung and those attracted to cow dung. Furthermore, our results suggest that larger and nester beetles prefer cow dung, whereas smaller and non-nester beetles prefer hor…</div></details>
+</div>
+<div class='card' id='Normandin2017'><h3>Normandin2017 t8c4 — 44 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Pollen specificity</b> · GT trait: Lecty<br>Where the paper prints the key: the categories are named without codes</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>P</code></td><td class='n'>34</td><td class='left'>P<br><small>left as the code</small></td><td>polylectic</td><td>pollen specialization (oligolectic, polylectic)</td><td>right<br><small>pollen specialization (oligolectic, polylectic)</small></td></tr>
+<tr><td><code>O</code></td><td class='n'>10</td><td class='left'>O<br><small>left as the code</small></td><td>oligolectic</td><td>pollen specialization (oligolectic, polylectic)</td><td>right<br><small>pollen specialization (oligolectic, polylectic)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Normandin2017_full.md</code> (around “pollen specialization (oligolectic, polylectic)”)</summary><div class='ctx'>…mathrm { s o r } = \beta \mathrm { s i m } + \beta \mathrm { n e s } .$
+The Sørensen index (βsor) ranges from 0 (identical species assemblages) to 1 (different species assemblages). Using this approach with our dataset allowed testing (i) differences in the values of total dissimilarity (βsor) between Montreal and Quebec City, but also (ii) the relative contribution of species turnover (βsim) and nestedness-resultant dissimilarity (βnes) in each city.
+## Functional trait diversity partitioning among habitats
+We compiled ecological, life-history and morphological traits for all species recorded in this study. We chose six variables from a list of 30 variables of functional categorical traits, selected to include diverse attributes of wild bee ecology that are known to influence their functional role in an assemblage (Violle et al., 2007). The variables that concerned our species were: <mark>pollen specialization (oligolectic, polylectic</mark>), pollen transportation (accidental, leg and body, corbiculae, legs only, underside, crop), tongue length (short, medium, long), seasonal activity (spring, spring/summer), sociality (solitary, cleptoparasite, eusocial, communal), nesting behaviour (ground, cleptoparasite cavity below ground,
+Normandin et al. (2017), PeerJ, DOI [10.7717/peerj.3051](http://dx.doi.org/10.7717/peerj.3051)
+8/35
+&lt;!-- page 9 of 35 --&gt;
+PeerJ
+cavity above ground, social parasite, carder), and inter-tegular distance. The inter-tegular distance (ITD) values, a good proxy for body size (Cane, 1987) and bee foraging range (Greenleaf et al., 2007; Zurbuchen et al., 2010 and references therein), were measured on five female specimens of each species with a digital calliper $( \mathrm { p r e c i s i o n } = 0 . 0 1 \; \mathrm { m m } )$ . All of these trait attributes were allocated based on the primary literatur…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t11c7 — 41 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>diu</b> · GT trait: Diurnality<br>Where the paper prints the key: defined in supplement S2, Table S3 (added 2026-11-30); before: the text names &#x27;strictly diurnal&#x27;; &#x27;non-strictly diurnal&#x27; is never printed</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>NSD</code></td><td class='n'>41</td><td class='left'>NSD<br><small>left as the code</small></td><td>non-strictly diurnal</td><td>Diurnality | Categorical | (1) Non-strictly diurnal (NSD)</td><td>right<br><small>Non-strictly diurnal</small></td></tr>
+<tr><td><code>SD</code></td><td class='n'>19</td><td class='ok'>strictly diurnal<br><small>right</small></td><td>strictly diurnal</td><td>(2) Strictly diurnal (SD) | diurnality (strictly diurnal)</td><td>right<br><small>Strictly diurnal</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “Diurnality | Categorical | (1) Non-strictly diurnal (NSD)”)</summary><div class='ctx'>…  | Colony size | Quantitative | Mean colony size (50–20,000) | col.siz
+  | Number of nests | Categorical | (0) Monodomy | num.nes
+  |   |   | (0.5) Both monodomy and polydomy | 
+  |   |   | (1) Polydomy | 
+  | Number of queens | Categorical | (0) Monogyny | num.que
+  |   |   | (0.5) Both monogyny and polygyny | 
+  |   |   | (1) Polygyny | 
+  | <mark>Diurnality | Categorical | (1) Non-strictly diurnal (NSD</mark>) | 
+  |   |  (Binary) | (2) Strictly diurnal (SD) | SD
+  | Foraging strategy | Categorical | (1) Individual | for.str
+  |  |   | (2) Group | 
+  |   |   | (3) Collective | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (Binary) | (1) Yes | 
+  | Seeds | Categorical | (0) No | see.die
+  |   |  (Binary) | (1) Yes…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t12c4 — 37 rows missed (<span class='left'>1 left as the code</span>, <span class='wrong'>3 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>nest_site</b> · GT trait: Nesting site<br>Where the paper prints the key: defined in supplement S2, Table S4 (added 2026-11-30); before: the text lists nesting sites but never maps the numbers</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>0.0</code></td><td class='n'>25</td><td class='left'>0.0<br><small>left as the code</small></td><td>ground</td><td>(0) Ground</td><td>right<br><small>Ground</small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>9</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>wood</td><td>(1) Wood</td><td>right<br><small>Wood</small></td></tr>
+<tr><td><code>2.0</code></td><td class='n'>2</td><td class='wrong'>fire occurred 7 to 12 years ago<br><small>wrong meaning</small></td><td>snail shells</td><td>(2) Snail shells</td><td>right<br><small>Snail shells</small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>1</td><td class='wrong'>fire occurred 15 to 41 years ago<br><small>wrong meaning</small></td><td>hives</td><td>(3) Hives</td><td>right<br><small>Hives</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(0) Ground”)</summary><div class='ctx'>…0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0
+&lt;!-- page 7 of 9 --&gt;
+## ant.traits
+species | abbr | col.fou | col.siz | nes.num | que.num | dom | diu | rec | seeds | insects | liquids | net.sit | bod.siz | pol | reference | similar species | ref for similar species
+Amblyopone gaetulica | amb.gae | 1.0 | 18.0 | 0.0 | 1.0 | subordinate | NA | 1.0 | 0.0 | 1.0 | 0.<mark>0 | ground</mark> | 3.5 | 1.0 | not available | Amblyopone pallipes | Traniello 1978, Tinaut 1998
+Aphaenogaster cardenai | aph.car | 1.0 | 3000.0 | 0.0 | 0.0 | subordinate | NSD | 2.0 | 1.0 | 1.0 | 0.0 | ground | 6.7 | 1.0 | Arnan et al 2012, 2014 |  | 
+Aphaenogaster gibbosa | aph.gib | 1.0 | 650.0 | 0.0 | 0.0 | subordinate | SD | 2.0 | 1.0 | 1.0 | 0.0 | ground | 4.9 | 1.0 | Arnan et al 2012, 2014 |  | 
+Aphaenogaster iberica | aph.ibe | 0.0 | 520.0 | 0.0 | 0.0 | subordinate | SD | 2.0 | 1.0 | 1.0 | 0.0 | ground | 6.4 | 1.0 | Arnan et al…</div></details>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(1) Wood”)</summary><div class='ctx'>…rg/10.1007/s00442-012-2315-y
+Arnan X, Cerdá X, Retana (2014) Ant functional responses along environmental gradients. Journal of Animal Ecology 83: 1398–1408 . Data set available in the ‘digital CSIC’ repository: http://hdl.handle.net/10261/94809
+**Table S4. Description of the bee functional traits used in this study.** Traits can be grouped based on their relationship to fire: survival—likelihood of surviving the fire itself; persistence—ability to persist in burned habitats; and colonization—ability to colonize burned habitats. The superscript letters indicate the references for the traits.
+**Trait group** | **Functional trait** | **Data type** | **Trait states** | **Abbrev.**
+Survival | Nesting site&amp;lt;sup&amp;gt;a&amp;lt;/sup&amp;gt; | Categorical | (0) Ground | nes.sit
+ |  |  | (<mark>1) Wood</mark> | 
+ |  |  | (2) Snail shells | 
+ |  |  | (3) Hives | 
+Persistence | Body size&amp;lt;sup&amp;gt;b&amp;lt;/sup&amp;gt; | Categorical | (0) Very small | bod.siz
+ |  |  | (1) Small | 
+ |  |  | (2) Medium | 
+ |  |  | (3) Large | 
+ | Intertegular distance&amp;lt;sup&amp;gt;c&amp;lt;/sup&amp;gt; | Quantitative | Mean intertegular distance (mm) | int.dis
+ | Floral specialization&amp;lt;sup&amp;gt;a,d&amp;lt;/sup&amp;gt; | Categorical | (1) Polylectic | flo.spe
+ |  | (Binary) | (2) Oligolectic | 
+ | Tongue length&amp;lt;sup&amp;gt;a,e&amp;lt;/sup&amp;gt; | Cate…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t12c5 — 37 rows missed (<span class='left'>2 left as the code</span>, <span class='wrong'>2 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>body_size</b> · GT trait: Body size<br>Where the paper prints the key: defined in supplement S2, Table S4 (added 2026-11-30); before: &#x27;four categories&#x27; never listed with their numbers</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2.0</code></td><td class='n'>12</td><td class='left'>2.0<br><small>left as the code</small></td><td>medium</td><td>(2) Medium</td><td>right<br><small>Medium</small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>12</td><td class='wrong'>fire occurred 0 to 4 years ago<br><small>wrong meaning</small></td><td>small</td><td>(1) Small</td><td>right<br><small>Small</small></td></tr>
+<tr><td><code>0.0</code></td><td class='n'>10</td><td class='left'>0.0<br><small>left as the code</small></td><td>very small</td><td>(0) Very small</td><td>right<br><small>Very small</small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>3</td><td class='wrong'>fire occurred 15 to 41 years ago<br><small>wrong meaning</small></td><td>large</td><td>(3) Large</td><td>right<br><small>Large</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(2) Medium”)</summary><div class='ctx'>… | 
+  | Insects | Categorical | (0) No | ins.die
+  |   |  (Binary) | (1) Yes | 
+  | Seeds | Categorical | (0) No | see.die
+  |   |  (Binary) | (1) Yes | 
+  | Sugary liquids | Categorical | (0) No | liq.die
+  |   |  (Binary) | (1) Yes | 
+  | Degree of 
+worker polymorphism | Categorical | (1) Low | poly
+  |   |   | (<mark>2) Medium</mark> | 
+  |   |   | (3) High | 
+Colonization | Colony foundation type | Categorical | (0) Dependent colony foundation (DCF) | col.fou
+  |   |   | (0.5) Both dependent and independent CF | 
+  |   |   | (1) Independent colony foundation (ICF) | 
+\* Arnan X, Cerdá X, Retana (2012) Distinctive life traits and distribution along environmental gradients of dominant and subordinate Mediterranean ant species. Oecologia 170: 489–500. Electronic Supplementary Material: Table S1, https://doi.org/10.1007/s00442-012-2315-y
+Arnan X, Cerdá X, Retana (2014) Ant functional responses along environmenta…</div></details>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(1) Small”)</summary><div class='ctx'>…aits can be grouped based on their relationship to fire: survival—likelihood of surviving the fire itself; persistence—ability to persist in burned habitats; and colonization—ability to colonize burned habitats. The superscript letters indicate the references for the traits.
+**Trait group** | **Functional trait** | **Data type** | **Trait states** | **Abbrev.**
+Survival | Nesting site&amp;lt;sup&amp;gt;a&amp;lt;/sup&amp;gt; | Categorical | (0) Ground | nes.sit
+ |  |  | (1) Wood | 
+ |  |  | (2) Snail shells | 
+ |  |  | (3) Hives | 
+Persistence | Body size&amp;lt;sup&amp;gt;b&amp;lt;/sup&amp;gt; | Categorical | (0) Very small | bod.siz
+ |  |  | (<mark>1) Small</mark> | 
+ |  |  | (2) Medium | 
+ |  |  | (3) Large | 
+ | Intertegular distance&amp;lt;sup&amp;gt;c&amp;lt;/sup&amp;gt; | Quantitative | Mean intertegular distance (mm) | int.dis
+ | Floral specialization&amp;lt;sup&amp;gt;a,d&amp;lt;/sup&amp;gt; | Categorical | (1) Polylectic | flo.spe
+ |  | (Binary) | (2) Oligolectic | 
+ | Tongue length&amp;lt;sup&amp;gt;a,e&amp;lt;/sup&amp;gt; | Categorical | (1) Short | ton.len
+ |  | (Binary) | (2) Long | 
+Colonization | Lifestyle&amp;lt;sup&amp;gt;a,d&amp;lt;/sup&amp;gt; | Categorical | (0) Solitary | lif.for
+ |  |  | (0.5) Parasitic | 
+…</div></details>
+</div>
+<div class='card'><h3>Vidal2023 t12c6 — 37 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>tongue_length</b> · GT trait: Tongue length<br>Where the paper prints the key: defined in supplement S2, Table S4 (added 2026-11-30); before: numbers never mapped to short/long</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>2.0</code></td><td class='n'>23</td><td class='left'>2.0<br><small>left as the code</small></td><td>long</td><td>(2) Long</td><td>not stated<br><small>not stated</small></td></tr>
+<tr><td><code>1.0</code></td><td class='n'>14</td><td class='left'>1.0<br><small>left as the code</small></td><td>short</td><td>(1) Short</td><td>not stated<br><small>not stated</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Vidal2023_full.md</code> (around “(2) Long”)</summary><div class='ctx'>… |  |  | (3) Hives | 
+Persistence | Body size&amp;lt;sup&amp;gt;b&amp;lt;/sup&amp;gt; | Categorical | (0) Very small | bod.siz
+ |  |  | (1) Small | 
+ |  |  | (2) Medium | 
+ |  |  | (3) Large | 
+ | Intertegular distance&amp;lt;sup&amp;gt;c&amp;lt;/sup&amp;gt; | Quantitative | Mean intertegular distance (mm) | int.dis
+ | Floral specialization&amp;lt;sup&amp;gt;a,d&amp;lt;/sup&amp;gt; | Categorical | (1) Polylectic | flo.spe
+ |  | (Binary) | (2) Oligolectic | 
+ | Tongue length&amp;lt;sup&amp;gt;a,e&amp;lt;/sup&amp;gt; | Categorical | (1) Short | ton.len
+ |  | (Binary) | (<mark>2) Long</mark> | 
+Colonization | Lifestyle&amp;lt;sup&amp;gt;a,d&amp;lt;/sup&amp;gt; | Categorical | (0) Solitary | lif.for
+ |  |  | (0.5) Parasitic | 
+ |  |  | (1) Social | 
+aMichener Ch. D. (2000) The bees of the world. Johns Hopkins University Press.
+bMolina, C. and I. Bartomeus (2019) Guía de campo de las abejas de España. Tundra Ediciones.
+cKendall L. K. et al (2018) Pollinator size and its consequences: predictive allometry for pollinating insects. Ecology and Evolution, 9(4), 1702– 1714
+dAguado Martín L. O. (2015) Guía de campo de los polinizadores de España. Ediciones Mundi-Prensa.
+eCariveau D. P. et al (2016) The allometry of bee proboscis length and its uses in ecology. PLOS ONE 11(3): e0151482.
+…</div></details>
+</div>
+<div class='card' id='Graf2021'><h3>Graf2021 t8c3 — 35 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Feeding habit</b> · GT trait: Feeding habit<br>Where the paper prints the key: </div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>NA</code></td><td class='n'>35</td><td class='left'>NA<br><small>left as the code</small></td><td>not specified</td><td>(NA) not specified</td><td>right<br><small>not specified</small></td></tr>
+<tr><td><code>GE</code></td><td class='n'>195</td><td class='ok'>generalist<br><small>right</small></td><td>generalist</td><td>(GE) generalist</td><td>right<br><small>generalist</small></td></tr>
+<tr><td><code>S</code></td><td class='n'>59</td><td class='ok'>specialist<br><small>right</small></td><td>specialist</td><td>(S) specialist</td><td>right<br><small>specialist</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Graf2021_full.md</code> (around “(NA) not specified”)</summary><div class='ctx'>…0 | 0 | 0 | 0 | 2 | 2
+Megachile sp. 01 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 2
+Megachile sp. 02 | 0 | 3 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 1 | 7
+Online Resource 5. Bee species and their functional traits in the city of Curitiba, Southern Brazil. Behavior: (SO) solitary, (P\_E) primitively eussocial, (A\_E) highly eusocial, (CL) cleptoparasitic. Nidification: (G) ground, (A) above ground. Trophic specialization: (S) specialist, (GE) generalist. (<mark>NA) not specified</mark>.
+Bee species | Behavior | Nesting site | Feeding habit
+Andreninae |  |  | 
+Calliopsini |  |  | 
+Acamptopoeum prini (Holmberg, 1884) | SO | G | GE
+Callonychium (Callonychium) petuniae Cure &amp;amp; Wittmann, 1990 | SO | G | S
+Protandrenini |  |  | 
+Anthrenoides admirabilis Urban, 2005 | SO | G | S
+Anthrenoides alvarengai Urban, 2007 | SO | G | S
+Anthrenoides antonii Urba…</div></details>
+</div>
+<div class='card' id='Arnan2012'><h3>Arnan2012 t5c3 — 30 rows missed (<span class='left'>3 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Colony population</b> · GT trait: Colony population<br>Where the paper prints the key: </div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1</code></td><td class='n'>17</td><td class='left'>1<br><small>left as the code</small></td><td>hundreds</td><td>Colony population: 1, hundreds | 1, hundreds of workers</td><td>right<br><small>hundred of workers</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>10</td><td class='left'>2<br><small>left as the code</small></td><td>thousands</td><td>2, thousands; | 2, thousands of workers</td><td>right<br><small>thousands of workers</small></td></tr>
+<tr><td><code>3</code></td><td class='n'>3</td><td class='left'>3<br><small>left as the code</small></td><td>tens of thousands</td><td>3, tens of thousands</td><td>right<br><small>tens of thousands of workers</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Arnan2012_full.md</code> (around “Colony population: 1, hundreds”)</summary><div class='ctx'>…l features of ant species from the different groups (i.e. dominants and subordinates) were based on a tabulation of 14 life traits. The selection of traits was based on characteristics that are recognized as important in ant autoecology (Hölldobler and Wilson 1990; Lach et al. 2010), and considering the feasibility of achieving data. Information was obtained from personal data, from the literature (Cerdá and Retana 1997a, 2000; Cerdá et al. 1989, 1990, 1997, 1998a, b; Arnan et al. 2006) and from personal communications from different colleagues (Anna Alsina, Jordi Bosch, Soledad Carpintero, Valentı´n Cavia, Sebastià Cros, Xavier Espadaler and Alberto Tinaut). A discrete category was assigned for the following variables:
+1. Worker polymorphism: 1, monomorphism (e.g. Linepithema humile); 2, low polymorphism (e.g. Tapinoma nigerrimum); 3, high polymorphism (e.g. Camponotus cruentatus).
+2. <mark>Colony population: 1, hundreds</mark> of workers; 2, thousands of workers; 3, tens of thousands of workers.
+3. Number of queens per colony: 1, only one queen (monogyny); 2, more than one queen (polygyny).
+4. Number of nests per colony: 1, only one nest (monodomy); 2, more than one nest (polydomy).
+5. Brood cycle: 1, larvae within the nests from March to September (foraging activity season); 2, larvae within the nests during the whole year (also in winter).
+6. Diet (main food resource): 1, arthropod corpses (scavenger species); 2, nectar (nectar-eating species); 3, seeds (granivorous species); 4, honeydew (aphidtender species).
+7. Defence of resources: 1, none (only defence of the nest); 2, defence of food or territory (foraging area).
+8. Daily activity rhythm: 1, strictly diurnal; 2, diurnal in spring and continuous throughout the day or with a midday drop in summer; 3, continuous in spring and nocturnal in summer; 4, alwa…</div></details>
+</div>
+<div class='card' id='Taillefer2018'><h3>Taillefer2018 t15c10 — 25 rows missed (<span class='left'>3 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Opomyzidae (the head of table 11, which this table continues)</b> · GT trait: Specialization<br>Where the paper prints the key: page-split table (upstream)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>F</code></td><td class='n'>12</td><td class='left'>F<br><small>left as the code</small></td><td>facultative</td><td>F: facultative</td><td>right<br><small>facultative (occasionally found in wetlands for water or food)</small></td></tr>
+<tr><td><code>O</code></td><td class='n'>12</td><td class='left'>O<br><small>left as the code</small></td><td>obligate</td><td>O: obligate</td><td>right<br><small>obligate (specialist found exclusively in wetlands)</small></td></tr>
+<tr><td><code>A</code></td><td class='n'>1</td><td class='left'>A<br><small>left as the code</small></td><td>amphibious</td><td>A: amphibious</td><td>right<br><small>amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Taillefer2018_full.md</code> (around “F: facultative”)</summary><div class='ctx'>…ed on one genus/type of plant, animal or substrate, G
+Habitat pref: Habitat preference for oviposition – M: moist, L: lentic, T: terrestrial
+Type wetland: Restriction to a wetland habitat – R: restricted (found in only one wetland type), I: intermediate (found in two wetland types), B: broad (found in three wetland types)
+Freq occurrence: Frequency of occurrence – 1: only found in one site, 2: found in 2 to 6 sites, 3: found in 7 to 13 sites, 4: found in 14 to 16 sites.
+No specimens: Number of specimens collected – R: rare <mark>F: facultative</mark> (occasionally found in wetlands for water or food)
+Species | Feeding | Size | Spe/Gen | Habitat pref | Type wetland | Freq occurrence | No specimens | Voltinism | Overwin stage | Specializ
+Micropezidae
+Compsobata (Compsobata) sp. | SA | 7.33 | NA | M | R | 1 | R | NA | NA | A
+Rainieria antennaeipes (Say) | SA | 7.33 | G | M | R | 1 | R | NA | NA | A
+Lonchaeidae
+Lonchaea sp. | NA | 3.53 | NA | NA | I | 2 | R | NA | NA | NA
+Pallopteridae
+Temnosira subarcuata Johnson | SA…</div></details>
+</div>
+<div class='card'><h3>Taillefer2018 t8c9 — 24 rows missed (<span class='wrong'>1 wrong meaning</span>, <span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Overwin stage / Micropezidae (the head of table 7, which this table continues)</b> · GT trait: Overwintering stage<br>Where the paper prints the key: page-split table (upstream)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>L</code></td><td class='n'>11</td><td class='wrong'>lentic<br><small>wrong meaning</small></td><td>larvae</td><td>L: larvae</td><td>right<br><small>larvae</small></td></tr>
+<tr><td><code>P</code></td><td class='n'>8</td><td class='left'>P<br><small>left as the code</small></td><td>pupae</td><td>P: pupae</td><td>right<br><small>pupae</small></td></tr>
+<tr><td><code>A</code></td><td class='n'>5</td><td class='left'>A<br><small>left as the code</small></td><td>adults</td><td>A: adults</td><td>right<br><small>adult</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Taillefer2018_full.md</code> (around “L: larvae”)</summary><div class='ctx'>… Larval feeding habit – SA: saprophage, PR: predator, PA: parasite/parasitoid, PH : phytophage
+Size: mean of 2 specimens in mm (small (&lt;4 mm), medium (4-7 mm), large (&gt;7 mm))
+Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, animal or substrate, G
+Habitat pref: Habitat preference for oviposition – M: moist, L: lentic, T: terrestrial
+Type wetland: Restriction to a wetland habitat – R: restricted (found in only one wetland type), I: intermediate (found in two wetland types), B: broad (found in three wetland types)
+Freq occurrence: Frequency of occurrence – 1: only found in one site, 2: found in 2 to 6 sites, 3: found in 7 to 13 sites, 4: found in 14 to 16 sites.
+No specimens: Number of specimens collected – R: rare <mark>L: larvae</mark>, P: pupae, A: adults.
+Specializ: Specialization – O: obligate (specialist found exclusively in wetlands), A: amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system), F: facultative (occasionally found in wetlands for water or food)
+Species | Feeding | Size | Spe/Gen | Habitat pref | Type wetland | Freq occurrence | No specimens | Voltinism | Overwin stage | Specializ
+Micropezidae
+Compsobata (Compsobata) sp. | SA | 7.33 | NA | M | R | 1 | R | NA | NA | A
+Rainieria antennaeipes (Say) | SA | 7.33 | G | M | R | 1 | R | NA | NA | A
+Lonchaeidae
+Lonchae…</div></details>
+</div>
+<div class='card' id='Uemori2021'><h3>Uemori2021 t10c6 — 24 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Table S1. All functional traits and distribution index of each species in order taxonomic hierarchy. / Trophic level</b> · GT trait: Trophic level<br>Where the paper prints the key: the GT&#x27;s &#x27;hyper predator&#x27; is the paper&#x27;s &#x27;secondary predators&#x27;</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1.0</code></td><td class='n'>24</td><td class='left'>1.0<br><small>left as the code</small></td><td>herbivores</td><td>(1) herbivores</td><td>right<br><small>herbivores (pollinator bees)</small></td></tr>
+<tr><td><code>2.0</code></td><td class='n'>43</td><td class='ok'>primary predators (predators and parasitoids of herbivores)<br><small>right</small></td><td>primary predators</td><td>(2) primary predators</td><td>right<br><small>primary predators (predators and parasitoids of herbivores)</small></td></tr>
+<tr><td><code>3.0</code></td><td class='n'>40</td><td class='ok'>secondary predators (predators and parasitoids of predators)<br><small>right</small></td><td>secondary predators</td><td>(3) secondary predators</td><td>right<br><small>secondary predators (predators and parasitoids of predators)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Uemori2021_full.md</code> (around “(1) herbivores”)</summary><div class='ctx'>…ied Aculeata bees and wasps from the collected samples at the species level. Because our methodology was inappropriate for sampling Formicidae, they were excluded. Bee species identification followed Tadauchi and Murao (2014), and the identification of other species was mainly done by referring to Terayama and Suda (2016). The family groups followed Aguiar et al. (2013). Voucher specimens were deposited in the Entomological Laboratory, Kyusyu University, Fukuoka, Japan (ELKU collection).
+## 2.3 | Functional traits and distribution index
+We selected five functional traits that were expected to respond to elevational changes (body size, trophic level, feeding guild, flight duration, and elevational range) (Table S1). Body size was taken from the literature data of Tadauchi and Murao (2014) (for bees) and Terayama and Suda (2016) (for wasps). Trophic levels were defined at three levels: (<mark>1) herbivores</mark> (pollinator bees), (2) primary predators (predators and parasitoids of herbivores), and (3) secondary predators (predators and parasitoids of predators). Feeding guild was divided into four types that were classified according to the mechanism that adults use to feed their larvae: pollination, hunting, brood parasitism, and parasitoidism. The flight duration was calculated as the number of sampling times that the species was collected. The elevational range was calculated as the difference between the highest and lowest elevations at which the species was collected.
+We also considered species distribution bias in the study. Since southern species are warm-adapted species, they are expected to be abundant in the lowlands. Since northern species are cool-adapted species, they are expected to be abundant in the highlands. We expected SD to increase when the elevational distributions of th…</div></details>
+</div>
+<div class='card' id='Teder2020'><h3>Teder2020 t6c7 — 20 rows missed (<span class='wrong'>1 wrong meaning</span>)</h3>
+<div class='meta'>Header: <b>Host type</b> · GT trait: Host type<br>Where the paper prints the key: </div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>L</code></td><td class='n'>20</td><td class='wrong'>larva<br><small>wrong meaning</small></td><td>lichens</td><td>L = lichens</td><td>right<br><small>lichens</small></td></tr>
+<tr><td><code>F</code></td><td class='n'>300</td><td class='ok'>forbs<br><small>right</small></td><td>forbs</td><td>F = forbs</td><td>right<br><small>forbs</small></td></tr>
+<tr><td><code>W</code></td><td class='n'>220</td><td class='ok'>woody plants<br><small>right</small></td><td>woody plants</td><td>W = woody plants</td><td>right<br><small>woody plants</small></td></tr>
+<tr><td><code>WH</code></td><td class='n'>94</td><td class='ok'>woody + herbaceous plants<br><small>right</small></td><td>woody + herbaceous plants</td><td>WH = woody + herbaceous plants</td><td>right<br><small>woody + herbaceous plants</small></td></tr>
+<tr><td><code>G</code></td><td class='n'>57</td><td class='ok'>grasses<br><small>right</small></td><td>grasses</td><td>G = grasses</td><td>right<br><small>grasses</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Teder2020_full.md</code> (around “L = lichens”)</summary><div class='ctx'>…aeus, 1761) | 37.5 | L | F | P | U
+Noctuoidea | Noctuidae | Noctuinae | Protolampra McDunnough, 1929 | sobrina (Duponchel, 1843) | 33.8 | L | WH | P | U
+Noctuoidea | Noctuidae | Noctuinae | Naenia Stephens, 1827 | typica (Linnaeus, 1758) | 39.8 | L | WH | P | U
+&lt;!-- page 2 of 2 --&gt;
+## legend
+Data used in OIK-07119. Abbreviations: size = adult wing span; overwintering stage: E = egg, L = larva, P = pupa, A = adult, AP = adult within pupal case (classified as adult overwinterers in the analysis); host type: W = woody plants (species feeding exclusively on coniferous trees are indicated by W(c)), F = forbs, G = grasses (endophagous grass-feeders are indicated by G(i)), WH = woody + herbaceous plants, <mark>L = lichens</mark>; larval diet breadth: M = monophagous, O = oligophagous, P = polyphagous; voltinism: U = univoltine, M = multivoltine.</div></details>
+</div>
+<div class='card'><h3>Arnan2012 t5c2 — 15 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Polymorphism</b> · GT trait: Polymorphism<br>Where the paper prints the key: several numeric legends in one paragraph and in a numbered list</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>1</code></td><td class='n'>15</td><td class='left'>1<br><small>left as the code</small></td><td>monomorphism</td><td>1, monomorphism</td><td>right<br><small>monomorphism (e.g. Linepithema humile)</small></td></tr>
+<tr><td><code>3</code></td><td class='n'>9</td><td class='ok'>high polymorphism<br><small>right</small></td><td>high polymorphism</td><td>3, high polymorphism</td><td>right<br><small>high polymorphism (e.g. Camponotus cruentatus)</small></td></tr>
+<tr><td><code>2</code></td><td class='n'>6</td><td class='ok'>low polymorphism<br><small>right</small></td><td>low polymorphism</td><td>2, low polymorphism</td><td>right<br><small>low polymorphism (e.g. Tapinoma nigerrimum)</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Arnan2012_full.md</code> (around “1, monomorphism”)</summary><div class='ctx'>…were always classified as either dominant or subordinate regardless of site.
+## Life traits of species
+Descriptions of ecological and biological features of ant species from the different groups (i.e. dominants and subordinates) were based on a tabulation of 14 life traits. The selection of traits was based on characteristics that are recognized as important in ant autoecology (Hölldobler and Wilson 1990; Lach et al. 2010), and considering the feasibility of achieving data. Information was obtained from personal data, from the literature (Cerdá and Retana 1997a, 2000; Cerdá et al. 1989, 1990, 1997, 1998a, b; Arnan et al. 2006) and from personal communications from different colleagues (Anna Alsina, Jordi Bosch, Soledad Carpintero, Valentı´n Cavia, Sebastià Cros, Xavier Espadaler and Alberto Tinaut). A discrete category was assigned for the following variables:
+1. Worker polymorphism: <mark>1, monomorphism</mark> (e.g. Linepithema humile); 2, low polymorphism (e.g. Tapinoma nigerrimum); 3, high polymorphism (e.g. Camponotus cruentatus).
+2. Colony population: 1, hundreds of workers; 2, thousands of workers; 3, tens of thousands of workers.
+3. Number of queens per colony: 1, only one queen (monogyny); 2, more than one queen (polygyny).
+4. Number of nests per colony: 1, only one nest (monodomy); 2, more than one nest (polydomy).
+5. Brood cycle: 1, larvae within the nests from March to September (foraging activity season); 2, larvae within the nests during the whole year (also in winter).
+6. Diet (main food resource): 1, arthropod corpses (scavenger species); 2, nectar (nectar-eating species); 3, seeds (granivorous species); 4, honeydew (aphidtender species).
+7. Defence of resources: 1, none (only defence of the nest); 2, defence of food or territory (foraging area).
+8. Daily activity rhythm: 1, st…</div></details>
+</div>
+<div class='card'><h3>Taillefer2018 t15c3 — 14 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Opomyzidae (the head of table 11, which this table continues)</b> · GT trait: Feeding<br>Where the paper prints the key: page-split table (upstream); &#x27;Spe/Gen: Specialist/ Generalist&#x27; names both, the text after &#x27;G&#x27; is cut by the PDF reader</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>S</code></td><td class='n'>14</td><td class='left'>S<br><small>left as the code</small></td><td>specialist (feeds on one genus/type of plant, animal or substrate)</td><td>S: feed on one genus/type of plant, animal or substrate</td><td>right<br><small>feed on one genus/type of plant, animal or substrate</small></td></tr>
+<tr><td><code>G</code></td><td class='n'>12</td><td class='ok'>Generalist<br><small>right</small></td><td>generalist</td><td>Spe/Gen: Specialist/ Generalist</td><td>right<br><small>Generalist</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Taillefer2018_full.md</code> (around “S: feed on one genus/type of plant, animal or substrate”)</summary><div class='ctx'>…ersity, 11, 276–293
+17524598, 2018, 3, Downloaded from https://resjournals.onlinelibrary.wiley.com/doi/10.1111/icad.12271 by Faculdade Medicina De Lisboa, Wiley Online Library on [09/11/2025]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+&lt;!-- ===== Complementary: Taillefer2018_S1.pdf.md ===== --&gt;
+&lt;!-- page 1 of 11 --&gt;
+## Supporting information
+Table S1. Traits assigned to each Schizophora species and morphospecies collected from each of the 12 wetland sites. Species in grey were excluded from analyses. (NA = unknown)
+Feeding: Larval feeding habit – SA: saprophage, PR: predator, PA: parasite/parasitoid, PH : phytophage
+Size: mean of 2 specimens in mm (small (&lt;4 mm), medium (4-7 mm), large (&gt;7 mm))
+Spe/Gen: Specialist/ Generalist – <mark>S: feed on one genus/type of plant, animal or substrate</mark>, G
+Habitat pref: Habitat preference for oviposition – M: moist, L: lentic, T: terrestrial
+Type wetland: Restriction to a wetland habitat – R: restricted (found in only one wetland type), I: intermediate (found in two wetland types), B: broad (found in three wetland types)
+Freq occurrence: Frequency of occurrence – 1: only found in one site, 2: found in 2 to 6 sites, 3: found in 7 to 13 sites, 4: found in 14 to 16 sites.
+No specimens: Number of specimens collected – R: rare …</div></details>
+</div>
+<div class='card'><h3>Taillefer2018 t13c8 — 9 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Opomyzidae (the head of table 11, which this table continues)</b> · GT trait: Voltinism<br>Where the paper prints the key: page-split table: the header is on the first part only (upstream)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>M</code></td><td class='n'>7</td><td class='left'>M<br><small>left as the code</small></td><td>bivoltine/multivoltine</td><td>M: bivoltine/ multivoltine</td><td>right<br><small>bivoltine/ multivoltine</small></td></tr>
+<tr><td><code>U</code></td><td class='n'>2</td><td class='left'>U<br><small>left as the code</small></td><td>univoltine</td><td>U: univoltine</td><td>right<br><small>univoltine</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Taillefer2018_full.md</code> (around “M: bivoltine/ multivoltine”)</summary><div class='ctx'>…ites. Species in grey were excluded from analyses. (NA = unknown)
+Feeding: Larval feeding habit – SA: saprophage, PR: predator, PA: parasite/parasitoid, PH : phytophage
+Size: mean of 2 specimens in mm (small (&lt;4 mm), medium (4-7 mm), large (&gt;7 mm))
+Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, animal or substrate, G
+Habitat pref: Habitat preference for oviposition – M: moist, L: lentic, T: terrestrial
+Type wetland: Restriction to a wetland habitat – R: restricted (found in only one wetland type), I: intermediate (found in two wetland types), B: broad (found in three wetland types)
+Freq occurrence: Frequency of occurrence – 1: only found in one site, 2: found in 2 to 6 sites, 3: found in 7 to 13 sites, 4: found in 14 to 16 sites.
+No specimens: Number of specimens collected – R: rare <mark>M: bivoltine/ multivoltine</mark>.
+Overwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults.
+Specializ: Specialization – O: obligate (specialist found exclusively in wetlands), A: amphibious (at least part of their life cycle in wetlands and remainder in terrestrial system), F: facultative (occasionally found in wetlands for water or food)
+Species | Feeding | Size | Spe/Gen | Habitat pref | Type wetland | Freq occurrence | No specimens | Voltinism | Overwin stage | Specializ
+Micropezidae
+Compsobata (Compsobata) sp. | SA | 7.33 | NA | M | R | 1 | R | NA | NA | A
+Rainieria antennaeipes (Say) | SA | 7.33 | G | M | R | 1 | R | NA | NA | A…</div></details>
+</div>
+<div class='card' id='Keller1998'><h3>Keller1998 t1c6 — 2 rows missed (<span class='left'>1 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Colony founding</b> · GT trait: colony founding<br>Where the paper prints the key: &#x27;I, D^b&#x27; is &#x27;I, D&#x27; with a reference mark</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>I, D^b</code></td><td class='n'>2</td><td class='left'>I, D^b<br><small>left as the code</small></td><td>found new colonies independently and dependently</td><td>species that found new colonies independently and dependently are referred as I, D</td><td>not stated<br><small>not stated</small></td></tr>
+<tr><td><code>I</code></td><td class='n'>12</td><td class='ok'>species that found new colonies primarily through independent colony founding<br><small>right</small></td><td>found new colonies primarily through independent colony founding</td><td>I: species that found new colonies primarily through independent colony founding</td><td>right<br><small>species that found new colonies primarily through independent colony founding</small></td></tr>
+<tr><td><code>D</code></td><td class='n'>3</td><td class='ok'>species that generally use a dependent colony founding<br><small>right</small></td><td>generally use a dependent colony founding</td><td>D : species that generally use a dependent colony founding</td><td>right<br><small>species that generally use a dependent colony founding</small></td></tr>
+<tr><td><code>I, D</code></td><td class='n'>3</td><td class='ok'>species that found new colonies primarily through independent colony founding; species that generally use a dependent colony founding<br><small>right</small></td><td>found new colonies independently and dependently</td><td>species that found new colonies independently and dependently are referred as I, D</td><td>right<br><small>species that found new colonies independently and dependently</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Keller1998_full.md</code> (around “species that found new colonies independently and dependently are referred as I, D”)</summary><div class='ctx'>…replacement has indeed been recently shown to occur in monogyne colonies of the fire ant Solenopsis invicta (DeHeer and Tschinkel, 1998).
+A previous analysis controlling for the phylogeny (Keller and Genoud, 1997) showed a significant association between queen lifespan, and queen number (monogyne versus polygyne $\mathrm { P   &lt;   0 . 0 0 1 ) }$ and the mode of colony founding $( \mathrm { P   &lt;   0 . 0 0 1 } )$
+&lt;!-- page 3 of 12 --&gt;
+Table 1. Lifespan (years) , queen number and mode of colony founding in ants. M: species that are primarily monogynous. P: species that are primarily polygynous. I: species that found new colonies primarily through independent colony founding; D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. Species that commonly have both monogyne and polygyne colonies are referred as M, P. Similarly, <mark>species that found new colonies independently and dependently are referred as I, D</mark>
+Species | Max. lifespan | Mean lifespan | Ref. | Queen number | Ref. | Colony founding | Ref. | Comments
+Aphaenogaster rudisc | 13.1 | 8.7 | 13 | M | 15, 21 | I | 64 | based on 11 queens in laboratory nests
+Atta cephalotes | $13.0^h$ |  | 14 | M | 61, 72 | I | 61, 73 | based on 1 queen in laboratory nest
+Atta sexdens | $15.3^i$ |  | 20 | M | 61, 73 | I | 59, 61, 72 | based on 1 queen in laboratory nest
+Camponotus consobrinus | &amp;gt;7 |  | 17 | M | 38 | I | 59, 38 | based on 1 queen in laboratory nest
+Camponotus herculaneus | &amp;gt;10 | …</div></details>
+</div>
+<div class='card'><h3>Teder2020 t6c6 — 2 rows missed (<span class='left'>2 left as the code</span>)</h3>
+<div class='meta'>Header: <b>Overwintering stage</b> · GT trait: Overwintering stage<br>Where the paper prints the key: one paragraph defines four variables whose codes share letters (M, P, L)</div>
+<table><tr><th>Code</th><th>Rows</th><th>Production wrote</th><th>The paper's meaning</th><th>Quote (gold)</th><th>gemma reader, raw</th></tr>
+<tr><td><code>LP</code></td><td class='n'>1</td><td class='left'>LP<br><small>left as the code</small></td><td>larva / pupa</td><td></td><td>not stated<br><small>not stated</small></td></tr>
+<tr><td><code>EL</code></td><td class='n'>1</td><td class='left'>EL<br><small>left as the code</small></td><td>egg / larva</td><td></td><td>not stated<br><small>not stated</small></td></tr>
+<tr><td><code>L</code></td><td class='n'>276</td><td class='ok'>larva<br><small>right</small></td><td>larva</td><td>L = larva</td><td>right<br><small>larva</small></td></tr>
+<tr><td><code>P</code></td><td class='n'>273</td><td class='ok'>pupa<br><small>right</small></td><td>pupa</td><td>P = pupa</td><td>right<br><small>pupa</small></td></tr>
+<tr><td><code>E</code></td><td class='n'>125</td><td class='ok'>egg<br><small>right</small></td><td>egg</td><td>E = egg</td><td>right<br><small>egg</small></td></tr>
+<tr><td><code>AP</code></td><td class='n'>28</td><td class='ok'>adult within pupal case<br><small>right</small></td><td>adult within pupal case</td><td>AP = adult within pupal case</td><td>right<br><small>adult within pupal case (classified as adult overwinterers in the analysis)</small></td></tr>
+<tr><td><code>A</code></td><td class='n'>27</td><td class='ok'>adult<br><small>right</small></td><td>adult</td><td>A = adult</td><td>right<br><small>adult</small></td></tr>
+</table>
+<details><summary>The paper's text: <code>Teder2020_full.md</code> (around “L = larva”)</summary><div class='ctx'>…P | U
+Noctuoidea | Noctuidae | Noctuinae | Eugnorisma Boursin, 1946 | glareosum (Esper, 1788) | 32.5 | L | WH | P | U
+Noctuoidea | Noctuidae | Noctuinae | Eugnorisma Boursin, 1946 | depunctum (Linnaeus, 1761) | 37.5 | L | F | P | U
+Noctuoidea | Noctuidae | Noctuinae | Protolampra McDunnough, 1929 | sobrina (Duponchel, 1843) | 33.8 | L | WH | P | U
+Noctuoidea | Noctuidae | Noctuinae | Naenia Stephens, 1827 | typica (Linnaeus, 1758) | 39.8 | L | WH | P | U
+&lt;!-- page 2 of 2 --&gt;
+## legend
+Data used in OIK-07119. Abbreviations: size = adult wing span; overwintering stage: E = egg, <mark>L = larva</mark>, P = pupa, A = adult, AP = adult within pupal case (classified as adult overwinterers in the analysis); host type: W = woody plants (species feeding exclusively on coniferous trees are indicated by W(c)), F = forbs, G = grasses (endophagous grass-feeders are indicated by G(i)), WH = woody + herbaceous plants, L = lichens; larval diet breadth: M = monophagous, O = oligophagous, P = polyphagous; voltinism: U = univoltine, M = multivoltine.</div></details>
+<details><summary>The paper's text: <code>Teder2020_full.md</code> (around “E = egg”)</summary><div class='ctx'>…nt genera of a single family, or on a few genera of a few families) or polyphagous (species feeding on many host genera of different host families; see Holm et al. 2018, for an identical approach). 4) Average wingspan (maximum distance from one forewing tip to the other forewing tip), calculated as an average of mean male and female wingspans, was used as the measure of body size. For a few species with short-winged females, this measure was based on male data only.
+## Data analysis
+Ecological correlates of the species’ potential for multivoltinism were evaluated using generalized linear mixed models with logit as the link function. Voltinism was used as a binary response variable (univoltine versus multivoltine) in the analyses. Larval diet breadth (mono- versus oligo- versus polyphagous), host plant type (woody plants, forbs, grasses, woody + herbaceous plants) and overwintering stag<mark>e (egg</mark>, larva, pupa, adult) entered the full model as categorical explanatory variables, and body size as a continuous variable. Due to missing combinations of categorical variables in the data set, interactions could not be included in the model, but were subjected to detailed scrutiny using descriptive statistics. Taxonomic hierarchy (superfamily/family/ subfamily/genus; as in Silvonen  et  al. 2014), used as a surrogate to account for phylogenetic relationships (detailed
+1053
+1600706, 2020, 7, Downloaded from https://nsojournals.onlinelibrary.wiley.com/doi/10.1111/oik.07119 by Faculdade Medicina De Lisboa, Wiley Online Library on [09/11/2025]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+&lt;!-- page 4 of 10 --&gt;
+information on phylogenetic rel…</div></details>
+</div>
+</body></html>
