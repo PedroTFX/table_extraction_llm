@@ -19,7 +19,8 @@ Reported apart, as a diagnostic: 'v3 or L' (L judges only what v3 refuses).
     python column_verifier.py rescore <run.json> [model]  a frozen step-3A run's answers judged by check L
                                                           -> checkL_run_<stamp>_L.json and _Lc.json ('v3 or L'), each
                                                           scored by column_reader2's scoring; CHECK_L_CHANGES_<stamp>.txt
-    python column_verifier.py analysis                    no model -> CHECK_L_ANALYSIS_2026-12-02.txt
+    python column_verifier.py analysis [model]            no model call -> CHECK_L_ANALYSIS_2026-12-02<tag>.txt, on that
+                                                          verifier's files (tag '' for gemma, '-<model>' otherwise)
 """
 from __future__ import annotations
 
@@ -68,6 +69,11 @@ Reply with JSON only."""
 EXAMPLES_L = ["K = karst slope, RS = rocky scree", "Karst slopes", "emergent, submerged or floating", "subm.lg"]
 SCHEMA_L = {"type": "object", "required": ["evidence", "decision"],
             "properties": {"evidence": {"type": "string"}, "decision": {"type": "string", "enum": DECISIONS}}}
+
+
+def vtag(model):
+    """File-name tag of the verifier: '' for gemma (the first run's names), '-<model>' for another (2026-12-02)."""
+    return "" if model == GEMMA else "-" + model.split(":")[0]
 
 
 def examples_check():
@@ -215,7 +221,7 @@ def cmd_selftest(model=GEMMA):
         if r["L"] != r["right_pairing"]:
             L.append(f"  {r['paper']} {r['column']} {r['code']!r} = {r['meaning'][:60]!r} ({'right' if r['right_pairing'] else 'wrong'}"
                      f" pairing) -> {r['why']}; evidence {r['evidence'][:80]!r}; v3 {r['v3']}; quote {r['quote'][:110]!r}")
-    out = OUT / f"CHECK_L_SELFTEST_{time.strftime('%Y-%m-%d')}.txt"
+    out = OUT / f"CHECK_L_SELFTEST_{time.strftime('%Y-%m-%d')}{vtag(model)}.txt"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[:6]))
 
@@ -266,7 +272,7 @@ def cmd_rescore(run_file, model=GEMMA):
         runs_l.append(dict(r, codes=per_l))
         runs_c.append(dict(r, codes=per_c))
     v1.unload(model)
-    for tag, runs, name in (("L", runs_l, "check L"), ("Lc", runs_c, "v3 or check L")):
+    for tag, runs, name in ((f"L{vtag(model)}", runs_l, "check L"), (f"Lc{vtag(model)}", runs_c, "v3 or check L")):
         stamp = f"{R['stamp']}_{tag}"
         f = OUT / f"checkL_run_{stamp}.json"
         f.write_text(json.dumps(dict(R, stamp=stamp, check=name, verifier=model, verifier_prompt=PROMPT_L, runs=runs),
@@ -274,7 +280,7 @@ def cmd_rescore(run_file, model=GEMMA):
         cr2.cmd_score(f, OUT / f"reader2_labels_{R['stamp']}.json")
     head_lines = [f"check L ({model}) on {R['stamp']} (answers unchanged): {n} calls; {len(L)} verdicts differ from v3; "
                   f"v3 reproduced on the rebuilt bundles: {'yes' if not mism else 'NO, ' + str(len(mism)) + ' mismatches'}"] + mism
-    (OUT / f"CHECK_L_CHANGES_{R['stamp']}.txt").write_text("\n".join(head_lines + L) + "\n", encoding="utf-8")
+    (OUT / f"CHECK_L_CHANGES_{R['stamp']}{vtag(model)}.txt").write_text("\n".join(head_lines + L) + "\n", encoding="utf-8")
     print(head_lines[0])
     return n
 
@@ -289,12 +295,13 @@ COMPOSITIONAL = {("Noriega2023", "t7c11"), ("Normandin2017", "t8c4")}
 def _load(stamp):
     S = {(x["paper"], x["column"], x["code"]): x
          for x in json.loads((OUT / f"reader2_scored_{stamp}.json").read_text(encoding="utf-8"))}
-    f = OUT / (f"checkL_run_{stamp}.json" if stamp.endswith(("_L", "_Lc")) else f"reader2_{stamp}.json")
+    f = OUT / (f"checkL_run_{stamp}.json" if re.search(r"_Lc?(?:-[\w.]+)?$", stamp) else f"reader2_{stamp}.json")
     R = {(r["paper"], r["column"]): r for r in json.loads(f.read_text(encoding="utf-8"))["runs"]}
     return S, R
 
 
-def cmd_analysis():
+def cmd_analysis(model=GEMMA):
+    vt = vtag(model)
     A2, TXT = {}, {}
     for r in json.loads((OUT / A2_FILE).read_text(encoding="utf-8"))["runs"]:
         A2[(r["paper"], r["column"], r["uid"])] = r["decision_heading+rank"]
@@ -329,9 +336,9 @@ def cmd_analysis():
                 f"{'PASS' if m['c3'] <= 2 else 'FAIL'} | C4 {m['c4'][0] / m['c4'][1]:.2%} "
                 f"{'PASS' if m['c4'][0] >= 0.83 * m['c4'][1] else 'FAIL'}" + (f" | review {len(m['review'])}" if m["review"] else ""))
 
-    L = ["Check L (the pairing check as a model's decision), tuning, against CHECK_L_PLAN_2026-12-02.md", ""]
+    L = [f"Check L (the pairing check as a model's decision), verifier {model}, tuning, against CHECK_L_PLAN_2026-12-02.md", ""]
     crit = []
-    sf = OUT / f"checkL_selftest_{GEMMA.split(':')[0]}.json"
+    sf = OUT / f"checkL_selftest_{model.split(':')[0]}.json"
     if sf.exists():
         st = json.loads(sf.read_text(encoding="utf-8"))
         s = st["summary"]
@@ -348,13 +355,13 @@ def cmd_analysis():
         L.append("pairing self-test: not run")
     L.append("")
     for reader, stamp in READ.items():
-        if not (OUT / f"reader2_scored_{stamp}_L.json").exists():
+        if not (OUT / f"reader2_scored_{stamp}_L{vt}.json").exists():
             L += [f"== {reader}: check L not run", ""]
             continue
         S3, R3 = _load(stamp)
-        SL, RL = _load(f"{stamp}_L")
-        SC, RC = _load(f"{stamp}_Lc")
-        L.append(f"== {reader} reader ({stamp}), verifier {GEMMA}")
+        SL, RL = _load(f"{stamp}_L{vt}")
+        SC, RC = _load(f"{stamp}_Lc{vt}")
+        L.append(f"== {reader} reader ({stamp}), verifier {model}")
         M = {}
         for gate in (False, True):
             for name, S, R in (("v3", S3, R3), ("L", SL, RL), ("v3 or L", SC, RC)):
@@ -400,7 +407,7 @@ def cmd_analysis():
         L.append("")
     L.append("criteria (gemma reader), fixed before the run:")
     L += [f"  {'PASS' if ok else 'FAIL'}  {name}: {det}" for name, ok, det in crit]
-    (OUT / "CHECK_L_ANALYSIS_2026-12-02.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (OUT / f"CHECK_L_ANALYSIS_2026-12-02{vt}.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
 
@@ -411,6 +418,6 @@ if __name__ == "__main__":
     elif cmd == "rescore":
         cmd_rescore(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else GEMMA)
     elif cmd == "analysis":
-        cmd_analysis()
+        cmd_analysis(sys.argv[2] if len(sys.argv) > 2 else GEMMA)
     else:
         sys.exit(__doc__)

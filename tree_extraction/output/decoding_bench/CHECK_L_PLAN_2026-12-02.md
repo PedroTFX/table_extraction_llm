@@ -109,3 +109,19 @@ change.
 Nothing is adopted on these results alone. If check L passes both §2 and §3, it becomes the candidate pairing check in
 place of v3, and adopting it is the user's decision. If a line fails, it is reported as it is, with no repair and no
 second grit run.
+
+## Addendum (2026-12-02, after the gemma run and before the granite run): granite4.2:8b as the verifier
+
+**What changes.** At the user's request, the same check is run with granite4.2:8b as the verifier in place of gemma.
+
+**What stays the same:**
+- the prompt (`PROMPT_L`), schema and code (only the model and the file names change; the tag is `-granite4.2`);
+- the answers and bundles judged;
+- the criteria of section 2.
+
+**What this is:**
+- gemma's run failed on its own: it said "yes" to almost everything (`CHECK_L_RESULTS_2026-12-02.md`);
+- this run tests whether a different model judges the pairing;
+- granite reads its own answers here as well (the granite reader's), and that is reported apart.
+
+**grit-only:** run only if every line of section 2 passes with granite. If not, it stays unspent.

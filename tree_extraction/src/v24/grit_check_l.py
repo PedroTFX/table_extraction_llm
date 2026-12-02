@@ -8,8 +8,8 @@ modules' printing is swallowed (grit_decoding_test.quiet); their files stay in o
 The gold, the recorded reader runs and the recorded A2 decisions are the one-shot test's, unchanged.
 
     (TREE_PAPERS=<repo>/data/grit_testing, TREE_OUTPUT=<repo>/tree_extraction/output_grit)
-    python grit_check_l.py rescore <gemma4|granite4.2>   column_verifier rescore of that reader's recorded grit run
-    python grit_check_l.py totals                        -> GRIT_CHECK_L_TOTALS_2026-12-02.txt (totals only)
+    python grit_check_l.py rescore <gemma4|granite4.2> [verifier]   column_verifier rescore of that reader's grit run
+    python grit_check_l.py totals [verifier]             -> GRIT_CHECK_L_TOTALS_2026-12-02<tag>.txt (totals only)
 """
 from __future__ import annotations
 
@@ -20,17 +20,17 @@ import sys
 
 import grit_decoding_test as gdt                          # exits unless TREE_PAPERS is data/grit_testing
 import column_reader as cr                                # noqa: E402
+import column_verifier as cv                              # noqa: E402
 import decode_bench as db                                 # noqa: E402
 
 
-def cmd_rescore(name):
-    import column_verifier as cv
+def cmd_rescore(name, model=cv.GEMMA):
     gdt._use_gold()
     run = gdt._latest(f"reader2_base-{name}-struct_20*.json")
     if not run:
         sys.exit(f"no recorded grit run of the {name} reader")
-    n = gdt.quiet(cv.cmd_rescore, run, cv.GEMMA)
-    print(f"check L rescore of the {name} reader: done ({n} calls)")
+    n = gdt.quiet(cv.cmd_rescore, run, model)
+    print(f"check L ({model}) rescore of the {name} reader: done ({n} calls)")
 
 
 def _latest_l(name, tag):
@@ -38,7 +38,8 @@ def _latest_l(name, tag):
     return fs[-1] if fs else None
 
 
-def cmd_totals():
+def cmd_totals(model=cv.GEMMA):
+    vt = cv.vtag(model)
     G = json.loads(gdt.GOLD.read_text(encoding="utf-8"))
     gold = {(c["paper"], c["column"]): c for c in G["columns"]}
     A2 = {(r["paper"], r["column"], r["uid"]): r
@@ -57,14 +58,14 @@ def cmd_totals():
     L.append("")
     verdict = []
     for name in ("gemma4", "granite4.2"):
-        files = {"v3": gdt._latest(f"reader2_base-{name}-struct_20*.json"), "L": _latest_l(name, "L"),
-                 "v3 or L": _latest_l(name, "Lc")}
+        files = {"v3": gdt._latest(f"reader2_base-{name}-struct_20*.json"), "L": _latest_l(name, f"L{vt}"),
+                 "v3 or L": _latest_l(name, f"Lc{vt}")}
         if not all(files.values()):
             L.append(f"== {name}: run missing")
             continue
         R = {k_: {(r["paper"], r["column"]): r for r in json.loads(f.read_text(encoding="utf-8"))["runs"]}
              for k_, f in files.items()}
-        L.append(f"== {name} reader (verifier gemma4:e4b-it-qat)")
+        L.append(f"== {name} reader (verifier {model})")
         raw_right = sum(1 for cid, c in gold.items() for code, e in c["codes"].items()
                         if e["group"] == "definition in the bundle" and R["v3"].get(cid)
                         and R["v3"][cid]["codes"][code]["answer"].get("status") == "stated"
@@ -150,7 +151,7 @@ def cmd_totals():
                       [f"  {'PASS' if ok else 'FAIL'}  {n_}" for n_, ok in parts]
         L.append("")
     L += verdict
-    out = db.OUT / "GRIT_CHECK_L_TOTALS_2026-12-02.txt"
+    out = db.OUT / f"GRIT_CHECK_L_TOTALS_2026-12-02{vt}.txt"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
@@ -158,8 +159,8 @@ def cmd_totals():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "rescore":
-        cmd_rescore(sys.argv[2])
+        cmd_rescore(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else cv.GEMMA)
     elif cmd == "totals":
-        cmd_totals()
+        cmd_totals(sys.argv[2] if len(sys.argv) > 2 else cv.GEMMA)
     else:
         sys.exit(__doc__)
