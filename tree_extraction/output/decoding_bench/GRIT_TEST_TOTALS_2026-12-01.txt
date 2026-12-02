@@ -1,0 +1,32 @@
+One-shot grit-only test (GRIT_TEST_PLAN_2026-12-01.md): totals only
+
+the inventory and the gold's accounting (codes / rows):
+  inventory: 21 papers with coded columns, 51 coded columns, 253 codes
+  codes in papers without a head run (set apart): 0
+  codes of a second trait on an already used column (set apart): 116
+  definition in the bundle                   48 /    768
+  definition missing from the bundle          1 /    678
+  no printed definition                      13 /   3578
+  printed term, pairing not established      70 /   1404
+  compositional                               5 /     60
+  definition in the bundle, in a multi-variable passage: 22
+
+== gemma4 reader
+  raw readings right (before any check), definitions in the bundle: 46/48 (95.8%)
+  v3      C1 42/48 87.5% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 1 PASS | C4 631/1446 43.6% FAIL | wrong-variable 0 | multi-variable: right 22, wrong-variable 0 | unestablished accepted 14 (right 5)
+  v3 + A2 C1 37/48 77.1% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 1 PASS | C4 616/1446 42.6% FAIL | wrong-variable 0 | multi-variable: right 17, wrong-variable 0 | unestablished accepted 14 (right 5)
+  v4      C1 42/48 87.5% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 1 PASS | C4 631/1446 43.6% FAIL | wrong-variable 0 | multi-variable: right 22, wrong-variable 0 | unestablished accepted 17 (right 5)
+  v4 + A2 C1 37/48 77.1% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 1 PASS | C4 616/1446 42.6% FAIL | wrong-variable 0 | multi-variable: right 17, wrong-variable 0 | unestablished accepted 17 (right 5)
+  right decodes A2 removes (v3): 5 codes, 15 rows; of them in multi-variable passages: 5
+  right decodes A2 removes (v4): 5 codes, 15 rows; of them in multi-variable passages: 5
+
+== granite4.2 reader
+  raw readings right (before any check), definitions in the bundle: 41/48 (85.4%)
+  v3      C1 32/48 66.7% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 3 FAIL | C4 593/1446 41.0% FAIL | wrong-variable 0 | multi-variable: right 17, wrong-variable 0 | unestablished accepted 9 (right 3)
+  v3 + A2 C1 27/48 56.2% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 3 FAIL | C4 578/1446 40.0% FAIL | wrong-variable 0 | multi-variable: right 12, wrong-variable 0 | unestablished accepted 9 (right 3)
+  v4      C1 32/48 66.7% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 3 FAIL | C4 593/1446 41.0% FAIL | wrong-variable 0 | multi-variable: right 17, wrong-variable 0 | unestablished accepted 10 (right 3)
+  v4 + A2 C1 27/48 56.2% FAIL | C2 0/49 codes, 0/1446 rows (0.00%) PASS | C3 3 FAIL | C4 578/1446 40.0% FAIL | wrong-variable 0 | multi-variable: right 12, wrong-variable 0 | unestablished accepted 10 (right 3)
+  right decodes A2 removes (v3): 5 codes, 15 rows; of them in multi-variable passages: 5
+  right decodes A2 removes (v4): 5 codes, 15 rows; of them in multi-variable passages: 5
+
+columns whose reader bundle differs from A2's pairs: 0
