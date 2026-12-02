@@ -1,0 +1,77 @@
+reader revision base-granite4.2-struct_2026-12-01_1258_Lc, granite4.2:8b, combined bundles [8, 6000]; criteria C1–C4 of column_reader.py (unchanged)
+
+condition 'base-granite4.2-struct':
+  accepted outputs, defined / abbreviation: 201 codes, 7836 rows
+      right                                       153 codes    5912 rows
+      reading failure                              30 codes     653 rows
+      grounding: check refused a right answer      12 codes    1180 rows
+      wrong legend                                  4 codes      74 rows
+      grounding: check caught a wrong answer        2 codes      17 rows
+  raw readings, defined / abbreviation: right 165 codes / 7092 rows, not stated 30 codes / 653 rows, wrong 6 codes / 91 rows
+  accepted outputs, no printed meaning: 34 codes, 1489 rows
+      correctly unresolved                         31 codes    1453 rows
+      hallucination                                 3 codes      36 rows
+  raw readings, no printed meaning: not stated 31 codes / 1453 rows, wrong 2 codes / 31 rows, right 1 codes / 5 rows
+  C1's denominator: 198 of the 201 defined / abbreviation codes have their gold evidence in the bundle; left out: Vidal2023 t11c14 '1.0', Vidal2023 t11c14 '3.0', Vidal2023 t11c14 '2.0'
+  FAIL  C1 reading: right >= 90% of codes with evidence in the bundle: 153/198
+  PASS  C2 disambiguation: wrong <= 3% of codes and <= 1.5% of rows: 4/201 codes, 74/7836 rows
+  FAIL  C3 hallucination: <= 2 codes with no printed meaning decoded: 3
+  FAIL  C4 rows right >= 83% (production 6,192 / 7,444): 5912/7836
+  calls 75: seconds median 2.0, max 6.4, total 176; prompt tokens median 1656, max 3230
+
+every code not right (or not correctly unresolved), with the raw reading:
+  [base-granite4.2-struct] AmbspergTraun1991 t0c4 'P' (defined; gold 'polyphagous'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Arnan2012 t5c3 '1' (defined; gold 'hundreds'; evidence in) -> grounding: check refused a right answer; raw right: 'hundreds of workers' quote '2, thousands of workers; 3, tens of thousands of workers.' id None [L: another code's meaning]
+  [base-granite4.2-struct] Graf2021 t8c3 'GE' (defined; gold 'generalist'; evidence in) -> grounding: check refused a right answer; raw right: 'generalist' quote 'Trophic specialization: (GE) generalist.' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Graf2021 t8c3 'S' (defined; gold 'specialist'; evidence in) -> grounding: check refused a right answer; raw right: 'specialist' quote '(S) specialist.' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Guariento2020 t4c17 '1' (defined; gold 'adult moths known to regularly visit rotting fruits and related non-floral nutrient sources'; evidence in) -> grounding: check refused a right answer; raw right: 'adult moths known to regularly visit rotting fruits and rela' quote 'Imago_on_non-nectar_food-sources: 1 – adult moths known to r' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Guariento2020 t4c7 '1' (defined; gold 'hibernation in larval stage recorded'; evidence in) -> grounding: check refused a right answer; raw right: 'hibernation in larval stage recorded' quote 'Hibernation_Larva: 1 – hibernation in larval stage recorded' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; evidence in) -> grounding: check refused a right answer; raw right: 'species that commonly have both monogyne and polygyne coloni' quote 'Similarly, species that commonly have both monogyne and poly' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Keller1998 t1c6 'I, D' (defined; gold 'found new colonies independently and dependently'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Keller1998 t1c6 'I, D^b' (defined; gold 'found new colonies independently and dependently'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'endo.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'endo.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'para.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'para.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'tele.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'tele.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'tele.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'para.med' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'klep.sma' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Noriega2023 t7c11 'endo.big' (abbreviation; gold None; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Normandin2017 t8c4 'P' (abbreviation; gold 'polylectic'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Normandin2017 t8c4 'O' (abbreviation; gold 'oligolectic'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Taillefer2018 t15c3 'G' (abbreviation; gold 'generalist'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'feed on one genus/type of plant, animal or substrate' quote 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type ' id None [L: another code's meaning]
+  [base-granite4.2-struct] Taillefer2018 t15c3 'S' (defined; gold 'specialist (feeds on one genus/type of plant, animal or substrate)'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Teder2020 t6c6 'P' (defined; gold 'pupa'; evidence in) -> grounding: check refused a right answer; raw right: 'pupa' quote 'overwintering stage: P = pupa' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Teder2020 t6c6 'L' (defined; gold 'larva'; evidence in) -> grounding: check refused a right answer; raw right: 'larva' quote 'overwintering stage: L = larva' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Teder2020 t6c6 'A' (defined; gold 'adult'; evidence in) -> grounding: check refused a right answer; raw right: 'adult' quote 'overwintering stage: A = adult' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Teder2020 t6c6 'LP' (compound; gold 'larva / pupa'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Teder2020 t6c6 'EL' (compound; gold 'egg / larva'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Teder2020 t6c6 'AP' (defined; gold 'adult within pupal case'; evidence in) -> grounding: check refused a right answer; raw right: 'adult within pupal case (classified as adult overwinterers i' quote 'overwintering stage: AP = adult within pupal case (classifie' id None [quote not printed in the bundle]
+  [base-granite4.2-struct] Tonelli2021 t7c13 '8' (defined; gold 'Paracoprid 4'; evidence in) -> grounding: check caught a wrong answer; raw wrong: 'small-sized beetles which produce brood balls and show a hig' quote '2. Telecoprid 2: medium-little sized beetles which produce b' id None [L: another code's meaning]
+  [base-granite4.2-struct] Tonelli2021 t7c13 '5' (defined; gold 'Paracoprid 1'; evidence in) -> grounding: check refused a right answer; raw right: 'large body size species burying dung slowly and at great dep' quote '5. Paracoprid 1: large body size species burying dung rapidl' id None [L: not this meaning]
+  [base-granite4.2-struct] Tonelli2021 t7c13 '7' (defined; gold 'Paracoprid 3'; evidence in) -> wrong legend; raw wrong: 'large body size species burying dung slowly and at great dep' quote '6. Paracoprid 2: large body size species burying dung slowly' id None [L: yes]
+  [base-granite4.2-struct] Tonelli2021 t7c18 '3' (defined; gold 'spring'; evidence in) -> grounding: check refused a right answer; raw right: 'Winter, spring and summer' quote '4. Winter, spring and summer' id None [L: not this meaning]
+  [base-granite4.2-struct] Uemori2021 t10c6 '1.0' (defined; gold 'herbivores'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Uemori2021 t10c6 '2.0' (defined; gold 'primary predators'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Uemori2021 t10c6 '3.0' (defined; gold 'secondary predators'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Uemori2022 t3c6 '2' (conflicting; gold 'detritivorous cycle'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Uemori2022 t3c6 '1' (conflicting; gold 'herbivorous cycle'; evidence n/a) -> compound; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t11c10 '1.0' (defined; gold 'yes'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t11c10 '0.0' (defined; gold 'no'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t11c14 '1.0' (defined; gold 'low'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' id None [adjacent]
+  [base-granite4.2-struct] Vidal2023 t11c14 '3.0' (defined; gold 'high'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' id None [adjacent]
+  [base-granite4.2-struct] Vidal2023 t11c14 '2.0' (defined; gold 'medium'; evidence not in) -> wrong legend; raw wrong: 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' id None [adjacent]
+  [base-granite4.2-struct] Vidal2023 t11c8 '1.0' (defined; gold 'individual'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t11c8 '2.0' (defined; gold 'group'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t11c8 '3.0' (defined; gold 'collective'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c5 '2.0' (defined; gold 'medium'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c5 '1.0' (defined; gold 'small'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c5 '3.0' (defined; gold 'large'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c5 '0.0' (defined; gold 'very small'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c6 '2.0' (defined; gold 'long'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Vidal2023 t12c6 '1.0' (defined; gold 'short'; evidence in) -> reading failure; raw not stated: '' quote '' id None [not stated]
+  [base-granite4.2-struct] Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a) -> hallucination; raw wrong: 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' id None [L: yes]
+  [base-granite4.2-struct] Wallon2024 t28c5 '0' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a) -> hallucination; raw wrong: 'absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col' id None [L: yes]
+  [base-granite4.2-struct] Wallon2024 t35c15 'ReddishBrown' (readable; gold None; evidence n/a) -> hallucination; raw right: 'reddish brown' quote 'ReddishBrown' id None [L: yes]
