@@ -298,7 +298,8 @@ def cmd_run(args):
 
 def outcome(e, a):
     st = e["status"]
-    stated = a.get("status") == "stated" and a.get("meaning")
+    # 'stated' with the meaning "not stated" (a few answers per length) is a not-stated answer
+    stated = a.get("status") == "stated" and db.norm(a.get("meaning")) not in ("", "not stated", "none", "n a")
     if st in PRINTED:
         if not (e.get("meaning") or e.get("gt")):
             return "unscorable"
