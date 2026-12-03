@@ -32,6 +32,10 @@ is stated, unread when it says "not stated"; a code whose paper prints no key ('
 
     python chunk_length_test.py run [--model M] [--lengths 1000,2000,...] [papers]   -> chunk_length_<model>_<stamp>.jsonl
     python chunk_length_test.py score <run.jsonl>                                    -> CHUNK_LENGTH_REPORT_<...>.txt
+    python chunk_length_test.py run --prompt b --lengths 2000                         -> chunk_length_<model>_prompt-b_<stamp>.jsonl
+    python chunk_length_test.py compare <run_a.jsonl> <run_b.jsonl>                  -> CHUNK_LENGTH_COMPARE_<...>.txt
+Prompt b (PROMPT_B): the reader's prompt plus rules for the errors left at 2k (see PROMPT_B); same stretches, so the
+two prompts compare code by code.
 A run resumes: calls already in the file named by --resume <run.jsonl> are skipped.
 """
 from __future__ import annotations
@@ -46,6 +50,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import _paths
 import column_reader as cr
 import decode_bench as db
 import decoder as v1
@@ -60,6 +65,46 @@ NO_MEANING = ("not defined", "convention", "readable")
 CLUSTER = 1500          # quotes within this many characters of each other count as one printed key
 SEED = 20261203
 TAG = re.compile(r"</?[A-Za-z][^<>]{0,300}>")
+
+# Prompt b (2026-12-03, asked by the user after the length test): the reader's prompt with rules for the errors that
+# remained at 2k: answers taken from data rows (a species cell, the header, the variable's name) or from another
+# variable's key or a sentence using the same number; abbreviated headers not linked to their variable; codes that
+# join two short forms read as one part; meanings cut short. The column part and the JSON fields are unchanged.
+# Every example is made up and checked against all papers (EXAMPLES_B, at the start of a run).
+PROMPT_B = """Below is one column of a table from a scientific paper, and passages from the same paper that print some of the column's codes.
+
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+
+Passages:
+{passages}
+
+Codes to explain: {codes}
+
+For each code, say what it means IN THIS COLUMN, using only the passages:
+- status: "stated" if a passage says what this code means for this column's variable, else "not stated"
+- meaning: the meaning copied exactly from the passage, the paper's own words ("" if not stated)
+- passage: the passage's id, e.g. "P2" ("" if not stated)
+- quote: the shortest piece of that passage that shows the code with its meaning, copied character for character, e.g. "K = karst slope", "rocky scree (RS)" or "3. three broods per season" ("" if not stated)
+
+What counts as this column's key:
+- A key says what a code stands for: "K = karst slope", "rocky scree (RS)", "3. three broods per season", or a row of a definitions table such as "K | karst slope".
+- The key must be for this column's variable. The header may be a short form of the variable's name in the passage: a header "brdn" can stand for "number of broods". A key that names a different variable is not this column's key, even when it uses the same codes: answer "not stated".
+- A table row that gives a species or a sample with the code, such as "Aus bus | K | 12.3", is data, not a key. A species name, a column header or the variable's name is never a code's meaning. The values and example rows above are data too.
+- A sentence that only uses the code as a group number or label, such as "group 2 species were larger", gives no meaning.
+
+How to give the meaning:
+- Give the whole meaning the passage prints for the code: for "3. three broods per season" it is "three broods per season", not "season".
+- A code may abbreviate a category the passage names without printing the code: for a code "subm" and a passage "growth form: emergent, submerged or floating", the meaning is "submerged" and the quote is "emergent, submerged or floating".
+- A code may join short forms from two lists: for a code "can.dw" and a passage naming strata "canopy, shrub and litter" and sizes "dwarf or giant", the meaning is "dwarf, canopy", with both parts, never one alone.
+Answer "not stated" when the passages only mention the code or give no meaning for it. Never guess a meaning from general knowledge.
+
+Reply with JSON only."""
+EXAMPLES_B = ["K = karst slope", "rocky scree (RS)", "three broods per season", "emergent, submerged or floating",
+              "K | karst slope", "brdn", "number of broods", "Aus bus | K | 12.3", "group 2 species were larger",
+              "can.dw", "canopy, shrub and litter", "dwarf or giant", "dwarf, canopy"]
+PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B}
 
 
 # --- the paper's text ----------------------------------------------------------------------------------------------
@@ -198,12 +243,12 @@ def chat(model, prompt, ctx, timeout=1800):
             time.sleep(10 * (attempt + 1))
 
 
-def prompt_for(P, k, c, col, text, L, whole):
+def prompt_for(P, k, c, col, text, L, whole, template=cr.PROMPT):
     cnt = collections.Counter(P.body(k, c))
     values = ", ".join(f"{v[:30]} ({n})" for v, n in cnt.most_common(20))
     cap = cr.caption_of(P, k)
     what = "the whole paper" if whole else f"a stretch of the paper's text, {len(text):,} characters; it may start or end mid-sentence"
-    return cr.PROMPT.format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+    return template.format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
                             values=values, examples=cr.examples(P, k, c), passages=f"P1 ({what}): {text}",
                             codes=", ".join(f'"{code}"' for code in col["codes"]))
 
@@ -215,7 +260,7 @@ def columns(papers):
 
 
 def cmd_run(args):
-    model, lengths, resume, papers = v1.GEMMA, LENGTHS, None, []
+    model, lengths, resume, papers, pk = v1.GEMMA, LENGTHS, None, [], "a"
     it = iter(args)
     for a in it:
         if a == "--model":
@@ -224,15 +269,23 @@ def cmd_run(args):
             lengths = [int(x) for x in next(it).split(",")]
         elif a == "--resume":
             resume = Path(next(it))
+        elif a == "--prompt":
+            pk = next(it)
         else:
             papers.append(a)
+    template = PROMPTS[pk]
     hits = cr.examples_unprinted()
+    if pk == "b":
+        for pf in sorted(_paths.PAPERS.glob("*/*_full.md")):
+            t = pf.read_text(encoding="utf-8", errors="replace")
+            hits += [(pf.parent.name, e) for e in EXAMPLES_B if e in t]
     if hits:
         sys.exit(f"prompt examples printed in papers: {hits[:5]}")
     G = columns(papers)
     head = fr.head_runs()
     stamp = time.strftime("%Y-%m-%d_%H%M")
-    f = resume or OUT / f"chunk_length_{model.replace(':', '-').replace('/', '-')}_{stamp}.jsonl"
+    tag = "" if pk == "a" else f"_prompt-{pk}"
+    f = resume or OUT / f"chunk_length_{model.replace(':', '-').replace('/', '-')}{tag}_{stamp}.jsonl"
     done = set()
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -266,7 +319,7 @@ def cmd_run(args):
                 if (p, col["column"], L, cond) in done:
                     continue
                 text = T.t[s:e]
-                prompt = prompt_for(P, k, c, col, text, L, whole)
+                prompt = prompt_for(P, k, c, col, text, L, whole, template)
                 t0 = time.time()
                 ans, usage = chat(model, prompt, ctx)
                 entries = [a for a in (ans or {}).get("codes", []) if isinstance(a, dict)]
@@ -281,7 +334,7 @@ def cmd_run(args):
                                  "rows": len(P.cells_with(k, c, code, set(col["codes"])))}
                 pe = (usage or {}).get("prompt_eval_count") or 0
                 rec = {"paper": p, "column": col["column"], "length": L, "condition": cond, "whole": whole,
-                       "start": s, "end": e, "paper_chars": len(T.t), "key_at": round(u, 3), "model": model,
+                       "start": s, "end": e, "paper_chars": len(T.t), "key_at": round(u, 3), "model": model, "prompt": pk,
                        "num_ctx": ctx, "prompt_chars": len(prompt), "usage": usage, "truncated": pe >= ctx - 8,
                        "seconds": round(time.time() - t0, 1), "parsed": ans is not None, "codes": per}
                 with f.open("a", encoding="utf-8") as fh:
@@ -393,6 +446,51 @@ def cmd_score(args):
     print(f"-> {out}")
 
 
+def cmd_compare(args):
+    """Two runs on the same stretches (e.g. prompt a and prompt b): per length and condition, how each code's outcome
+    moved, then every code whose outcome or meaning changed. -> CHUNK_LENGTH_COMPARE_<b>.txt"""
+    fa, fb = Path(args[0]), Path(args[1])
+    load = lambda f: {(r["paper"], r["column"], r["length"], r["condition"]): r
+                      for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()) if r}
+    A, B = load(fa), load(fb)
+    gold = {(c["paper"], c["column"]): c for c in db.gold()}
+    both = sorted(set(A) & set(B), key=lambda x: (x[2], x[3], x[0], x[1]))
+    L = [f"Compare {fa.name} (a) -> {fb.name} (b): {len(both)} calls in both", ""]
+    moved, lines = collections.Counter(), collections.defaultdict(list)
+    for key in both:
+        ra, rb = A[key], B[key]
+        if (ra["start"], ra["end"]) != (rb["start"], rb["end"]):
+            L.append(f"  different stretch, skipped: {key}")
+            continue
+        g = gold[(key[0], key[1])]
+        for code, aa in ra["codes"].items():
+            e, ab = g["codes"].get(code), rb["codes"].get(code)
+            if e is None or ab is None:
+                continue
+            if key[3] == "key" and e["status"] in PRINTED and not aa["key_in"]:
+                continue                     # as the score's main table: printed codes whose quote is inside
+            oa, ob = outcome(e, aa), outcome(e, ab)
+            group = (key[2], key[3], "printed" if e["status"] in PRINTED else "unprinted")
+            moved[group + (oa, ob)] += 1
+            moved[group + (oa, ob, "rows")] += aa["rows"]
+            if oa != ob or db.norm(aa["meaning"]) != db.norm(ab["meaning"]):
+                lines[group].append(f"  {oa:>18} -> {ob:<18} {key[0]} {key[1]} {code!r} rows {aa['rows']} | gold "
+                                    f"{(e.get('meaning') or '; '.join(e.get('gt') or []))[:40]!r} | a {aa['meaning'][:50]!r}"
+                                    f" | b {ab['meaning'][:50]!r} q {ab['quote'][:60]!r}")
+    for group in sorted({k[:3] for k in moved}):
+        L.append(f"length {group[0]}, {group[1]}, {group[2]} codes: outcome a -> b (codes, rows)")
+        for k in sorted(k for k in moved if k[:3] == group and len(k) == 5):
+            L.append(f"  {k[3]:>18} -> {k[4]:<18} {moved[k]:>4} codes {moved[k + ('rows',)]:>6} rows"
+                     f"{'' if k[3] == k[4] else '   *'}")
+        L.append("  changed codes (outcome or meaning):")
+        L += lines[group] or ["  (none)"]
+        L.append("")
+    out = OUT / f"CHUNK_LENGTH_COMPARE_{fb.stem.replace('chunk_length_', '')}.txt"
+    out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+    print(f"-> {out}")
+
+
 def cmd_plan(args):
     """No model: what each column's stretches would hold (quotes found, key spot, nokey available)."""
     G = columns(args)
@@ -422,4 +520,4 @@ def cmd_plan(args):
 
 if __name__ == "__main__":
     cmd, rest = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
-    {"run": cmd_run, "score": cmd_score, "plan": cmd_plan}.get(cmd, lambda a: sys.exit(__doc__))(rest)
+    {"run": cmd_run, "score": cmd_score, "compare": cmd_compare, "plan": cmd_plan}.get(cmd, lambda a: sys.exit(__doc__))(rest)
