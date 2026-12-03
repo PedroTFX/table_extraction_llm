@@ -104,7 +104,38 @@ Reply with JSON only."""
 EXAMPLES_B = ["K = karst slope", "rocky scree (RS)", "three broods per season", "emergent, submerged or floating",
               "K | karst slope", "brdn", "number of broods", "Aus bus | K | 12.3", "group 2 species were larger",
               "can.dw", "canopy, shrub and litter", "dwarf or giant", "dwarf, canopy"]
-PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B}
+# Prompt c (2026-12-03, written by the user): ordered rules (relationship, ownership, definition vs data, indirect
+# meanings, composite codes, complete meaning, no inference); no examples. Text as the user gave it.
+PROMPT_C = """Below is one column of a table from a scientific paper, and passages from the same paper that may explain some of the column's codes.
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+Passages:
+{passages}
+Codes to explain: {codes}
+For each code, determine what it means in this column, using only the supplied passages.
+Return:
+
+* status: "stated" if the passages establish the meaning of this code for this column's variable; otherwise "not stated"
+* meaning: the complete meaning, using the paper's own wording ("" if not stated)
+* passage: the passage ID, e.g. "P2" ("" if not stated)
+* quote: the shortest source excerpt that supports the meaning ("" if not stated)
+
+Decide whether a meaning is stated using these rules, in order:
+
+1. Find a code-to-meaning relationship. A passage must explain what the code represents. The code merely appearing in a sentence, table, example or list is not enough. A statement that a variable is binary, categorical or divided into groups does not by itself explain what its individual codes mean.
+2. Check that the relationship belongs to this column's variable. Use the column header, caption and the local headings, introductory sentences or labels governing the passage. A header may be an abbreviation or a different wording of the variable's name. The wording need not be identical, but the variable must be identifiable from the paper's context.
+A passage may contain definitions for several variables or several columns. Use only the definitions belonging to this column. Do not select a definition simply because it uses the same code. If the relevant variable cannot be distinguished, answer "not stated".
+3. Distinguish definitions from data. A row pairing a species, sample or observation with a code is normally data, not a definition. A row in a codebook or definitions table that explicitly maps codes to meanings is a definition. The column's own values and example rows are data, not explanations of their meanings.
+4. Allow meanings expressed indirectly but clearly. A code need not appear beside its meaning if the passage clearly identifies the category represented by that code. For example, a code may abbreviate a category in a list. A code may also combine components defined in separate lists, provided the passage's structure makes the relationship clear.
+5. Account for every meaningful component of a composite code. If the code represents more than one dimension, include every component needed to distinguish its meaning. Do not return only a broad parent category while omitting a modifier such as size, stage or type. Combine components only when the source supports each one. If a required component cannot be established, answer "not stated" rather than returning an incomplete meaning.
+6. Copy the complete meaning, not just part of it. Preserve all distinguishing words and qualifiers. Do not shorten a category to its parent group, drop its size or stage, or replace a specific category with a broader description. Copy the paper's wording rather than paraphrasing, changing its grammatical form or supplying a synonym.
+7. Do not infer meanings from the code itself. Do not use general knowledge, conventional 0/1 meanings, the apparent shape of a code, or the frequency of a value. A code's meaning must be supported by the supplied passages.
+
+A code is "not stated" if the passages only mention it, show it in data, describe the variable without mapping its codes, define it for another variable, or do not establish all the components of its meaning.
+Never return the code itself as its meaning. If the paper does not supply a distinct meaning, return "not stated".
+Reply with JSON only."""
+PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B, "c": PROMPT_C}
 
 
 # --- the paper's text ----------------------------------------------------------------------------------------------
