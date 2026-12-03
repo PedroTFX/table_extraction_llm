@@ -79,13 +79,14 @@ def plain(raw):
 
 
 class Text:
-    """Plain text plus a whitespace-free, casefolded copy for finding quotes (db.key form)."""
+    """Plain text plus a whitespace-free, casefolded copy for finding quotes (db.key form). Markdown marks ('*' of
+    emphasis, '\\' of escapes such as 'P\\_E') are skipped in the copy only; the text shown keeps them."""
 
     def __init__(self, raw):
         self.t = plain(raw)
         comp, pos = [], []
         for i, ch in enumerate(self.t):
-            if not ch.isspace():
+            if not ch.isspace() and ch not in "*\\":
                 for c2 in ch.casefold():
                     comp.append(c2)
                     pos.append(i)
@@ -96,7 +97,7 @@ class Text:
         longest cell that is found (6 characters or more)."""
         q = html.unescape(q)
         for cand in [q] + sorted((x.strip() for x in q.split("|") if len(x.strip()) >= 6), key=len, reverse=True):
-            k = db.key(cand)
+            k = db.key(cand).replace("*", "").replace("\\", "")
             if not k:
                 continue
             hits, i = [], self.comp.find(k)
