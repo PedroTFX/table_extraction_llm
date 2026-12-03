@@ -135,7 +135,38 @@ A passage may contain definitions for several variables or several columns. Use 
 A code is "not stated" if the passages only mention it, show it in data, describe the variable without mapping its codes, define it for another variable, or do not establish all the components of its meaning.
 Never return the code itself as its meaning. If the paper does not supply a distinct meaning, return "not stated".
 Reply with JSON only."""
-PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B, "c": PROMPT_C}
+# Prompt d (2026-12-03, written by the user): prompt c reworded, with examples back and rules for group labels and
+# key vs data. Text as given. Its rule-7 example "typical generalists" is a real meaning (Lizee2016 TG).
+PROMPT_D = """Below is one column of a table from a scientific paper, and passages from the same paper that may explain some of the column's codes.
+Column: {header}
+{caption}Values in the column (with how many rows hold each): {values}
+Example rows: {examples}
+Passages:
+{passages}
+Codes to explain: {codes}
+For each code, determine what it means IN THIS COLUMN, using only the supplied passages.
+Return:
+
+* status: "stated" if a passage establishes what this code represents for this column's variable; otherwise "not stated"
+* meaning: the complete category name or definition assigned to the code, using the paper's own wording ("" if not stated)
+* passage: the passage's ID, e.g. "P2" ("" if not stated)
+* quote: the shortest source excerpt that shows the code-to-meaning relationship ("" if not stated)
+
+Apply these rules:
+
+1. A code must be linked to its meaning. Strong evidence includes an explicit mapping such as "K = karst slope", "rocky scree (RS)", "3. three broods per season", or a row in a glossary, key or definitions table. A code merely appearing in a sentence, table, list or example does not establish its meaning.
+2. The mapping must belong to this column's variable. Use the header, caption and relevant local heading to identify the variable being defined. A heading or introduction can establish which variable a key describes, but does not itself define the meanings of the codes. Do not transfer a key from another variable, table, figure or panel, even if it uses the same codes. If the relevant variable cannot be identified, answer "not stated".
+3. Distinguish keys from data. Rows describing species, samples, sites, observations or other records are data, not definitions, even when they contain codes alongside names or other measurements. Treat a row as a definition only when the source explicitly presents it as a key, glossary, codebook, legend or lookup table. The values and example rows supplied above are data, not definitions.
+4. Do not confuse group labels with code meanings. A sentence discussing group 1, group 2 or group 3 does not define the meaning of a numeric code just because the numbers match. The passage must establish that these are the groups represented by this column's codes.
+5. Allow clear abbreviations. A code need not be printed beside its meaning if it is an unambiguous shortened form of a category in an explicit list for this same variable. For example, code "subm" can mean "submerged" in a list of growth forms that explicitly includes "emergent, submerged or floating". Do not infer a mapping from a matching first letter or from general knowledge alone.
+6. Allow composite codes only when the source establishes the combination. If a code combines dimensions such as guild and size, the paper must make clear that the dimensions are combined and the code components must each map unambiguously to their respective categories. Do not combine separate lists simply because their terms appear in the same passage.
+7. Return the category assigned to the code, not its surrounding explanation. Include all distinguishing parts of the category, such as size, stage or type. For example, if the code represents "typical generalists", return "typical generalists", not the longer sentence describing their feeding behaviour. Do not replace a specific category with its parent group, and do not add explanatory details that are not part of the assigned category.
+8. Do not guess. Do not infer meanings from conventional 0/1 meanings, the apparent shape of a code, the frequency of a value, or general scientific knowledge. A statement that a variable is binary or categorical does not define its individual codes.
+
+Answer "not stated" when the passages mention the code without establishing its meaning for this variable, give information about another variable, show the code only in data, or do not establish the necessary components of a composite code.
+Never return the code itself as its meaning. If no distinct meaning is established, return "not stated".
+Reply with JSON only."""
+PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B, "c": PROMPT_C, "d": PROMPT_D}
 
 
 # --- the paper's text ----------------------------------------------------------------------------------------------
