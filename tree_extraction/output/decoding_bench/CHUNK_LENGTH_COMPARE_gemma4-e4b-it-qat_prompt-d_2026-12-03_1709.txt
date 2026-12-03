@@ -1,0 +1,327 @@
+Compare chunk_length_gemma4-e4b-it-qat_2026-12-03_1546_1k-16k.jsonl (a) -> chunk_length_gemma4-e4b-it-qat_prompt-d_2026-12-03_1709.jsonl (b): 408 calls in both
+
+length 1000, key, printed codes: outcome a -> b (codes, rows)
+               right -> right               173 codes   6631 rows
+               right -> unread                3 codes     61 rows   *
+               right -> wrong                 1 codes    387 rows   *
+              unread -> right                 1 codes      5 rows   *
+              unread -> unread                2 codes     18 rows
+               wrong -> right                 3 codes    484 rows   *
+               wrong -> wrong                11 codes    100 rows
+  changed codes (outcome or meaning):
+               right -> right              Espinosa2023 t7c4 'og' rows 7 | gold 'opercular gill' | a 'opercular gill' | b 'Presence of opercular gill' q 'operculiar gill (og), nog: non-opercular gill size.'
+               wrong -> right              Guariento2020 t4c17 '0' rows 378 | gold 'adults feed on flower nectar' | a 'adult moths known to regularly visit rotting fruit' | b 'adult moths feed on flower nectar' q 'Imago_on_non-nectar_food-sources: 0 – adults feed on flower '
+               right -> right              Lizee2016 t6c4 'TG' rows 4 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t6c4 'SeG' rows 1 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t6c4 'RS' rows 2 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t7c5 'TG' rows 12 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t7c5 'RS' rows 5 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t7c5 'SeG' rows 7 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t7c5 'TS' rows 17 | gold 'typical specialists' | a 'typical specialists (TS) which are uni- or bivolti' | b 'typical specialists' q '(i) typical specialists (TS) which are uni- or bivoltine spe'
+               wrong -> right              Noriega2023 t7c11 'endo.sma' rows 99 | gold 'small endocoprids' | a 'endocoprids, and kleptocoprids; as in ref. 71' | b 'small endocoprids' q 'small endocoprids'
+               wrong -> right              Noriega2023 t7c11 'endo.med' rows 7 | gold 'medium endocoprids' | a 'endocoprids, and kleptocoprids; as in ref. 71' | b 'medium endocoprids' q 'medium endocoprids'
+               right -> right              Noriega2023 t7c11 'para.sma' rows 96 | gold 'small paracoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'small paracoprids' q 'small paracoprids'
+               wrong -> wrong              Noriega2023 t7c11 'para.big' rows 29 | gold 'big paracoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'large paracoprids' q 'large paracoprids'
+               wrong -> wrong              Noriega2023 t7c11 'tele.big' rows 7 | gold 'big telecoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'large telecoprids' q 'large telecoprids'
+               right -> right              Noriega2023 t7c11 'tele.sma' rows 9 | gold 'small telecoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'small telecoprids' q 'small telecoprids'
+               right -> right              Noriega2023 t7c11 'tele.med' rows 4 | gold 'medium telecoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'medium telecoprids' q 'medium telecoprids'
+               right -> right              Noriega2023 t7c11 'para.med' rows 32 | gold 'medium paracoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'medium paracoprids' q 'medium paracoprids'
+               right -> right              Noriega2023 t7c11 'klep.sma' rows 3 | gold 'small kleptocoprids' | a 'large, medium, and small paracoprids, telecoprids,' | b 'small kleptocoprids' q 'small kleptocoprids'
+               wrong -> wrong              Noriega2023 t7c11 'endo.big' rows 1 | gold 'big endocoprids' | a 'endocoprids, and kleptocoprids; as in ref. 71' | b 'large endocoprids' q 'large endocoprids'
+               right -> right              Teder2020 t6c6 'AP' rows 28 | gold 'adult within pupal case' | a 'adult within pupal case (classified as adult overw' | b 'adult within pupal case' q 'AP = adult within pupal case (classified as adult overwinter'
+               right -> wrong              Teder2020 t6c9 'M' rows 387 | gold 'multivoltine' | a 'multivoltine' | b 'monophagous' q 'larval diet breadth: M = monophagous'
+              unread -> right              Tonelli2021 t7c13 '8' rows 5 | gold 'Paracoprid 4' | a 'not stated' | b 'Paracoprid 4: small body size species' q '8: Paracoprid 4: small body size species'
+               right -> right              Tonelli2021 t7c13 '5' rows 5 | gold 'Paracoprid 1' | a 'large body size species burying dung rapidly and a' | b 'Paracoprid 1: large body size species burying dung' q '5: Paracoprid 1: large body size species burying dung rapidl'
+               right -> right              Tonelli2021 t7c13 '7' rows 13 | gold 'Paracoprid 3' | a 'small body size species burying dung slowly and at' | b 'Paracoprid 3: small body size species burying dung' q '7: Paracoprid 3: small body size species burying dung slowly'
+               right -> right              Tonelli2021 t7c13 '2' rows 1 | gold 'Telecoprid 2' | a 'medium-little sized beetles which produce brood ba' | b 'Telecoprid 2: medium-little sized beetles which pr' q '2. Telecoprid 2: medium-little sized beetles which produce b'
+               right -> right              Uemori2022 t3c5 '1' rows 45 | gold 'below-ground' | a 'below-ground nesting (including parasitoids of soi' | b 'below-ground nesting' q 'below-ground nesting (including parasitoids of soil insects;'
+               right -> right              Uemori2022 t3c5 '2' rows 17 | gold 'above-ground' | a 'above-ground nesting (e.g. stems and wood; rank 2)' | b 'above-ground nesting' q 'above-ground nesting (e.g. stems and wood; rank 2)'
+               right -> right              Vidal2023 t11c11 '0.0' rows 23 | gold 'no' | a 'No' | b 'Sugary liquids (0) No' q 'Sugary liquids | Categorical | (0) No | liq.die | | (1) Yes '
+               right -> right              Vidal2023 t11c11 '1.0' rows 38 | gold 'yes' | a 'Yes' | b 'Sugary liquids (1) Yes' q 'Sugary liquids | Categorical | (0) No | liq.die | | (1) Yes '
+               right -> unread             Vidal2023 t11c14 '1.0' rows 38 | gold 'low' | a 'Low' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c14 '3.0' rows 13 | gold 'high' | a 'High' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c14 '2.0' rows 10 | gold 'medium' | a 'Medium' | b 'not stated' q ''
+               right -> right              Wallon2024 t35c14 '1' rows 2 | gold 'presence' | a 'Presence ( 1 ) or absence (0) of Iridescence and C' | b 'Presence ( 1 ) or absence (0) of Iridescence and C' q 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col'
+               right -> right              Wallon2024 t35c14 '0' rows 11 | gold 'absence' | a 'Presence ( 1 ) or absence (0) of Iridescence and C' | b 'Presence ( 1 ) or absence (0) of Iridescence and C' q 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle col'
+
+length 1000, key, unprinted codes: outcome a -> b (codes, rows)
+            invented -> invented              2 codes    523 rows
+        other status -> other status          2 codes     62 rows
+  changed codes (outcome or meaning):
+            invented -> invented           Fiedler2021 t7c2 '0' rows 400 | gold 'does not occur in the Palaearctic (no)' | a 'whether the ant association is considered obligate' | b 'not obligate' q 'For each butterfly species its occurrence in gross biogeogra'
+            invented -> invented           Fiedler2021 t7c2 '1' rows 123 | gold 'occurs in the Palaearctic (yes)' | a 'whether the ant association is considered obligate' | b 'obligate' q 'In another column it is given whether the ant association is'
+        other status -> other status       Uemori2022 t3c6 '2' rows 50 | gold 'detritivorous cycle' | a 'herbivorous cycle' | b 'Hokkaido' q 'Distribution index | 1. north of Hokkaido2. Hokkaido3.'
+        other status -> other status       Uemori2022 t3c6 '1' rows 12 | gold 'herbivorous cycle' | a 'herbivorous cycle' | b 'north of Hokkaido' q 'Distribution index | 1. north of Hokkaido2. Hokkaido3.'
+
+length 1000, nokey, printed codes: outcome a -> b (codes, rows)
+               right -> right                 7 codes     76 rows
+               right -> unread                2 codes    200 rows   *
+              unread -> right                 9 codes    162 rows   *
+              unread -> unread              157 codes   7087 rows
+               wrong -> right                 1 codes      7 rows   *
+               wrong -> unread               19 codes    143 rows   *
+               wrong -> wrong                 4 codes     52 rows
+  changed codes (outcome or meaning):
+               right -> unread             AmbspergTraun1991 t0c4 'S' rows 2 | gold 'soil' | a 'soil feeders' | b 'not stated' q ''
+               wrong -> unread             Arnan2012 t5c3 '3' rows 3 | gold 'tens of thousands' | a 'Temperature' | b 'not stated' q ''
+               wrong -> unread             Arnan2012 t5c3 '2' rows 10 | gold 'thousands' | a 'Tree Cover (%)' | b 'not stated' q ''
+               wrong -> unread             Arnan2012 t5c3 '1' rows 17 | gold 'hundreds' | a 'Understory Cover (%)' | b 'not stated' q ''
+               wrong -> unread             Arnan2012 t6c1 '2' rows 14 | gold 'food and/or territory' | a 'defended resources more fiercely than did subordin' | b 'not stated' q 'not stated'
+               wrong -> unread             Arnan2012 t6c1 '1' rows 16 | gold 'none' | a 'defended resources more fiercely than did subordin' | b 'not stated' q 'not stated'
+               wrong -> right              Espinosa2023 t7c4 'og' rows 7 | gold 'opercular gill' | a 'operculiar gill presence' | b 'presence of opercular gill' q 'op.gills = opercular gill presence'
+              unread -> right              Espinosa2023 t7c4 'nog' rows 20 | gold 'non-opercular gill' | a 'not stated' | b 'absence of opercular gill' q 'op.gills = opercular gill presence'
+               right -> unread             Graf2021 t8c1 'SO' rows 198 | gold 'solitary' | a 'Solitary' | b 'not stated' q ''
+              unread -> right              Heiva2013 t0c1 'CCS/SH' rows 1 | gold 'cold-climate specialists and/or shade ha' | a 'CCS/SH cold-climate specialists and/or shade habit' | b 'CCS/SH cold-climate specialists and/or shade habit' q 'CCS/SH cold-climate specialists and/or shade habitats'
+              unread -> right              Heiva2013 t0c1 'C' rows 3 | gold 'cryptic' | a 'C cryptic' | b 'C cryptic' q 'C cryptic'
+              unread -> right              Heiva2013 t0c1 'GO' rows 11 | gold 'generalists and/or opportunistic' | a 'GO generalists and/or opportunistic' | b 'GO generalists and/or opportunistic' q 'GO generalists and/or opportunistic'
+              unread -> right              Heiva2013 t0c1 'HCS/OH' rows 11 | gold 'hot climate specialists and/or open habi' | a 'HCS/OH hot climate specialists and/or open habitat' | b 'HCS/OH hot climate specialists and/or open habitat' q 'HCS/OH hot climate specialists and/or open habitats'
+               wrong -> unread             Lizee2016 t6c4 'TG' rows 4 | gold 'typical generalists' | a 'Most abundant species in urban parks in 2008' | b 'not stated' q ''
+               wrong -> unread             Lizee2016 t6c4 'SeG' rows 1 | gold 'selective generalists' | a 'Most abundant species in urban parks in 2008' | b 'not stated' q ''
+               wrong -> unread             Lizee2016 t6c4 'RS' rows 2 | gold 'rebound specialists' | a 'Most abundant species in urban parks in 2008' | b 'not stated' q ''
+               wrong -> unread             Lizee2016 t6c4 'TS' rows 5 | gold 'typical specialists' | a 'Most abundant species in calcareous massifs in 200' | b 'not stated' q ''
+              unread -> right              Tonelli2021 t7c11 '2' rows 41 | gold 'developed' | a 'not stated' | b 'developed' q 'Zigum (1: underdeveloped; 2: developed 3: epizygum)'
+              unread -> right              Tonelli2021 t7c11 '1' rows 17 | gold 'underdeveloped' | a 'not stated' | b 'underdeveloped' q 'Zigum (1: underdeveloped; 2: developed 3: epizygum)'
+              unread -> right              Tonelli2021 t7c17 '1' rows 49 | gold 'diurnal' | a 'not stated' | b 'diurnal' q '1: diurnal'
+              unread -> right              Tonelli2021 t7c17 '2' rows 9 | gold 'crepuscular/nocturnal' | a 'not stated' | b 'crepuscolar/nocturnal' q '2: crepuscolar/nocturnal'
+               wrong -> unread             Tonelli2021 t7c18 '7' rows 12 | gold 'spring, summer and autumn' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '2' rows 3 | gold 'winter and spring' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '1' rows 9 | gold 'autumn, winter and spring' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '5' rows 20 | gold 'spring and summer' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '14' rows 2 | gold 'all year' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '3' rows 2 | gold 'spring' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '8' rows 5 | gold 'summer and autumn' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Tonelli2021 t7c18 '11' rows 5 | gold 'autumn' | a 'Phenology' | b 'not stated' q 'not stated'
+               wrong -> unread             Wallon2024 t35c14 '1' rows 2 | gold 'presence' | a 'Codes to explain: "1", "0"' | b 'not stated' q 'not stated'
+               wrong -> unread             Wallon2024 t35c14 '0' rows 11 | gold 'absence' | a 'Codes to explain: "1", "0"' | b 'not stated' q 'not stated'
+
+length 1000, nokey, unprinted codes: outcome a -> b (codes, rows)
+            invented -> invented             15 codes    496 rows
+        other status -> other status          2 codes     62 rows
+  right (not stated) -> right (not stated)   19 codes    993 rows
+  changed codes (outcome or meaning):
+            invented -> invented           Fiedler2021 t7c15 '2' rows 54 | gold 'Crematogaster sp.; 1' | a 'Plagiolepis sp., Camponotus fallax' | b 'Myrmica scabrinodis, Lasius alienus, Formica ciner' q 'Polyommatus | dorylas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | '
+  right (not stated) -> right (not stated) Wijas2021 t12c2 'NA' rows 153 | gold 'dung' | a 'NA' | b 'not stated' q ''
+
+length 2000, key, printed codes: outcome a -> b (codes, rows)
+               right -> right               161 codes   6718 rows
+               right -> unread                3 codes     31 rows   *
+               right -> wrong                 3 codes    448 rows   *
+              unread -> unread                5 codes     79 rows
+              unread -> wrong                 4 codes     24 rows   *
+               wrong -> unread                2 codes     42 rows   *
+               wrong -> wrong                18 codes    350 rows
+  changed codes (outcome or meaning):
+               wrong -> wrong              Korosi2022 t5c2 'NO' rows 23 | gold 'narrowly oligophagous' | a 'narrowing oligophagous' | b 'narrow oligophagous' q '(b) Diet: larval diet (M: monophagous, NO: narrowly oligopha'
+               right -> right              Lizee2016 t6c4 'TG' rows 4 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t6c4 'SeG' rows 1 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t6c4 'RS' rows 2 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t6c4 'TS' rows 5 | gold 'typical specialists' | a 'typical specialists (TS) which are uni- or bivolti' | b 'typical specialists' q '(i) typical specialists (TS) which are uni- or bivoltine spe'
+               right -> right              Lizee2016 t7c5 'TG' rows 12 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t7c5 'RS' rows 5 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t7c5 'SeG' rows 7 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t7c5 'TS' rows 17 | gold 'typical specialists' | a 'typical specialists (TS) which are uni- or bivolti' | b 'typical specialists' q '(i) typical specialists (TS) which are uni- or bivoltine spe'
+               wrong -> wrong              Noriega2023 t7c11 'endo.sma' rows 99 | gold 'small endocoprids' | a 'endocoprids' | b 'endocoprid, small' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'endo.med' rows 7 | gold 'medium endocoprids' | a 'endocoprids' | b 'endocoprid, medium' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'para.sma' rows 96 | gold 'small paracoprids' | a 'paracoprids' | b 'paracoprid, small' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'para.big' rows 29 | gold 'big paracoprids' | a 'paracoprids' | b 'paracoprid, large' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'tele.big' rows 7 | gold 'big telecoprids' | a 'telecoprids' | b 'telecoprid, large' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'tele.sma' rows 9 | gold 'small telecoprids' | a 'telecoprids' | b 'telecoprid, small' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'tele.med' rows 4 | gold 'medium telecoprids' | a 'telecoprids' | b 'telecoprid, medium' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'para.med' rows 32 | gold 'medium paracoprids' | a 'paracoprids' | b 'paracoprid, medium' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'klep.sma' rows 3 | gold 'small kleptocoprids' | a 'kleptocoprids' | b 'kleptocoprid, small' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               wrong -> wrong              Noriega2023 t7c11 'endo.big' rows 1 | gold 'big endocoprids' | a 'endocoprids' | b 'endocoprid, large' q 'large, medium, and small paracoprids, telecoprids, endocopri'
+               right -> right              Taillefer2018 t15c3 'S' rows 14 | gold 'specialist (feeds on one genus/type of p' | a 'feed on one genus/type of plant, animal or substra' | b 'Specialist' q 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type '
+               right -> right              Teder2020 t6c8 'M' rows 130 | gold 'monophagous' | a 'larval diet breadth: M = monophagous, O = oligopha' | b 'monophagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> right              Teder2020 t6c8 'O' rows 260 | gold 'oligophagous' | a 'larval diet breadth: M = monophagous, O = oligopha' | b 'oligophagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> right              Teder2020 t6c8 'P' rows 326 | gold 'polyphagous' | a 'larval diet breadth: M = monophagous, O = oligopha' | b 'polyphagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> wrong              Teder2020 t6c9 'M' rows 387 | gold 'multivoltine' | a 'multivoltine' | b 'monophagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+              unread -> wrong              Tonelli2021 t7c13 '8' rows 5 | gold 'Paracoprid 4' | a 'not stated' | b 'Paracoprid 1' q '5. Paracoprid 1: large body size species burying dung rapidl'
+              unread -> wrong              Tonelli2021 t7c13 '5' rows 5 | gold 'Paracoprid 1' | a 'not stated' | b 'Paracoprid 3' q '7. Paracoprid 3: small body size species burying dung slowly'
+              unread -> wrong              Tonelli2021 t7c13 '7' rows 13 | gold 'Paracoprid 3' | a 'not stated' | b 'Telecoprid 2' q '2. Telecoprid 2: medium-little sized beetles which produce b'
+               right -> right              Tonelli2021 t7c13 '10' rows 1 | gold 'Cleptocoprid' | a 'Cleptocoprid: use of brood masses/balls' | b 'Cleptocoprid' q '10. Cleptocoprid: use of brood masses/balls'
+              unread -> wrong              Tonelli2021 t7c13 '2' rows 1 | gold 'Telecoprid 2' | a 'not stated' | b 'Telecoprid 3' q '3. Telecoprid 3: species not producing brood balls but reloc'
+               right -> right              Uemori2022 t3c5 '1' rows 45 | gold 'below-ground' | a 'below-ground nesting (including parasitoids of soi' | b 'below-ground nesting' q 'below-ground nesting (including parasitoids of soil insects;'
+               right -> right              Uemori2022 t3c5 '2' rows 17 | gold 'above-ground' | a 'above-ground nesting (e.g. stems and wood; rank 2)' | b 'above-ground nesting' q 'above-ground nesting (e.g. stems and wood; rank 2)'
+               right -> wrong              Vidal2023 t11c11 '0.0' rows 23 | gold 'no' | a 'No' | b 'Sugary liquids' q '(0) No'
+               right -> wrong              Vidal2023 t11c11 '1.0' rows 38 | gold 'yes' | a 'Yes' | b 'Sugary liquids' q '(1) Yes'
+               wrong -> unread             Vidal2023 t11c8 '1.0' rows 14 | gold 'individual' | a 'Independent colony foundation (ICF)' | b 'not stated' q ''
+               wrong -> unread             Vidal2023 t11c8 '2.0' rows 28 | gold 'group' | a 'Vegetation' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c8 '3.0' rows 18 | gold 'collective' | a 'Collective' | b 'not stated' q ''
+               right -> unread             Wallon2024 t35c14 '1' rows 2 | gold 'presence' | a 'Presence ( 1 ) or absence (0) of Iridescence and C' | b 'not stated' q 'not stated'
+               right -> unread             Wallon2024 t35c14 '0' rows 11 | gold 'absence' | a 'Presence ( 1 ) or absence (0) of Iridescence and C' | b 'not stated' q 'not stated'
+
+length 2000, key, unprinted codes: outcome a -> b (codes, rows)
+        other status -> other status          2 codes     62 rows
+  right (not stated) -> invented              2 codes    523 rows   *
+  changed codes (outcome or meaning):
+  right (not stated) -> invented           Fiedler2021 t7c2 '0' rows 400 | gold 'does not occur in the Palaearctic (no)' | a 'not stated' | b 'occurrence in gross biogeographical regions' q 'For each butterfly species its occurrence in gross biogeogra'
+  right (not stated) -> invented           Fiedler2021 t7c2 '1' rows 123 | gold 'occurs in the Palaearctic (yes)' | a 'not stated' | b 'obligate' q 'In another column it is given whether the ant association is'
+
+length 2000, nokey, printed codes: outcome a -> b (codes, rows)
+               right -> right                 5 codes     89 rows
+               right -> wrong                 1 codes      1 rows   *
+              unread -> right                 9 codes    904 rows   *
+              unread -> unread              161 codes   6211 rows
+              unread -> wrong                10 codes    182 rows   *
+               wrong -> unread                4 codes     39 rows   *
+               wrong -> wrong                 9 codes    301 rows
+  changed codes (outcome or meaning):
+               right -> wrong              AmbspergTraun1991 t0c5 'W' rows 1 | gold 'wood' | a 'wood feeders (live wood and/or' | b 'W' q 'W'
+               wrong -> wrong              AmbspergTraun1991 t0c5 'M' rows 6 | gold 'mound' | a 'interface feeders (extremely decayed wood that has' | b 'M' q 'M'
+              unread -> wrong              AmbspergTraun1991 t0c5 'H' rows 4 | gold 'hypogeal' | a 'not stated' | b 'H' q 'H'
+              unread -> wrong              AmbspergTraun1991 t0c5 'M(O)' rows 5 | gold 'found in mounds of other termites' | a 'not stated' | b 'M(O)' q 'M(O)'
+              unread -> wrong              AmbspergTraun1991 t0c5 'A' rows 1 | gold 'arboreal' | a 'not stated' | b 'A' q 'A'
+               wrong -> wrong              Arnan2012 t5c3 '3' rows 3 | gold 'tens of thousands' | a 'Species of groups 1, 2, 3a and 5 (and especially t' | b 'Species of group 3a' q 'Species of groups 1, 2, 3a and 5 (and especially the two spe'
+               wrong -> wrong              Arnan2012 t5c3 '2' rows 10 | gold 'thousands' | a 'Species of groups 1, 2, 3a and 5 (and especially t' | b 'Species of group 2' q 'Species of groups 1, 2, 3a and 5 (and especially the two spe'
+               wrong -> wrong              Arnan2012 t5c3 '1' rows 17 | gold 'hundreds' | a 'Species of group 1 had the highest degree of polym' | b 'Species of group 1' q 'Species of groups 1, 2, 3a and 5 (and especially the two spe'
+              unread -> right              Forrest2015 t4c10 'poly' rows 89 | gold 'polylectic' | a 'not stated' | b 'polylectic species' q 'oligolectic species (ANOVA, F 2,13 = 1 1, P = 0 37; Fig. 5a)'
+              unread -> wrong              Graf2021 t8c2 'A' rows 94 | gold 'above ground' | a 'not stated' | b 'solitary' q 'Unlike social species, solitary bees were positively associa'
+              unread -> right              Heiva2013 t0c1 'CCS/SH' rows 1 | gold 'cold-climate specialists and/or shade ha' | a 'not stated' | b 'CCS/SH cold-climate specialists and/or shade habit' q 'functional groups (FG) to which they belong (CCS/SH cold-cli'
+              unread -> right              Heiva2013 t0c1 'C' rows 3 | gold 'cryptic' | a 'not stated' | b 'C cryptic' q 'functional groups (FG) to which they belong (CCS/SH cold-cli'
+              unread -> right              Heiva2013 t0c1 'GO' rows 11 | gold 'generalists and/or opportunistic' | a 'not stated' | b 'GO generalists and/or opportunistic' q 'functional groups (FG) to which they belong (CCS/SH cold-cli'
+              unread -> right              Heiva2013 t0c1 'HCS/OH' rows 11 | gold 'hot climate specialists and/or open habi' | a 'not stated' | b 'HCS/OH hot climate specialists and/or open habitat' q 'functional groups (FG) to which they belong (CCS/SH cold-cli'
+              unread -> wrong              Keller1998 t1c6 'I' rows 12 | gold 'found new colonies primarily through ind' | a 'not stated' | b 'Inferred from genetic data on colony composition i' q 'I, D^b | 11, 12 | Inferred from genetic data on colony compo'
+              unread -> wrong              Keller1998 t1c6 'D' rows 3 | gold 'generally use a dependent colony foundin' | a 'not stated' | b 'Inferred from queen turnover' q 'Myrmecia sabuleti | 4.0 | 2.5 | 51 | M, P | 51, 52 | I, D | '
+              unread -> wrong              Keller1998 t1c6 'I, D' rows 3 | gold 'found new colonies independently and dep' | a 'not stated' | b 'Inferred from genetic data on colony composition i' q 'Myrmecia sabuleti | 4.0 | 2.5 | 51 | M, P | 51, 52 | I, D | '
+              unread -> wrong              Keller1998 t1c6 'I, D^b' rows 2 | gold 'found new colonies independently and dep' | a 'not stated' | b 'Inferred from genetic data on colony composition i' q 'ruginodis | | &lt; 1.5 | 11 | M, P | 11, 52 | $I, D^b$ | 11,'
+               wrong -> wrong              Korosi2022 t5c2 'M' rows 11 | gold 'monophagous' | a 'Larval diet' | b 'Larva' q '*Maculinea alcon XER* | 1 | M | Larva | 1 | 1 | 2 | Mac.alc '
+               wrong -> wrong              Korosi2022 t5c2 'O' rows 53 | gold 'oligophagous' | a 'Larval diet' | b 'Larva' q '*Cupido minimus* | 1 | O | Larva | 2 | 2 | 3 | Cup.min | 4 |'
+               wrong -> wrong              Korosi2022 t5c2 'NO' rows 23 | gold 'narrowly oligophagous' | a 'Larval diet' | b 'Larva' q '*Erebia meolans* | 2 | NO | Larva | 1 | 2 | 2 | Ere.meo | 3 '
+               wrong -> wrong              Korosi2022 t5c2 'P' rows 17 | gold 'polyphagous' | a 'Larval diet' | b 'Larva' q '*Melitaea athalia* | 2 | P | Larva | 1 | 3 | 4 | Mel.ath | 1'
+               wrong -> unread             Taillefer2018 t17c1 'SA' rows 1 | gold 'saprophage' | a 'Allotrichoma simplex (Loew)' | b 'not stated' q 'Chymomyza amoena (Loew) | SA | 2.60 | G | NA | I | 2 | C | N'
+               wrong -> unread             Taillefer2018 t17c1 'PH' rows 1 | gold 'phytophage' | a 'Drosophila tripunctata Loew' | b 'not stated' q 'Drosophila tripunctata Loew | PH | 2.27 | NA | NA | R | 2 | '
+              unread -> right              Teder2020 t6c9 'U' rows 344 | gold 'univoltine' | a 'not stated' | b 'univoltine' q 'On the opposite side of the spectrum, many univoltine specie'
+              unread -> right              Teder2020 t6c9 'M' rows 387 | gold 'multivoltine' | a 'not stated' | b 'multivoltine' q 'Recent studies have provided direct evidence that multivolti'
+              unread -> wrong              Tonelli2021 t7c11 '2' rows 41 | gold 'developed' | a 'not stated' | b 'Telecoprid 2: medium-little sized beetles which pr' q '2. Telecoprid 2: medium-little sized beetles which produce b'
+              unread -> wrong              Tonelli2021 t7c11 '1' rows 17 | gold 'underdeveloped' | a 'not stated' | b 'Telecoprid 1: large-sized beetles which produce br' q '1. Telecoprid 1: large-sized beetles which produce brood bal'
+              unread -> right              Tonelli2021 t7c17 '1' rows 49 | gold 'diurnal' | a 'diurnal' | b 'diurnal' q '1: diurnal'
+              unread -> right              Tonelli2021 t7c17 '2' rows 9 | gold 'crepuscular/nocturnal' | a 'crepuscolar/nocturnal' | b 'crepuscolar/nocturnal' q '2: crepuscolar/nocturnal'
+               wrong -> unread             Vidal2023 t12c6 '2.0' rows 23 | gold 'long' | a 'tongue length' | b 'not stated' q 'not stated'
+               wrong -> unread             Vidal2023 t12c6 '1.0' rows 14 | gold 'short' | a 'tongue length' | b 'not stated' q 'not stated'
+
+length 2000, nokey, unprinted codes: outcome a -> b (codes, rows)
+            invented -> right (not stated)    1 codes      9 rows   *
+        other status -> other status          2 codes     62 rows
+  right (not stated) -> invented              1 codes    153 rows   *
+  right (not stated) -> right (not stated)   32 codes   1327 rows
+  changed codes (outcome or meaning):
+            invented -> right (not stated) Schirmel2012 t1c8 'collembola' rows 9 | gold 'collembola specialist' | a 'collembola' | b 'not stated' q ''
+  right (not stated) -> invented           Wijas2021 t12c2 'NA' rows 153 | gold 'dung' | a 'NA' | b 'NA' q 'Macrosubulitermes greavesi | Termitidae | NA | NA | | | |'
+
+length 4000, key, printed codes: outcome a -> b (codes, rows)
+               right -> right               160 codes   6715 rows
+               right -> unread                6 codes    121 rows   *
+               right -> wrong                 2 codes    399 rows   *
+              unread -> unread                2 codes     18 rows
+               wrong -> right                 1 codes      1 rows   *
+               wrong -> wrong                26 codes    471 rows
+  changed codes (outcome or meaning):
+               right -> right              Arnan2012 t5c2 '1' rows 15 | gold 'monomorphism' | a 'monomorphism (e.g. Linepithema humile)' | b 'monomorphism' q '1, monomorphism (e.g. Linepithema humile)'
+               right -> right              Arnan2012 t5c2 '2' rows 6 | gold 'low polymorphism' | a 'low polymorphism (e.g. Tapinoma nigerrimum)' | b 'low polymorphism' q '2, low polymorphism (e.g. Tapinoma nigerrimum)'
+               right -> right              Arnan2012 t5c2 '3' rows 9 | gold 'high polymorphism' | a 'high polymorphism (e.g. Camponotus cruentatus)' | b 'high polymorphism' q '3, high polymorphism (e.g. Camponotus cruentatus)'
+               right -> right              Lizee2016 t6c4 'TG' rows 4 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t6c4 'SeG' rows 1 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t6c4 'RS' rows 2 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t6c4 'TS' rows 5 | gold 'typical specialists' | a 'typical specialists (TS) which are uni- or bivolti' | b 'typical specialists' q '(i) typical specialists (TS) which are uni- or bivoltine spe'
+               right -> right              Lizee2016 t7c5 'TG' rows 12 | gold 'typical generalists' | a 'typical generalists (TG) which are multivoltine sp' | b 'typical generalists' q '(ii) typical generalists (TG) which are multivoltine species'
+               right -> right              Lizee2016 t7c5 'RS' rows 5 | gold 'rebound specialists' | a 'rebound specialists (RS) which are multivoltine sp' | b 'rebound specialists' q '(iii) rebound specialists (RS) which are multivoltine specie'
+               right -> right              Lizee2016 t7c5 'SeG' rows 7 | gold 'selective generalists' | a 'selective generalists (SeG) which are uni- or bivo' | b 'selective generalists' q 'and selective generalists (SeG) which are uni- or bivoltine '
+               right -> right              Lizee2016 t7c5 'TS' rows 17 | gold 'typical specialists' | a 'typical specialists (TS) which are uni- or bivolti' | b 'typical specialists' q '(i) typical specialists (TS) which are uni- or bivoltine spe'
+               wrong -> wrong              Noriega2023 t7c11 'endo.sma' rows 99 | gold 'small endocoprids' | a 'endocoprids (dwellers)' | b 'endocoprid (small)' q 'endocoprids (dwellers)'
+               wrong -> wrong              Noriega2023 t7c11 'endo.med' rows 7 | gold 'medium endocoprids' | a 'endocoprids (dwellers)' | b 'endocoprid (medium)' q 'endocoprids (dwellers)'
+               wrong -> wrong              Noriega2023 t7c11 'para.sma' rows 96 | gold 'small paracoprids' | a 'paracoprids (tunnelers)' | b 'paracoprid (small)' q 'paracoprids (tunnelers)'
+               wrong -> wrong              Noriega2023 t7c11 'para.big' rows 29 | gold 'big paracoprids' | a 'paracoprids (tunnelers)' | b 'paracoprid (large)' q 'paracoprids (tunnelers)'
+               wrong -> wrong              Noriega2023 t7c11 'tele.big' rows 7 | gold 'big telecoprids' | a 'telecoprids (rollers)' | b 'telecoprid (large)' q 'telecoprids (rollers)'
+               wrong -> wrong              Noriega2023 t7c11 'tele.sma' rows 9 | gold 'small telecoprids' | a 'telecoprids (rollers)' | b 'telecoprid (small)' q 'telecoprids (rollers)'
+               wrong -> wrong              Noriega2023 t7c11 'tele.med' rows 4 | gold 'medium telecoprids' | a 'telecoprids (rollers)' | b 'telecoprid (medium)' q 'telecoprids (rollers)'
+               wrong -> wrong              Noriega2023 t7c11 'para.med' rows 32 | gold 'medium paracoprids' | a 'paracoprids (tunnelers)' | b 'paracoprid (medium)' q 'paracoprids (tunnelers)'
+               wrong -> wrong              Noriega2023 t7c11 'klep.sma' rows 3 | gold 'small kleptocoprids' | a 'kleptocoprids (kleptoparasites)' | b 'kleptocoprid (small)' q 'kleptocoprids (kleptoparasites)'
+               wrong -> wrong              Noriega2023 t7c11 'endo.big' rows 1 | gold 'big endocoprids' | a 'endocoprids (dwellers)' | b 'endocoprid (large)' q 'endocoprids (dwellers)'
+               right -> right              Taillefer2018 t15c3 'G' rows 12 | gold 'generalist' | a 'Generalist' | b 'Specialist/ Generalist – G' q 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type '
+               right -> right              Taillefer2018 t15c3 'S' rows 14 | gold 'specialist (feeds on one genus/type of p' | a 'feed on one genus/type of plant, animal or substra' | b 'Specialist/ Generalist – S: feed on one genus/type' q 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type '
+               right -> right              Teder2020 t6c8 'M' rows 130 | gold 'monophagous' | a 'larval diet breadth: monophagous' | b 'monophagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> right              Teder2020 t6c8 'O' rows 260 | gold 'oligophagous' | a 'larval diet breadth: oligophagous' | b 'oligophagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> right              Teder2020 t6c8 'P' rows 326 | gold 'polyphagous' | a 'larval diet breadth: polyphagous' | b 'polyphagous' q 'larval diet breadth: M = monophagous, O = oligophagous, P = '
+               right -> wrong              Teder2020 t6c9 'M' rows 387 | gold 'multivoltine' | a 'multivoltine' | b 'monophagous' q 'larval diet breadth: M = monophagous'
+               wrong -> right              Tonelli2021 t7c13 '10' rows 1 | gold 'Cleptocoprid' | a 'Nest composed of several isolated brood balls loca' | b 'Cleptocoprid: use of brood masses/balls of other s' q '10. Cleptocoprid: use of brood masses/balls of other species'
+               right -> right              Uemori2022 t3c5 '1' rows 45 | gold 'below-ground' | a 'below-ground nesting (including parasitoids of soi' | b 'below-ground nesting' q 'below-ground nesting (including parasitoids of soil insects;'
+               right -> right              Uemori2022 t3c5 '2' rows 17 | gold 'above-ground' | a 'above-ground nesting (e.g. stems and wood; rank 2)' | b 'above-ground nesting' q 'above-ground nesting (e.g. stems and wood; rank 2)'
+               right -> unread             Vidal2023 t11c14 '1.0' rows 38 | gold 'low' | a 'Low' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c14 '3.0' rows 13 | gold 'high' | a 'High' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c14 '2.0' rows 10 | gold 'medium' | a 'Medium' | b 'not stated' q ''
+               right -> unread             Vidal2023 t11c8 '1.0' rows 14 | gold 'individual' | a 'Individual' | b 'not stated' q 'not stated'
+               right -> unread             Vidal2023 t11c8 '2.0' rows 28 | gold 'group' | a 'Group' | b 'not stated' q 'not stated'
+               right -> unread             Vidal2023 t11c8 '3.0' rows 18 | gold 'collective' | a 'Collective' | b 'not stated' q 'not stated'
+               right -> wrong              Vidal2023 t12c5 '2.0' rows 12 | gold 'medium' | a 'Medium' | b 'Snail shells' q '(2) Snail shells'
+
+length 4000, key, unprinted codes: outcome a -> b (codes, rows)
+            invented -> invented              2 codes    523 rows
+        other status -> other status          2 codes     62 rows
+  changed codes (outcome or meaning):
+            invented -> invented           Fiedler2021 t7c2 '0' rows 400 | gold 'does not occur in the Palaearctic (no)' | a 'occurrence in gross biogeographical regions is als' | b 'occurrence in gross biogeographical regions' q 'For each butterfly species its occurrence in gross biogeogra'
+            invented -> invented           Fiedler2021 t7c2 '1' rows 123 | gold 'occurs in the Palaearctic (yes)' | a 'occurrence in gross biogeographical regions is als' | b 'occurrence in gross biogeographical regions' q 'For each butterfly species its occurrence in gross biogeogra'
+        other status -> other status       Uemori2022 t3c6 '2' rows 50 | gold 'detritivorous cycle' | a 'Aculeata feeding flowers and above-ground animals ' | b 'Aculeata feeding flowers and above-ground animals ' q 'Aculeata feeding flowers and above-ground animals (herbivoro'
+
+length 4000, nokey, printed codes: outcome a -> b (codes, rows)
+               right -> right                14 codes     95 rows
+               right -> unread                2 codes     23 rows   *
+               right -> wrong                 1 codes      3 rows   *
+              unread -> right                 8 codes    174 rows   *
+              unread -> unread              145 codes   6830 rows
+              unread -> wrong                 3 codes     28 rows   *
+               wrong -> right                 2 codes     30 rows   *
+               wrong -> unread               13 codes    239 rows   *
+               wrong -> wrong                11 codes    305 rows
+  changed codes (outcome or meaning):
+               right -> right              AmbspergTraun1991 t0c5 'A' rows 1 | gold 'arboreal' | a 'arboreal nester' | b 'arboreal-nesting species' q 'Nasutitermes graveolus was the only arboreal nester, buildin'
+               wrong -> unread             Arnan2012 t5c3 '1' rows 17 | gold 'hundreds' | a 'very different species' | b 'not stated' q ''
+               wrong -> wrong              Arnan2012 t6c1 '1' rows 16 | gold 'none' | a 'polymorphic, dominant ants (Camponotus spp. and Me' | b 'dominant species of groups 1 and 3a, which can dom' q 'In our study, this role is accomplished by dominant species '
+               wrong -> unread             Arnan2012 t6c3 'D' rows 13 | gold 'diurnal' | a 'polymorphic, dominant ants (Camponotus spp. and Me' | b 'not stated' q ''
+               wrong -> unread             Cao2024 t7c2 'Prd' rows 8 | gold 'predators' | a 'feeding guilds' | b 'not stated' q ''
+               wrong -> unread             Cao2024 t7c2 'Shr' rows 12 | gold 'shredders' | a 'feeding guilds' | b 'not stated' q ''
+               wrong -> unread             Cao2024 t7c2 'CG' rows 38 | gold 'collector-gatherers' | a 'feeding guilds' | b 'not stated' q ''
+               wrong -> unread             Cao2024 t7c2 'CF' rows 18 | gold 'collector-filterers' | a 'feeding guilds' | b 'not stated' q ''
+               wrong -> unread             Cao2024 t7c2 'Scr' rows 3 | gold 'scrapers' | a 'feeding guilds' | b 'not stated' q ''
+               right -> unread             Derhe2016 t1c8 'MR' rows 10 | gold 'mid-age restoration' | a 'mid-restoration' | b 'not stated' q 'not stated'
+               right -> unread             Derhe2016 t1c8 'OR' rows 13 | gold 'old restoration' | a 'old restoration' | b 'not stated' q 'not stated'
+               wrong -> unread             Espinosa2023 t7c4 'og' rows 7 | gold 'opercular gill' | a 'operculate gills' | b 'not stated' q ''
+               wrong -> unread             Espinosa2023 t7c4 'nog' rows 20 | gold 'non-opercular gill' | a 'not operculate gills' | b 'not stated' q ''
+               wrong -> wrong              Forrest2015 t4c10 'poly' rows 89 | gold 'polylectic' | a 'dietary specialization (lecty)' | b 'dietary specialization' q 'For all species in the data set (Appendix S2), we compiled i'
+               wrong -> wrong              Forrest2015 t4c10 'oligo' rows 31 | gold 'oligolectic' | a 'dietary specialization (lecty)' | b 'dietary specialization' q 'For all species in the data set (Appendix S2), we compiled i'
+               wrong -> unread             Gathof2022 t6c4 '0' rows 18 | gold 'no' | a 'Migrating' | b 'not stated' q ''
+               wrong -> wrong              Keller1998 t1c6 'I' rows 12 | gold 'found new colonies primarily through ind' | a 'independent founding queens (i.e., those starting ' | b 'independent founding queens' q 'Queen lifespan was also associated with the mode of colony f'
+               right -> wrong              Keller1998 t1c6 'D' rows 3 | gold 'generally use a dependent colony foundin' | a 'dependent founding queens (i.e., those unable to s' | b 'dependent founding queens' q 'Queen lifespan was also associated with the mode of colony f'
+               wrong -> unread             Kratschmer2019 t13c2 'G' rows 24 | gold 'ground-nesting' | a 'Nesting type' | b 'not stated' q ''
+              unread -> unread             Kratschmer2019 t13c2 'A' rows 11 | gold 'above-ground nesting' | a 'Nesting type' | b 'not stated' q ''
+              unread -> unread             Kratschmer2019 t13c2 'P' rows 3 | gold 'parasitic' | a 'Nesting type' | b 'not stated' q ''
+              unread -> wrong              Lizee2016 t7c5 'TG' rows 12 | gold 'typical generalists' | a 'not stated' | b 'TG' q 'Satyrium esculi (Hübner, 1804) | * oligophagous | univoltine'
+               wrong -> wrong              Lizee2016 t7c5 'TS' rows 17 | gold 'typical specialists' | a 'Larval diet' | b 'TS' q 'reducta (Staudinger, 1901) | oligophagous | bivoltine | TS |'
+               wrong -> right              McCune2023 t0c5 'AS' rows 16 | gold 'aquatic saprophagous' | a 'terrestrial saprophagous or coprophagous larvae (t' | b 'aquatic or semiaquatic saprophagous larvae (aquati' q 'Namely, we categorized species in four functional groups: zo'
+               wrong -> right              McCune2023 t0c5 'TS' rows 14 | gold 'terrestrial saprophagous' | a 'aquatic or semiaquatic saprophagous larvae (aquati' | b 'terrestrial saprophagous or coprophagous larvae (t' q 'Namely, we categorized species in four functional groups: zo'
+              unread -> right              Tonelli2021 t7c11 '2' rows 41 | gold 'developed' | a 'not stated' | b 'developed' q 'not stated'
+              unread -> right              Tonelli2021 t7c11 '1' rows 17 | gold 'underdeveloped' | a 'not stated' | b 'underdeveloped' q 'not stated'
+              unread -> right              Tonelli2021 t7c15 '0' rows 33 | gold 'within excrement' | a 'within excrement' | b 'within excrement' q 'N/A'
+              unread -> right              Tonelli2021 t7c15 '1' rows 5 | gold 'dung soil interphase' | a 'dung soil interphase' | b 'dung soil interphase' q 'N/A'
+              unread -> right              Tonelli2021 t7c15 '3' rows 12 | gold 'great depth' | a 'great depth' | b 'great depth' q 'N/A'
+              unread -> right              Tonelli2021 t7c15 '2' rows 8 | gold 'little depth' | a 'little depth' | b 'little depth' q 'N/A'
+              unread -> right              Tonelli2021 t7c17 '1' rows 49 | gold 'diurnal' | a 'not stated' | b 'diurnal' q '1: diurnal'
+              unread -> right              Tonelli2021 t7c17 '2' rows 9 | gold 'crepuscular/nocturnal' | a 'not stated' | b 'crepuscolar/nocturnal' q '2: crepuscolar/nocturnal'
+               wrong -> wrong              Vidal2023 t11c8 '2.0' rows 28 | gold 'group' | a 'Oligolectic' | b 'Long' q '(2) Long'
+               wrong -> unread             Vidal2023 t11c9 '0.0' rows 45 | gold 'no' | a '0.0' | b 'not stated' q ''
+               wrong -> unread             Vidal2023 t11c9 '1.0' rows 16 | gold 'yes' | a '1.0' | b 'not stated' q ''
+              unread -> wrong              Wallon2024 t24c14 'Hdisp' rows 13 | gold 'high dispersal ability' | a 'not stated' | b 'Hdisp' q 'Insecta | Coleoptera | Staphylinidae | Philonthus longicorni'
+              unread -> wrong              Wallon2024 t24c14 'Ldisp' rows 3 | gold 'low dispersal ability' | a 'not stated' | b 'Ldisp' q 'Insecta | Coleoptera | Dryophthoridae | Sphenophorus abbrevi'
+
+length 4000, nokey, unprinted codes: outcome a -> b (codes, rows)
+            invented -> invented              2 codes     74 rows
+            invented -> right (not stated)    1 codes     21 rows   *
+        other status -> other status          2 codes     62 rows
+  right (not stated) -> invented              4 codes    256 rows   *
+  right (not stated) -> right (not stated)   27 codes   1138 rows
+  changed codes (outcome or meaning):
+  right (not stated) -> invented           Viza2023 t7c34 '0.0' rows 19 | gold "has the column's category (1.0) / has no" | a 'not stated' | b 'Perchers' q 'Perchers FB FBP'
+  right (not stated) -> invented           Viza2023 t7c7 '0.0' rows 34 | gold "has the column's category (1.0) / has no" | a 'not stated' | b 'Reduced' q 'and distribution of species categorised as ‘Reduced and disp'
+  right (not stated) -> invented           Viza2023 t7c7 '1.0' rows 50 | gold "has the column's category (1.0) / has no" | a 'not stated' | b 'Reduced and displaced' q 'and distribution of species categorised as ‘Reduced and disp'
+            invented -> right (not stated) Wallon2024 t28c11 '1' rows 21 | gold 'active during the day: yes (1) / no (0)' | a 'Treatment' | b 'not stated' q ''
+  right (not stated) -> invented           Wijas2021 t12c2 'NA' rows 153 | gold 'dung' | a 'NA' | b 'NA' q 'Amitermes viriosus | Termitidae | NA | aboveground | Gay, F.'
+
