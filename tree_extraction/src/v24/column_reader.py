@@ -58,6 +58,7 @@ other code's meaning must fail.
 
     python column_reader.py selftest [papers]     no model -> READER_SELFTEST_<date>.txt
     python column_reader.py run [papers]          gemma -> TREE_OUTPUT/decoding_bench/reader_run_<stamp>.json
+    python column_reader.py run --model M --prompt d [papers]   -> reader_run_<stamp>_<model>_prompt-d.json (2026-12-04)
     python column_reader.py score <run.json>      -> READER_REPORT_<stamp>.txt
 """
 from __future__ import annotations
@@ -79,6 +80,10 @@ OUT = db.OUT
 BUDGET = (8, 6000)
 CONDITIONS = {"codes": "codes", "combined": "header-ranked+abbrev"}
 SKIP = {("Chichorro2022", "t9c41"), ("Chichorro2022", "t9c59")}          # in-row keys, set aside by the user
+# 2026-12-04, with --model / --prompt (the model comparison): also left out, as in chunk_length_test.py
+SKIP_MORE = {("Viza2023", "t5c4")}                     # the GT keyed a model-predictor column by chance
+SKIP_PAPERS = {"Normandin2017", "Harmon2013"}           # the user: not to be used
+MODEL = v1.GEMMA                                        # set by --model
 EXAMPLES = ["K = karst slope", "rocky scree (RS)", "three broods per season", "emergent, submerged or floating"]
 DEFINED = ("defined", "abbreviation")
 NO_MEANING = ("not defined", "convention", "readable")
@@ -120,7 +125,7 @@ SCHEMA = {"type": "object", "required": ["codes"],
 
 def chat(prompt, timeout=900):
     """gemma, one request; -> (parsed JSON or None, usage)."""
-    body = {"model": v1.GEMMA, "stream": False, "format": SCHEMA, "think": False,
+    body = {"model": MODEL, "stream": False, "format": SCHEMA, "think": False,
             "messages": [{"role": "user", "content": prompt}], "options": {"temperature": 0, "num_ctx": 16384}}
     for attempt in range(3):
         try:
@@ -177,12 +182,12 @@ def examples(P, k, c, n=4):
     return "; ".join(out)
 
 
-def prompt_for(P, k, c, col, take):
+def prompt_for(P, k, c, col, take, template=None):
     cnt = collections.Counter(P.body(k, c))
     values = ", ".join(f"{v[:30]} ({n})" for v, n in cnt.most_common(20))
     cap = caption_of(P, k)
     passages = "\n".join(f"P{i} ({where(x['u'])}): {x['text']}" for i, x in enumerate(take, 1))
-    return PROMPT.format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+    return (template or PROMPT).format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
                          values=values, examples=examples(P, k, c), passages=passages or "(none)",
                          codes=", ".join(f'"{code}"' for code in col["codes"]))
 
@@ -344,14 +349,35 @@ def examples_unprinted():
     return hits
 
 
-def cmd_run(papers):
+def cmd_run(args):
+    """run [--model M] [--prompt a|b|c|d] [papers]. Without --model / --prompt: gemma, PROMPT, as on 2026-11-29.
+    With either: the prompts of chunk_length_test.py (a = PROMPT; c and d are the user's), and the papers and
+    columns that test leaves out are left out here too."""
+    global MODEL
+    papers, pk, it = set(), None, iter(args)
+    for a in it:
+        if a == "--model":
+            MODEL = next(it)
+        elif a == "--prompt":
+            pk = next(it)
+        else:
+            papers.add(a)
+    template, tag = PROMPT, ""
+    if pk or MODEL != v1.GEMMA:
+        import chunk_length_test as clt
+        template = clt.PROMPTS[pk or "a"]
+        tag = f"_{MODEL.replace(':', '-').replace('/', '-')}_prompt-{pk or 'a'}"
     hits = examples_unprinted()
     if hits:
         sys.exit(f"prompt examples printed in papers: {hits[:5]}")
+    if pk == "d":                                      # the user's prompt d, run as given: report, do not stop
+        print("prompt d's example 'typical generalists' is printed in Lizee2016 (its TG meaning); run as given", flush=True)
     print(f"prompt examples printed in no paper ({len(list(_paths.PAPERS.glob('*/*_full.md')))} papers checked)", flush=True)
     head = fr.head_runs()
     G = [c for c in db.gold(papers) if (c["paper"], c["column"]) not in SKIP]
-    stamp = time.strftime("%Y-%m-%d_%H%M")
+    if tag:
+        G = [c for c in G if (c["paper"], c["column"]) not in SKIP_MORE and c["paper"] not in SKIP_PAPERS]
+    stamp = time.strftime("%Y-%m-%d_%H%M") + tag
     res = []
     for p in sorted({c["paper"] for c in G}):
         P = db.Paper(p, head)
@@ -363,7 +389,7 @@ def cmd_run(papers):
             for cond, channel in CONDITIONS.items():
                 cands = db.candidates(P, k, c, codes, header, channel)
                 take, used = db.bundle(cands, codes, *BUDGET)
-                prompt = prompt_for(P, k, c, col, take)
+                prompt = prompt_for(P, k, c, col, take, template)
                 t0 = time.time()
                 if prompt in cache:
                     ans, usage, reused = cache[prompt][0], cache[prompt][1], True
@@ -388,7 +414,7 @@ def cmd_run(papers):
                       f"{'(same bundle)' if reused else f'{time.time() - t0:5.1f}s'}  decoded "
                       f"{sum(v['check'] for v in per.values())}/{len(per)}", flush=True)
     f = OUT / f"reader_run_{stamp}.json"
-    f.write_text(json.dumps({"model": v1.GEMMA, "stamp": stamp, "prompt": PROMPT, "budget": BUDGET,
+    f.write_text(json.dumps({"model": MODEL, "stamp": stamp, "prompt": template, "budget": BUDGET,
                              "conditions": CONDITIONS, "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"-> {f}")
     cmd_score(f)
@@ -521,7 +547,7 @@ if __name__ == "__main__":
     if cmd == "selftest":
         cmd_selftest(set(sys.argv[2:]))
     elif cmd == "run":
-        cmd_run(set(sys.argv[2:]))
+        cmd_run(sys.argv[2:])
     elif cmd == "score":
         cmd_score(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
     else:
