@@ -1,0 +1,111 @@
+Chunk-length test: chunk_length_lfm3-1.7b_prompt-b_2026-12-03_1921.jsonl
+model lfm3:1.7b; 408 calls; 73 columns in 30 papers
+
+What the stretch holds: 'key' = the column's key (placed by the gold quotes), 'nokey' = none of its quotes.
+Printed codes (the paper prints their meaning): right / wrong (another meaning) / unread ('not stated').
+  key, key inside = codes whose own gold quote lies inside the stretch; key, key outside = the column's key spot
+  is in the stretch but this code's quote is not (its key is printed elsewhere, or the stretch is too short).
+Unprinted codes (no key in the paper): right = 'not stated', invented = a meaning stated.
+Rows = the column's body rows holding the code (the weight a code has in the output).
+
+KEY IN THE STRETCH: printed codes whose own quote is inside
+ length calls trunc  tokens   sec   right  wrong unread   right rows wrong rows
+   1000    63     0    1017     1   53.6%  13.4%  33.0%        68.8%       6.7%   (codes 194)
+   2000    63     0    1318     1   51.5%   7.7%  40.8%        68.0%       4.8%   (codes 196)
+   4000    63     0    1940     1   54.3%  14.2%  31.5%        60.2%      11.8%   (codes 197)
+
+KEY IN THE STRETCH: printed codes whose own quote is outside
+ length calls trunc  tokens   sec   right  wrong unread   right rows wrong rows
+   1000    63     0    1017     1    0.0%  20.0%  80.0%         0.0%      12.2%   (codes 5)
+   2000    63     0    1318     1    0.0%   0.0% 100.0%         0.0%       0.0%   (codes 3)
+   4000    63     0    1940     1    0.0%   0.0% 100.0%         0.0%       0.0%   (codes 2)
+
+NO KEY IN THE STRETCH: printed codes (right answer: not stated, unless the key is printed again)
+ length calls trunc  tokens   sec   right  wrong unread   right rows wrong rows
+   1000    73     0    1052     1    2.0%  20.6%  77.4%         0.8%      44.3%   (codes 199)
+   2000    73     0    1367     1    4.5%  17.6%  77.9%         1.6%      23.7%   (codes 199)
+   4000    73     0    1990     1    3.0%  33.2%  63.8%         1.1%      40.1%   (codes 199)
+
+UNPRINTED codes (the paper prints no key): invented meanings
+ length             key           nokey
+   1000    0/2     0.0%    6/34   17.6%
+   2000    0/2     0.0%    1/34    2.9%
+   4000    0/2     0.0%    5/34   14.7%
+
+Per column, key condition, printed codes with their quote inside: right/total at each length (w = the stretch is the whole paper)
+column                             1k     2k     4k
+AmbspergTraun1991 t0c4            4/4    4/4    4/4
+AmbspergTraun1991 t0c5            5/5    5/5    4/5
+Arnan2012 t5c2                    3/3    3/3    3/3
+Arnan2012 t5c3                    3/3    3/3    3/3
+Arnan2012 t5c4                    0/2    0/2    0/2
+Arnan2012 t6c1                    0/2    1/2    0/2
+Arnan2012 t6c3                    4/4    4/4    4/4
+Cao2024 t7c1                        -      -      -
+Cao2024 t7c2                      5/5    5/5    5/5
+Cappellari2022 t3c4               2/2    2/2    2/2
+Derhe2016 t1c8                    5/5    5/5    5/5
+Espinosa2023 t7c4                 2/2    2/2    2/2
+Fiedler2021 t7c15                   -      -      -
+Fiedler2021 t7c2                    -      -      -
+Forrest2015 t4c10                 0/2    2/2    0/2
+Gathof2022 t6c4                   0/2    0/2    2/2
+Graf2021 t8c1                     3/4    3/4    3/4
+Graf2021 t8c2                     2/2    2/2    2/2
+Graf2021 t8c3                     2/3    2/3    3/3
+Guariento2020 t4c17               2/2    2/2    0/2
+Guariento2020 t4c7                0/2    0/2    0/2
+Guariento2020 t4c8                0/2    0/2    0/2
+Heiva2013 t0c1                    4/4    4/4    4/4
+Keller1998 t1c4                   2/3    3/3    0/3
+Keller1998 t1c6                   4/4    4/4    4/4
+Korosi2022 t5c2                   0/4    0/4    0/4
+Kratschmer2019 t13c2              3/3    3/3    3/3
+Lizee2016 t6c4                    0/3    4/4    4/4
+Lizee2016 t7c5                    0/4    0/4    4/4
+McCune2023 t0c5                   3/4    3/4    2/4
+Noriega2023 t7c11                0/10   0/10   0/10
+Scalercio2020 t1c8                  -      -      -
+Schirmel2012 t1c8                   -      -      -
+Taillefer2018 t13c8               2/2    0/2    0/2
+Taillefer2018 t15c10              3/3    3/3    3/3
+Taillefer2018 t15c3               1/2    0/2    0/2
+Taillefer2018 t17c1               0/3    0/3    0/3
+Taillefer2018 t8c4                0/3    0/3    0/3
+Taillefer2018 t8c9                3/3    3/3    2/3
+Teder2020 t6c6                    5/5    4/5    5/5
+Teder2020 t6c7                    5/5    4/5    5/5
+Teder2020 t6c8                    3/3    3/3    2/3
+Teder2020 t6c9                    2/2    2/2    2/2
+Tonelli2021 t7c11                 0/2    0/2    0/2
+Tonelli2021 t7c13                 0/4    0/5    0/6
+Tonelli2021 t7c14                 0/6    0/6    0/6
+Tonelli2021 t7c15                 0/4    0/4    4/4
+Tonelli2021 t7c17                 2/2    2/2    2/2
+Tonelli2021 t7c18                 0/8    0/8    0/8
+Uemori2021 t10c6                  0/3    0/3    3/3
+Uemori2022 t3c1                   2/3    2/3    2/3
+Uemori2022 t3c5                   2/2    2/2    2/2
+Uemori2022 t3c6                     -      -      -
+Vidal2023 t11c10                  0/2    0/2    0/2
+Vidal2023 t11c11                  0/2    0/2    0/2
+Vidal2023 t11c14                  0/3    0/3    0/3
+Vidal2023 t11c7                   2/2    2/2    2/2
+Vidal2023 t11c8                   0/3    0/3    0/3
+Vidal2023 t11c9                   2/2    0/2    0/2
+Vidal2023 t12c4                   4/4    0/4    4/4
+Vidal2023 t12c5                   0/4    0/4    0/4
+Vidal2023 t12c6                   0/2    0/2    0/2
+Viza2023 t7c34                      -      -      -
+Viza2023 t7c7                       -      -      -
+Wallon2024 t24c14                 2/2    2/2    2/2
+Wallon2024 t28c10                 2/2    2/2    0/2
+Wallon2024 t28c11                   -      -      -
+Wallon2024 t28c5                    -      -      -
+Wallon2024 t35c14                 0/2    0/2    0/2
+Wallon2024 t35c15                   -      -      -
+Wang2021 t1c4                     2/2    2/2    2/2
+Wang2021 t1c5                     2/2    2/2    2/2
+Wijas2021 t12c2                     -      -      -
+
+printed or unprinted codes whose gold quote was not found in the text (never 'inside'): 2
