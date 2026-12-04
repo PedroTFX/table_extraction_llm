@@ -1,0 +1,239 @@
+column-reading test, granite4.2:8b, run 2026-12-04_1530_granite4.2-8b_prompt-d, budget [8, 6000]; criteria fixed before the run
+
+condition 'codes' (bundle channel 'codes'):
+  defined / abbreviation: 197 codes, 7725 rows
+      right                                       123 codes    4994 rows
+      retrieval failure                            31 codes    1598 rows
+      review                                       23 codes     340 rows
+      grounding: check refused a right answer      15 codes     760 rows
+      reading failure                               5 codes      33 rows
+  no printed meaning: 34 codes, 1489 rows
+      correctly unresolved                         23 codes     519 rows
+      caught by the check                           9 codes     844 rows
+      hallucination                                 2 codes     126 rows
+  compound: 2 codes, 2 rows
+      compound                                      2 codes       2 rows
+  FAIL  C1 reading: right >= 90% of codes with evidence in the bundle: 120/153 (some codes still to judge by eye)
+  PASS  C2 disambiguation: wrong legend <= 3% of codes and <= 1.5% of rows: 0/197 codes, 0/7725 rows (some codes still to judge by eye)
+  PASS  C3 hallucination: <= 2 codes with no printed meaning decoded: 2 (some codes still to judge by eye)
+  FAIL  C4 rows right >= 83% (production 6,192 / 7,444): 4994/7725 (some codes still to judge by eye)
+  calls 73 (+0 reused): seconds median 2.2, max 7.8, total 181; prompt tokens median 1789, max 3032
+
+condition 'combined' (bundle channel 'header-ranked+abbrev'):
+  defined / abbreviation: 197 codes, 7725 rows
+      right                                       127 codes    5804 rows
+      grounding: check refused a right answer      32 codes    1190 rows
+      review                                       18 codes     300 rows
+      reading failure                              14 codes     349 rows
+      retrieval failure                             6 codes      82 rows
+  no printed meaning: 34 codes, 1489 rows
+      correctly unresolved                         30 codes    1427 rows
+      caught by the check                           4 codes      62 rows
+  compound: 2 codes, 2 rows
+      compound                                      2 codes       2 rows
+  FAIL  C1 reading: right >= 90% of codes with evidence in the bundle: 127/176 (some codes still to judge by eye)
+  PASS  C2 disambiguation: wrong legend <= 3% of codes and <= 1.5% of rows: 0/197 codes, 0/7725 rows (some codes still to judge by eye)
+  PASS  C3 hallucination: <= 2 codes with no printed meaning decoded: 0 (some codes still to judge by eye)
+  FAIL  C4 rows right >= 83% (production 6,192 / 7,444): 5804/7725 (some codes still to judge by eye)
+  calls 50 (+23 reused): seconds median 2.2, max 6.9, total 134; prompt tokens median 2035, max 2766
+
+by paper (condition: right / wrong legend / retrieval / reading / grounding refused-right, defined codes; hallucinations):
+  AmbspergTraun1991    codes 9/0/0/0/0; 0   combined 9/0/0/0/0; 0
+  Arnan2012            codes 10/0/0/0/4; 0   combined 5/0/0/0/9; 0
+  Cao2024              codes 4/0/0/0/1; 1   combined 5/0/0/0/0; 0
+  Cappellari2022       codes 2/0/0/0/0; 0   combined 2/0/0/0/0; 0
+  Derhe2016            codes 5/0/0/0/0; 0   combined 5/0/0/0/0; 0
+  Espinosa2023         codes 2/0/0/0/0; 0   combined 2/0/0/0/0; 0
+  Fiedler2021          codes 0/0/0/0/0; 1   combined 0/0/0/0/0; 0
+  Forrest2015          codes 0/0/2/0/0; 0   combined 0/0/0/0/2; 0
+  Gathof2022           codes 0/0/2/0/0; 0   combined 2/0/0/0/0; 0
+  Graf2021             codes 8/0/0/0/0; 0 (review 1)   combined 8/0/0/0/0; 0 (review 1)
+  Guariento2020        codes 2/0/4/0/0; 0   combined 5/0/0/0/1; 0
+  Heiva2013            codes 4/0/0/0/0; 0   combined 4/0/0/0/0; 0
+  Keller1998           codes 4/0/0/1/2; 0   combined 4/0/0/1/2; 0
+  Korosi2022           codes 4/0/0/0/0; 0   combined 4/0/0/0/0; 0
+  Kratschmer2019       codes 3/0/0/0/0; 0   combined 3/0/0/0/0; 0
+  Lizee2016            codes 8/0/0/0/0; 0   combined 8/0/0/0/0; 0
+  McCune2023           codes 4/0/0/0/0; 0   combined 4/0/0/0/0; 0
+  Noriega2023          codes 0/0/10/0/0; 0   combined 0/0/0/10/0; 0
+  Scalercio2020        codes 0/0/0/0/0; 0   combined 0/0/0/0/0; 0
+  Schirmel2012         codes 0/0/0/0/0; 0   combined 0/0/0/0/0; 0
+  Taillefer2018        codes 15/0/0/1/0; 0   combined 14/0/0/0/2; 0
+  Teder2020            codes 11/0/0/0/4; 0   combined 12/0/0/0/3; 0
+  Tonelli2021          codes 13/0/0/3/0; 0 (review 12)   combined 12/0/0/1/9; 0 (review 6)
+  Uemori2021           codes 3/0/0/0/0; 0   combined 3/0/0/0/0; 0
+  Uemori2022           codes 2/0/0/0/2; 0 (review 1)   combined 1/0/0/2/1; 0 (review 1)
+  Vidal2023            codes 2/0/13/0/0; 0 (review 9)   combined 7/0/6/0/1; 0 (review 10)
+  Viza2023             codes 0/0/0/0/0; 0   combined 0/0/0/0/0; 0
+  Wallon2024           codes 4/0/0/0/2; 0   combined 4/0/0/0/2; 0
+  Wang2021             codes 4/0/0/0/0; 0   combined 4/0/0/0/0; 0
+  Wijas2021            codes 0/0/0/0/0; 0   combined 0/0/0/0/0; 0
+
+every code that is not right (or not correctly unresolved), both conditions:
+  [codes] Arnan2012 t5c3 '1' (defined; gold 'hundreds'; evidence in bundle) -> grounding: check refused a right answer: stated 'hundreds of workers' quote '2, thousands of workers; 3, tens of thousands of workers.' [meaning not in the quote]
+  [combined] Arnan2012 t5c3 '3' (defined; gold 'tens of thousands'; evidence in bundle) -> grounding: check refused a right answer: stated 'tens of thousands of workers' quote 'Colony population: 3, tens of thousands of workers.' [quote not printed in the passage]
+  [combined] Arnan2012 t5c3 '2' (defined; gold 'thousands'; evidence in bundle) -> grounding: check refused a right answer: stated 'thousands of workers' quote 'Colony population: 2, thousands of workers;' [quote not printed in the passage]
+  [combined] Arnan2012 t5c3 '1' (defined; gold 'hundreds'; evidence in bundle) -> grounding: check refused a right answer: stated 'hundreds of workers' quote 'Colony population: 1, hundreds of workers;' [quote not printed in the passage]
+  [combined] Arnan2012 t5c4 '2' (defined; gold 'larvae in the nests during the whole year'; evidence in bundle) -> grounding: check refused a right answer: stated 'larvae within the nests during the whole year' quote 'Brood cycle: 1, larvae in the nests from March to September; 2, larvae' [meaning not in the quote]
+  [combined] Arnan2012 t5c4 '1' (defined; gold 'larvae in the nests from March to September'; evidence in bundle) -> grounding: check refused a right answer: stated 'larvae within the nests from March to September' quote 'Brood cycle: 1, larvae in the nests from March to September; 2, larvae' [meaning not in the quote]
+  [combined] Arnan2012 t6c1 '2' (defined; gold 'food and/or territory'; evidence in bundle) -> grounding: check refused a right answer: stated 'food and/or territory' quote '7. Defence of resources: 1, none (only defence of the nest); 2, defenc' [meaning not in the quote]
+  [codes] Arnan2012 t6c3 'CN' (defined; gold 'continuous in spring and nocturnal in summer'; evidence in bundle) -> grounding: check refused a right answer: stated 'continuous in spring and nocturnal in summer' quote 'Daily activity rhythms: CN, continuous in spring and nocturnal in summ' [quote not printed in the passage]
+  [codes] Arnan2012 t6c3 'DC' (defined; gold 'diurnal in spring and continuous or with a midday drop in summer'; evidence in bundle) -> grounding: check refused a right answer: stated 'diurnal in spring and continuous or with a midday drop in su' quote 'Daily activity rhythms: DC, diurnal in spring and continuous or with a' [quote not printed in the passage]
+  [codes] Arnan2012 t6c3 'N' (defined; gold 'nocturnal'; evidence in bundle) -> grounding: check refused a right answer: stated 'nocturnal' quote 'Daily activity rhythms: N, nocturnal' [quote not printed in the passage]
+  [combined] Arnan2012 t6c3 'CN' (defined; gold 'continuous in spring and nocturnal in summer'; evidence in bundle) -> grounding: check refused a right answer: stated 'continuous in spring and nocturnal in summer' quote 'Daily activity rhythms: CN, continuous in spring and nocturnal in summ' [quote not printed in the passage]
+  [combined] Arnan2012 t6c3 'DC' (defined; gold 'diurnal in spring and continuous or with a midday drop in summer'; evidence in bundle) -> grounding: check refused a right answer: stated 'diurnal in spring and continuous or with a midday drop in su' quote 'Daily activity rhythms: DC, diurnal in spring and continuous or with a' [quote not printed in the passage]
+  [combined] Arnan2012 t6c3 'N' (defined; gold 'nocturnal'; evidence in bundle) -> grounding: check refused a right answer: stated 'nocturnal' quote 'Daily activity rhythms: N, nocturnal' [quote not printed in the passage]
+  [codes] Cao2024 t7c1 'M14' (not defined; gold None; evidence n/a bundle) -> hallucination: stated 'morphological type mainly composed of taxa preferring algal-' quote 'The M14 morphological type are mainly composed of taxa preferring alga' [adjacent]
+  [codes] Cao2024 t7c1 'M15' (not defined; gold None; evidence n/a bundle) -> caught by the check: stated 'morphological type having narrow or foot-shaped ventromental' quote 'M15 is a morphological type having narrow or foot-shaped ventromental ' [code and meaning not linked in the quote]
+  [codes] Cao2024 t7c2 'CG' (defined; gold 'collector-gatherers'; evidence in bundle) -> grounding: check refused a right answer: stated 'Collector-gatherers' quote 'Collector-filterers CF Shredders Shr Predators Prd' [meaning not in the quote]
+  [codes] Fiedler2021 t7c15 '1' (readable; gold None; evidence n/a bundle) -> caught by the check: stated 'single ant genus affiliation' quote 'obligate myrmecophiles are essentially affiliated with ant species wit' [meaning not in the quote]
+  [codes] Fiedler2021 t7c15 '3' (readable; gold None; evidence n/a bundle) -> caught by the check: stated 'affiliated with ant species within just one single genus eac' quote 'obligate myrmecophiles are essentially affiliated with ant species wit' [code and meaning not linked in the quote]
+  [codes] Fiedler2021 t7c2 '0' (convention; gold 'does not occur in the Palaearctic (no)'; evidence n/a bundle) -> caught by the check: stated 'not obligate' quote 'In another column it is given whether the ant association is considere' [meaning not in the quote]
+  [codes] Fiedler2021 t7c2 '1' (convention; gold 'occurs in the Palaearctic (yes)'; evidence n/a bundle) -> hallucination: stated 'obligate' quote 'In another column it is given whether the ant association is considere' [adjacent]
+  [codes] Forrest2015 t4c10 'poly' (abbreviation; gold 'polylectic'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Forrest2015 t4c10 'oligo' (abbreviation; gold 'oligolectic'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Forrest2015 t4c10 'poly' (abbreviation; gold 'polylectic'; evidence in bundle) -> grounding: check refused a right answer: stated 'polylectic' quote 'Lecty (oligolectic or polylectic)' [quote not printed in the passage]
+  [combined] Forrest2015 t4c10 'oligo' (abbreviation; gold 'oligolectic'; evidence in bundle) -> grounding: check refused a right answer: stated 'oligolectic' quote 'Lecty (oligolectic or polylectic)' [quote not printed in the passage]
+  [codes] Gathof2022 t6c4 '0' (defined; gold 'no'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Gathof2022 t6c4 '1' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Graf2021 t8c1 'P_E' (defined; gold 'primitively eussocial'; evidence in bundle) -> review: stated 'primitively eusocial' quote '(P_E) primitively eussocial' [meaning not in the quote]
+  [combined] Graf2021 t8c1 'P_E' (defined; gold 'primitively eussocial'; evidence in bundle) -> review: stated 'primitively eusocial' quote '(P_E) primitively eussocial' [meaning not in the quote]
+  [codes] Guariento2020 t4c7 '0' (defined; gold 'no hibernation in larval stage recorded'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Guariento2020 t4c7 '1' (defined; gold 'hibernation in larval stage recorded'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [combined] Guariento2020 t4c7 '1' (defined; gold 'hibernation in larval stage recorded'; evidence in bundle) -> grounding: check refused a right answer: stated 'hibernation in larval stage recorded' quote 'Hibernation_Larva: 1 – hibernation in larval stage recorded' [quote not printed in the passage]
+  [codes] Guariento2020 t4c8 '1' (defined; gold 'hibernation in pupal stage recorded'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Guariento2020 t4c8 '0' (defined; gold 'no hibernation in pupal stage recorded'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; evidence in bundle) -> grounding: check refused a right answer: stated 'species that commonly have both monogyne and polygyne coloni' quote 'Species that commonly have both monogyne and polygyne colonies are ref' [code and meaning not linked in the quote]
+  [combined] Keller1998 t1c4 'M, P' (defined; gold 'commonly both monogyne and polygyne colonies'; evidence in bundle) -> grounding: check refused a right answer: stated 'species that commonly have both monogyne and polygyne coloni' quote 'Species that commonly have both monogyne and polygyne colonies are ref' [code and meaning not linked in the quote]
+  [codes] Keller1998 t1c6 'I, D' (defined; gold 'found new colonies independently and dependently'; evidence in bundle) -> grounding: check refused a right answer: stated 'species that found new colonies independently and dependentl' quote 'Similarly, species that found new colonies independently and dependent' [code and meaning not linked in the quote]
+  [codes] Keller1998 t1c6 'I, D^b' (defined; gold 'found new colonies independently and dependently'; evidence in bundle) -> reading failure: not stated 'species that found new colonies independently and dependentl' quote 'Similarly, species that found new colonies independently and dependent' [not stated]
+  [combined] Keller1998 t1c6 'I, D' (defined; gold 'found new colonies independently and dependently'; evidence in bundle) -> grounding: check refused a right answer: stated 'species that found new colonies independently and dependentl' quote 'Similarly, species that found new colonies independently and dependent' [code and meaning not linked in the quote]
+  [combined] Keller1998 t1c6 'I, D^b' (defined; gold 'found new colonies independently and dependently'; evidence in bundle) -> reading failure: not stated 'species that found new colonies independently and dependentl' quote 'I: species that found new colonies primarily through independent colon' [not stated]
+  [codes] Noriega2023 t7c11 'endo.sma' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'endo.med' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'para.sma' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'para.big' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'tele.big' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'tele.sma' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'tele.med' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'para.med' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'klep.sma' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Noriega2023 t7c11 'endo.big' (abbreviation; gold None; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Noriega2023 t7c11 'endo.sma' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'endocoprids small' quote 'endocoprids (dwellers), and ... small: <10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'endo.med' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'endocoprids medium' quote 'medium: 18.0 mm to 10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'para.sma' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'paracoprids small' quote 'small: <10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'para.big' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'paracoprids large' quote 'large: >18.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'tele.big' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'telecoprids large' quote 'large: >18.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'tele.sma' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'telecoprids small' quote 'small: <10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'tele.med' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'telecoprids medium' quote 'medium: 18.0 mm to 10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'para.med' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'paracoprids medium' quote 'medium: 18.0 mm to 10.0 mm' [not stated]
+  [combined] Noriega2023 t7c11 'klep.sma' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'kleptocoprids small' quote 'kleptocoprids (kleptoparasites)' [not stated]
+  [combined] Noriega2023 t7c11 'endo.big' (abbreviation; gold None; evidence in bundle) -> reading failure: not stated 'endocoprids large' quote 'large: >18.0 mm' [not stated]
+  [codes] Taillefer2018 t15c3 'G' (abbreviation; gold 'generalist'; evidence in bundle) -> reading failure: not stated 'feed on multiple genera/types of plant, animal or substrate ' quote '' [not stated]
+  [combined] Taillefer2018 t15c3 'G' (abbreviation; gold 'generalist'; evidence in bundle) -> grounding: check refused a right answer: stated 'Generalist' quote 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, ' [code and meaning not linked in the quote]
+  [combined] Taillefer2018 t15c3 'S' (defined; gold 'specialist (feeds on one genus/type of plant, animal or substrate)'; evidence in bundle) -> grounding: check refused a right answer: stated 'Specialist' quote 'Spe/Gen: Specialist/ Generalist – S: feed on one genus/type of plant, ' [code and meaning not linked in the quote]
+  [codes] Teder2020 t6c6 'P' (defined; gold 'pupa'; evidence in bundle) -> grounding: check refused a right answer: stated 'pupa' quote 'overwintering stage: P = pupa' [quote not printed in the passage]
+  [codes] Teder2020 t6c6 'L' (defined; gold 'larva'; evidence in bundle) -> grounding: check refused a right answer: stated 'larva' quote 'overwintering stage: L = larva' [quote not printed in the passage]
+  [codes] Teder2020 t6c6 'A' (defined; gold 'adult'; evidence in bundle) -> grounding: check refused a right answer: stated 'adult' quote 'overwintering stage: A = adult' [quote not printed in the passage]
+  [codes] Teder2020 t6c6 'LP' (compound; gold 'larva / pupa'; evidence n/a bundle) -> compound: not stated 'not stated' quote '' [not stated]
+  [codes] Teder2020 t6c6 'EL' (compound; gold 'egg / larva'; evidence n/a bundle) -> compound: not stated 'not stated' quote '' [not stated]
+  [codes] Teder2020 t6c6 'AP' (defined; gold 'adult within pupal case'; evidence in bundle) -> grounding: check refused a right answer: stated 'adult within pupal case (classified as adult overwinterers i' quote 'overwintering stage: AP = adult within pupal case (classified as adult' [quote not printed in the passage]
+  [combined] Teder2020 t6c6 'P' (defined; gold 'pupa'; evidence in bundle) -> grounding: check refused a right answer: stated 'pupa' quote 'overwintering stage: P = pupa' [quote not printed in the passage]
+  [combined] Teder2020 t6c6 'L' (defined; gold 'larva'; evidence in bundle) -> grounding: check refused a right answer: stated 'larva' quote 'overwintering stage: L = larva' [quote not printed in the passage]
+  [combined] Teder2020 t6c6 'A' (defined; gold 'adult'; evidence in bundle) -> grounding: check refused a right answer: stated 'adult' quote 'overwintering stage: A = adult' [quote not printed in the passage]
+  [combined] Teder2020 t6c6 'LP' (compound; gold 'larva / pupa'; evidence n/a bundle) -> compound: not stated '' quote '' [not stated]
+  [combined] Teder2020 t6c6 'EL' (compound; gold 'egg / larva'; evidence n/a bundle) -> compound: not stated '' quote '' [not stated]
+  [codes] Tonelli2021 t7c13 '11' (defined; gold 'No-nest building'; evidence in bundle) -> review: stated 'Nest composed of several brood balls per chamber located und' quote '11. Nest composed of several brood balls per chamber located undergrou' [adjacent]
+  [codes] Tonelli2021 t7c13 '8' (defined; gold 'Paracoprid 4'; evidence in bundle) -> review: stated 'Nest composed of several isolated brood masses located under' quote '8. Nest composed of several isolated brood masses located underground ' [quote not printed in the passage]
+  [codes] Tonelli2021 t7c13 '5' (defined; gold 'Paracoprid 1'; evidence in bundle) -> review: stated 'Nest composed of a single brood mass located within the excr' quote '1. Nest composed of a single brood mass located within the excrement' [code and meaning not linked in the quote]
+  [codes] Tonelli2021 t7c13 '7' (defined; gold 'Paracoprid 3'; evidence in bundle) -> review: stated 'Nest composed of several brood masses located within the exc' quote '2. Nest composed of several brood masses located within the excrement' [code and meaning not linked in the quote]
+  [codes] Tonelli2021 t7c13 '10' (defined; gold 'Cleptocoprid'; evidence in bundle) -> review: stated 'Nest composed of several isolated brood balls located underg' quote '10. Nest composed of several isolated brood balls located underground ' [adjacent]
+  [codes] Tonelli2021 t7c13 '2' (defined; gold 'Telecoprid 2'; evidence in bundle) -> review: stated 'Nest composed of several brood masses located within the exc' quote '2. Nest composed of several brood masses located within the excrement' [adjacent]
+  [combined] Tonelli2021 t7c13 '8' (defined; gold 'Paracoprid 4'; evidence not in bundle) -> grounding: check refused a right answer: stated 'Paracoprid with small body size burying dung slowly and at s' quote '8 (Paracoprid with small body size burying dung slowly and at shallow ' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c13 '5' (defined; gold 'Paracoprid 1'; evidence not in bundle) -> review: stated 'Paracoprid with large body size' quote '5 (Paracoprid with large body size)' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c13 '7' (defined; gold 'Paracoprid 3'; evidence not in bundle) -> grounding: check refused a right answer: stated 'Paracoprid with small body size burying dung slowly and at s' quote '8 (Paracoprid with small body size burying dung slowly and at shallow ' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c13 '10' (defined; gold 'Cleptocoprid'; evidence in bundle) -> review: stated 'Nest composed of several isolated brood balls located underg' quote '10. Nest composed of several isolated brood balls located underground ' [adjacent]
+  [combined] Tonelli2021 t7c13 '2' (defined; gold 'Telecoprid 2'; evidence not in bundle) -> review: stated 'Telecoprid medium-little sized' quote '2 (Telecoprid medium-little sized)' [code and meaning not linked in the quote]
+  [codes] Tonelli2021 t7c14 '0' (defined; gold 'no-nester'; evidence not in bundle) -> review: stated 'within excrement' quote '0=within excrement' [adjacent]
+  [codes] Tonelli2021 t7c14 '1' (defined; gold 'nest composed of a single brood mass located within the excrement'; evidence in bundle) -> review: stated 'dung soil interphase' quote '1=dung soil interphase' [adjacent]
+  [codes] Tonelli2021 t7c14 '3' (defined; gold 'nest composed of a single brood mass located underground in a simple nest'; evidence in bundle) -> review: stated 'great depth' quote '3=great depth' [adjacent]
+  [codes] Tonelli2021 t7c14 '5' (defined; gold 'nest composed of several isolated brood masses located underground in a compound nest'; evidence in bundle) -> reading failure: not stated 'unknown' quote '' [not stated]
+  [codes] Tonelli2021 t7c14 '9' (defined; gold 'nest composed of several brood balls per chamber located underground in a simple nest'; evidence in bundle) -> reading failure: not stated 'unknown' quote '' [not stated]
+  [codes] Tonelli2021 t7c14 '7' (defined; gold 'nest composed of a single brood ball located underground in a simple nest'; evidence in bundle) -> reading failure: not stated 'unknown' quote '' [not stated]
+  [combined] Tonelli2021 t7c14 '0' (defined; gold 'no-nester'; evidence not in bundle) -> review: stated 'within excrement' quote '0=within excrement' [adjacent]
+  [combined] Tonelli2021 t7c14 '1' (defined; gold 'nest composed of a single brood mass located within the excrement'; evidence in bundle) -> review: stated 'dung-soil interphase' quote '1=dung soil interphase' [meaning not in the quote]
+  [combined] Tonelli2021 t7c14 '3' (defined; gold 'nest composed of a single brood mass located underground in a simple nest'; evidence in bundle) -> review: stated 'great depth' quote '3) great depth' [adjacent]
+  [combined] Tonelli2021 t7c14 '5' (defined; gold 'nest composed of several isolated brood masses located underground in a compound nest'; evidence in bundle) -> grounding: check refused a right answer: stated 'several isolated brood masses located underground in a compo' quote '5. Nest composed of several isolated brood masses located underground ' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c14 '9' (defined; gold 'nest composed of several brood balls per chamber located underground in a simple nest'; evidence in bundle) -> grounding: check refused a right answer: stated 'several brood balls per chamber located underground in a sim' quote '9. Nest composed of several brood balls per chamber located undergroun' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c14 '7' (defined; gold 'nest composed of a single brood ball located underground in a simple nest'; evidence in bundle) -> grounding: check refused a right answer: stated 'single brood ball located underground in a simple nest' quote '7. Nest composed of a single brood ball located underground in a simpl' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c17 '2' (defined; gold 'crepuscular/nocturnal'; evidence in bundle) -> grounding: check refused a right answer: stated 'crepuscolar/nocturnal' quote 'we categorized the species as either 1) diurnal or 2) crepuscular/noct' [meaning not in the quote]
+  [codes] Tonelli2021 t7c18 '2' (defined; gold 'winter and spring'; evidence in bundle) -> review: stated 'Nest composed of several brood masses located within the exc' quote '2. Nest composed of several brood masses located within the excrement' [adjacent]
+  [codes] Tonelli2021 t7c18 '1' (defined; gold 'autumn, winter and spring'; evidence in bundle) -> review: stated 'Nest composed of a single brood mass located within the excr' quote '1. Nest composed of a single brood mass located within the excrement' [adjacent]
+  [codes] Tonelli2021 t7c18 '5' (defined; gold 'spring and summer'; evidence in bundle) -> review: stated 'Nest composed of several isolated brood masses located under' quote '5. Nest composed of several isolated brood masses located underground ' [adjacent]
+  [combined] Tonelli2021 t7c18 '1' (defined; gold 'autumn, winter and spring'; evidence in bundle) -> grounding: check refused a right answer: stated 'Autumn, winter and spring' quote 'Phenology 1 (Autumn, winter and spring)' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c18 '5' (defined; gold 'spring and summer'; evidence in bundle) -> reading failure: not stated 'Summer and autumn' quote 'Phenology 8 (Summer and autumn)' [not stated]
+  [combined] Tonelli2021 t7c18 '14' (defined; gold 'all year'; evidence in bundle) -> grounding: check refused a right answer: stated 'All year' quote 'Phenology 14 (All year)' [code and meaning not linked in the quote]
+  [combined] Tonelli2021 t7c18 '8' (defined; gold 'summer and autumn'; evidence in bundle) -> grounding: check refused a right answer: stated 'Summer and autumn' quote 'Phenology 8 (Summer and autumn)' [code and meaning not linked in the quote]
+  [codes] Uemori2022 t3c1 '1' (defined; gold 'herbivorous'; evidence in bundle) -> review: stated 'pollinator bees' quote '1. herbivorous 2. primary predators 3. hyper predators' [meaning not in the quote]
+  [combined] Uemori2022 t3c1 '2' (defined; gold 'primary predators'; evidence in bundle) -> reading failure: not stated 'primary predators' quote 'primary predators feeding on' [not stated]
+  [combined] Uemori2022 t3c1 '3' (defined; gold 'hyper predators'; evidence in bundle) -> reading failure: not stated 'hyper predators' quote 'hyper predators feeding' [not stated]
+  [combined] Uemori2022 t3c1 '1' (defined; gold 'herbivorous'; evidence in bundle) -> review: stated 'pollinator bees' quote 'pollinator bees (rank 1)' [code and meaning not linked in the quote]
+  [codes] Uemori2022 t3c5 '1' (defined; gold 'below-ground'; evidence in bundle) -> grounding: check refused a right answer: stated 'below-ground nesting (including parasitoids of soil insects)' quote 'below-ground nesting (including parasitoids of soil insects; rank 1)' [code and meaning not linked in the quote]
+  [codes] Uemori2022 t3c5 '2' (defined; gold 'above-ground'; evidence in bundle) -> grounding: check refused a right answer: stated 'above-ground nesting (e.g. stems and wood)' quote 'above-ground nesting (e.g. stems and wood; rank 2)' [code and meaning not linked in the quote]
+  [combined] Uemori2022 t3c5 '1' (defined; gold 'below-ground'; evidence in bundle) -> grounding: check refused a right answer: stated 'below-ground' quote 'Nesting position | 1. below-ground2. above-ground' [meaning not in the quote]
+  [codes] Uemori2022 t3c6 '2' (conflicting; gold 'detritivorous cycle'; evidence n/a bundle) -> compound: stated 'herbivorous cycle' quote 'Aculeata feeding flowers and above-ground animals (herbivorous cycle; ' [code and meaning not linked in the quote]
+  [codes] Uemori2022 t3c6 '1' (conflicting; gold 'herbivorous cycle'; evidence n/a bundle) -> compound: stated 'detritivorous cycle' quote 'Aculeata feeding soil animals (detritivorous cycle; as in beetle larva' [code and meaning not linked in the quote]
+  [combined] Uemori2022 t3c6 '2' (conflicting; gold 'detritivorous cycle'; evidence n/a bundle) -> compound: stated 'herbivorous cycle' quote 'Aculeata feeding flowers and above-ground animals (herbivorous cycle; ' [code and meaning not linked in the quote]
+  [combined] Uemori2022 t3c6 '1' (conflicting; gold 'herbivorous cycle'; evidence n/a bundle) -> compound: stated 'detritivorous cycle' quote 'Aculeata feeding soil animals (detritivorous cycle; as in beetle larva' [code and meaning not linked in the quote]
+  [codes] Vidal2023 t11c10 '1.0' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Vidal2023 t11c10 '0.0' (defined; gold 'no'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Vidal2023 t11c10 '1.0' (defined; gold 'yes'; evidence not in bundle) -> review: stated 'No' quote 'Insects | Categorical | (0) No | ins.die' [code and meaning not linked in the quote]
+  [codes] Vidal2023 t11c11 '0.0' (defined; gold 'no'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Vidal2023 t11c11 '1.0' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Vidal2023 t11c11 '1.0' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated 'Yes' quote 'Sugary liquids | Categorical | (0) No | liq.die' [not stated]
+  [codes] Vidal2023 t11c14 '1.0' (defined; gold 'low'; evidence not in bundle) -> review: stated 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' [adjacent]
+  [codes] Vidal2023 t11c14 '3.0' (defined; gold 'high'; evidence not in bundle) -> review: stated 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' [adjacent]
+  [codes] Vidal2023 t11c14 '2.0' (defined; gold 'medium'; evidence not in bundle) -> review: stated 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' [adjacent]
+  [combined] Vidal2023 t11c14 '1.0' (defined; gold 'low'; evidence not in bundle) -> review: stated 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' [adjacent]
+  [combined] Vidal2023 t11c14 '3.0' (defined; gold 'high'; evidence not in bundle) -> review: stated 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' [adjacent]
+  [combined] Vidal2023 t11c14 '2.0' (defined; gold 'medium'; evidence not in bundle) -> review: stated 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' [adjacent]
+  [codes] Vidal2023 t11c8 '1.0' (defined; gold 'individual'; evidence not in bundle) -> review: stated 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' [adjacent]
+  [codes] Vidal2023 t11c8 '2.0' (defined; gold 'group'; evidence not in bundle) -> review: stated 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' [adjacent]
+  [codes] Vidal2023 t11c8 '3.0' (defined; gold 'collective'; evidence not in bundle) -> review: stated 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' [adjacent]
+  [combined] Vidal2023 t11c8 '1.0' (defined; gold 'individual'; evidence not in bundle) -> review: stated 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' [adjacent]
+  [combined] Vidal2023 t11c8 '2.0' (defined; gold 'group'; evidence not in bundle) -> review: stated 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' [adjacent]
+  [combined] Vidal2023 t11c8 '3.0' (defined; gold 'collective'; evidence not in bundle) -> review: stated 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' [adjacent]
+  [codes] Vidal2023 t11c9 '0.0' (defined; gold 'no'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Vidal2023 t11c9 '1.0' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Vidal2023 t11c9 '1.0' (defined; gold 'yes'; evidence not in bundle) -> retrieval failure: not stated 'Yes' quote '' [not stated]
+  [codes] Vidal2023 t12c4 '0.0' (defined; gold 'ground'; evidence not in bundle) -> review: stated 'fire occurred 0 to 4 years ago' quote 'category 1—fire occurred 0 to 4 years ago' [code and meaning not linked in the quote]
+  [codes] Vidal2023 t12c4 '2.0' (defined; gold 'snail shells'; evidence not in bundle) -> review: stated 'fire occurred 7 to 12 years ago' quote 'category 2—fire occurred 7 to 12 years ago' [adjacent]
+  [codes] Vidal2023 t12c4 '3.0' (defined; gold 'hives'; evidence not in bundle) -> review: stated 'fire occurred 15 to 41 years ago' quote 'category 3—fire occurred 15 to 41 years ago' [adjacent]
+  [codes] Vidal2023 t12c4 '1.0' (defined; gold 'wood'; evidence not in bundle) -> retrieval failure: not stated 'not explicitly defined for nest_site in the passages' quote '' [not stated]
+  [combined] Vidal2023 t12c4 '0.0' (defined; gold 'ground'; evidence in bundle) -> grounding: check refused a right answer: stated 'Ground' quote 'Nesting site | Categorical | (0) Ground' [quote not printed in the passage]
+  [combined] Vidal2023 t12c4 '2.0' (defined; gold 'snail shells'; evidence not in bundle) -> review: stated 'nes.sit' quote 'Nesting site<sup>a</sup> | Categorical | (0) Ground | nes.sit' [code and meaning not linked in the quote]
+  [combined] Vidal2023 t12c4 '3.0' (defined; gold 'hives'; evidence not in bundle) -> retrieval failure: not stated 'undefined' quote '' [not stated]
+  [combined] Vidal2023 t12c4 '1.0' (defined; gold 'wood'; evidence not in bundle) -> review: stated 'Monodomy' quote 'Number of nests | Categorical | (0) Monodomy' [code and meaning not linked in the quote]
+  [codes] Vidal2023 t12c5 '2.0' (defined; gold 'medium'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Vidal2023 t12c5 '1.0' (defined; gold 'small'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Vidal2023 t12c5 '3.0' (defined; gold 'large'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Vidal2023 t12c5 '0.0' (defined; gold 'very small'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [combined] Vidal2023 t12c5 '2.0' (defined; gold 'medium'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Vidal2023 t12c5 '1.0' (defined; gold 'small'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [combined] Vidal2023 t12c5 '3.0' (defined; gold 'large'; evidence not in bundle) -> retrieval failure: not stated '' quote '' [not stated]
+  [codes] Vidal2023 t12c6 '2.0' (defined; gold 'long'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [codes] Vidal2023 t12c6 '1.0' (defined; gold 'short'; evidence not in bundle) -> retrieval failure: not stated 'not stated' quote '' [not stated]
+  [combined] Vidal2023 t12c6 '2.0' (defined; gold 'long'; evidence not in bundle) -> review: stated 'Short' quote 'Tongue length<sup>a,e</sup> | Categorical | (1) Short | ton.len' [code and meaning not linked in the quote]
+  [codes] Wallon2024 t28c11 '1' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Presence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t28c11 '0' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t28c11 '1' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Presence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t28c11 '0' (convention; gold 'active during the day: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Presence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t28c5 '0' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t28c5 '1' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Presence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t28c5 '0' (convention; gold 'feeds on plants: yes (1) / no (0)'; evidence n/a bundle) -> caught by the check: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t35c14 '1' (defined; gold 'presence'; evidence in bundle) -> grounding: check refused a right answer: stated 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t35c14 '0' (defined; gold 'absence'; evidence in bundle) -> grounding: check refused a right answer: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t35c14 '1' (defined; gold 'presence'; evidence in bundle) -> grounding: check refused a right answer: stated 'Presence (1) or absence (0) of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [combined] Wallon2024 t35c14 '0' (defined; gold 'absence'; evidence in bundle) -> grounding: check refused a right answer: stated 'Absence of Iridescence and Cuticle color' quote 'Presence ( 1 ) or absence (0) of Iridescence and Cuticle color (Color)' [meaning not in the quote]
+  [codes] Wallon2024 t35c15 'ReddishBrown' (readable; gold None; evidence n/a bundle) -> caught by the check: stated 'Reddish brown coloration' quote 'ReddishBrown' [code and meaning not linked in the quote]
