@@ -60,6 +60,10 @@ other code's meaning must fail.
     python column_reader.py run [papers]          gemma -> TREE_OUTPUT/decoding_bench/reader_run_<stamp>.json
     python column_reader.py run --model M --prompt d [papers]   -> reader_run_<stamp>_<model>_prompt-d.json (2026-12-04)
     python column_reader.py score <run.json>      -> READER_REPORT_<stamp>.txt
+    python column_reader.py run --model M --prompt e --context [papers]   (2026-12-08) -> ..._prompt-e_ctx.json
+--context (the user's test 2 after the wrong-variable diagnosis): the prompt also says which table the column is in,
+that table's caption and its column headers in order with this column marked, and each passage printed in a table
+names that table's caption. The passages themselves are the same as without it.
 """
 from __future__ import annotations
 
@@ -84,6 +88,8 @@ SKIP = {("Chichorro2022", "t9c41"), ("Chichorro2022", "t9c59")}          # in-ro
 SKIP_MORE = {("Viza2023", "t5c4")}                     # the GT keyed a model-predictor column by chance
 SKIP_PAPERS = {"Normandin2017", "Harmon2013"}           # the user: not to be used
 MODEL = v1.GEMMA                                        # set by --model
+CONTEXT = False                                         # set by --context (2026-12-08)
+CONTEXT_COLS = 40                                       # a wider table shows the 40 columns around this one
 EXAMPLES = ["K = karst slope", "rocky scree (RS)", "three broods per season", "emergent, submerged or floating"]
 DEFINED = ("defined", "abbreviation")
 NO_MEANING = ("not defined", "convention", "readable")
@@ -182,12 +188,41 @@ def examples(P, k, c, n=4):
     return "; ".join(out)
 
 
+def table_context(P, k, c):
+    """--context: the column's table, its caption and its headers in order, this column marked."""
+    g = P.grids[k]
+    lo, hi = 0, g.ncols
+    if g.ncols > CONTEXT_COLS:
+        lo = max(0, min(c - CONTEXT_COLS // 2, g.ncols - CONTEXT_COLS))
+        hi = lo + CONTEXT_COLS
+    cols = "; ".join(f"{cc + 1}. {(P.header(k, cc) or '(no header printed)')[:60]}"
+                     + (" <- THIS COLUMN" if cc == c else "") for cc in range(lo, hi))
+    shown = "" if (lo, hi) == (0, g.ncols) else f" (columns {lo + 1}-{hi} of {g.ncols})"
+    cap = caption_of(P, k)
+    return (f"This column is column {c + 1} of table {k}. "
+            + (f"Caption of table {k}: {cap}" if cap else f"Table {k} has no caption printed just before it.")
+            + f"\nThe columns of table {k}{shown}: {cols}\n")
+
+
+def label(P, u):
+    """A passage's place; with --context, a passage printed in a table also names that table's caption."""
+    s = where(u)
+    if CONTEXT and u["structure"] in ("head cell", "footnote", "table row"):
+        cap = caption_of(P, u["table"])
+        s += f', captioned "{cap[:120]}"' if cap else ", which has no caption printed just before it"
+    return s
+
+
 def prompt_for(P, k, c, col, take, template=None):
     cnt = collections.Counter(P.body(k, c))
     values = ", ".join(f"{v[:30]} ({n})" for v, n in cnt.most_common(20))
     cap = caption_of(P, k)
-    passages = "\n".join(f"P{i} ({where(x['u'])}): {x['text']}" for i, x in enumerate(take, 1))
-    return (template or PROMPT).format(header=P.header(k, c) or "(no header printed)", caption=f"Table caption: {cap}\n" if cap else "",
+    passages = "\n".join(f"P{i} ({label(P, x['u'])}): {x['text']}" for i, x in enumerate(take, 1))
+    if CONTEXT:
+        cap_line = table_context(P, k, c)
+    else:
+        cap_line = f"Table caption: {cap}\n" if cap else ""
+    return (template or PROMPT).format(header=P.header(k, c) or "(no header printed)", caption=cap_line,
                          values=values, examples=examples(P, k, c), passages=passages or "(none)",
                          codes=", ".join(f'"{code}"' for code in col["codes"]))
 
@@ -350,27 +385,29 @@ def examples_unprinted():
 
 
 def cmd_run(args):
-    """run [--model M] [--prompt a|b|c|d] [papers]. Without --model / --prompt: gemma, PROMPT, as on 2026-11-29.
-    With either: the prompts of chunk_length_test.py (a = PROMPT; c and d are the user's), and the papers and
-    columns that test leaves out are left out here too."""
-    global MODEL
+    """run [--model M] [--prompt a|b|c|d|e] [--context] [papers]. Without --model / --prompt: gemma, PROMPT, as on
+    2026-11-29. With either: the prompts of chunk_length_test.py (a = PROMPT; c and d are the user's; e = d with a's
+    quote line), and the papers and columns that test leaves out are left out here too. --context: see the top."""
+    global MODEL, CONTEXT
     papers, pk, it = set(), None, iter(args)
     for a in it:
         if a == "--model":
             MODEL = next(it)
         elif a == "--prompt":
             pk = next(it)
+        elif a == "--context":
+            CONTEXT = True
         else:
             papers.add(a)
     template, tag = PROMPT, ""
-    if pk or MODEL != v1.GEMMA:
+    if pk or MODEL != v1.GEMMA or CONTEXT:
         import chunk_length_test as clt
         template = clt.PROMPTS[pk or "a"]
-        tag = f"_{MODEL.replace(':', '-').replace('/', '-')}_prompt-{pk or 'a'}"
+        tag = f"_{MODEL.replace(':', '-').replace('/', '-')}_prompt-{pk or 'a'}" + ("_ctx" if CONTEXT else "")
     hits = examples_unprinted()
     if hits:
         sys.exit(f"prompt examples printed in papers: {hits[:5]}")
-    if pk == "d":                                      # the user's prompt d, run as given: report, do not stop
+    if pk in ("d", "e"):                               # the user's prompt d, run as given: report, do not stop
         print("prompt d's example 'typical generalists' is printed in Lizee2016 (its TG meaning); run as given", flush=True)
     print(f"prompt examples printed in no paper ({len(list(_paths.PAPERS.glob('*/*_full.md')))} papers checked)", flush=True)
     head = fr.head_runs()
@@ -414,7 +451,7 @@ def cmd_run(args):
                       f"{'(same bundle)' if reused else f'{time.time() - t0:5.1f}s'}  decoded "
                       f"{sum(v['check'] for v in per.values())}/{len(per)}", flush=True)
     f = OUT / f"reader_run_{stamp}.json"
-    f.write_text(json.dumps({"model": MODEL, "stamp": stamp, "prompt": template, "budget": BUDGET,
+    f.write_text(json.dumps({"model": MODEL, "stamp": stamp, "prompt": template, "context": CONTEXT, "budget": BUDGET,
                              "conditions": CONDITIONS, "runs": res}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"-> {f}")
     cmd_score(f)

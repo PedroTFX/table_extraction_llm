@@ -166,7 +166,13 @@ Apply these rules:
 Answer "not stated" when the passages mention the code without establishing its meaning for this variable, give information about another variable, show the code only in data, or do not establish the necessary components of a composite code.
 Never return the code itself as its meaning. If no distinct meaning is established, return "not stated".
 Reply with JSON only."""
-PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B, "c": PROMPT_C, "d": PROMPT_D}
+# Prompt e (2026-12-08, the user's test 1 after the wrong-variable diagnosis): prompt d with prompt a's quote line, so
+# the check can find the quote in the passage. Nothing else changes.
+_D_QUOTE = '* quote: the shortest source excerpt that shows the code-to-meaning relationship ("" if not stated)'
+assert PROMPT_D.count(_D_QUOTE) == 1
+PROMPT_E = PROMPT_D.replace(_D_QUOTE, '* quote: the shortest piece of that passage that shows the code with its meaning, '
+                                      'copied character for character ("" if not stated)')
+PROMPTS = {"a": cr.PROMPT, "b": PROMPT_B, "c": PROMPT_C, "d": PROMPT_D, "e": PROMPT_E}
 
 
 # --- the paper's text ----------------------------------------------------------------------------------------------
