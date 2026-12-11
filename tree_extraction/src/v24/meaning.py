@@ -19,6 +19,7 @@ A column with no candidate gets no question; it is listed as unresolved.
 
 from __future__ import annotations
 
+import functools
 import re
 
 import _paths  # noqa: F401  (puts source/ on the path)
@@ -26,6 +27,26 @@ from tables import _ABBREV_SHAPES
 from text_manager import strip_inline_markup
 
 QUOTE_W = 160
+
+# Table cells as clause breaks for the definition finders (2026-12-11). paper_text keeps the table tags on purpose
+# (strip_inline_markup leaves <td>/<tr> so cells stay apart), but the finders read straight across them: 'term (ABBR)'
+# stops only at , ; . : ( ), so Wallon2024's Table 1 row '<td>Diel activity</td><td>Multi-choice nominal</td><td>Day
+# (ActDay)' gave the term 'activity td td Multi-choice nominal td td Day' (the tag names read as words). CELL_BREAKS
+# turns every table tag into ' ; ' in the text the finders read, so a term stays inside its cell. The quotes shown in
+# the questions are still cut from the text as given, so a question changes only where its candidates change.
+# Off by default: frozen results keep the old candidates; a script turns it on (meaning.CELL_BREAKS = True) first.
+CELL_BREAKS = False
+_TABLE_TAG = re.compile(r"</?(?:table|thead|tbody|tfoot|tr|td|th)\b[^>]*>", re.I)
+
+
+@functools.lru_cache(maxsize=4)
+def _cell_broken(text: str) -> str:
+    return _TABLE_TAG.sub(" ; ", text)
+
+
+def finder_text(text: str) -> str:
+    """The text the definition finders read: table tags as clause breaks (CELL_BREAKS) or the text as given."""
+    return _cell_broken(text) if CELL_BREAKS else text
 
 
 def looks_abbreviated(tok: str) -> bool:
@@ -63,13 +84,13 @@ def _quote(text, term, token):
 def candidates(text: str, name: str) -> list:
     """[{"token", "term", "shape", "quote"}] — every definition the paper gives for
     the name or its abbreviation-like tokens, one per distinct term."""
-    out, seen = [], set()
+    out, seen, src = [], set(), finder_text(text)
     for tok in tokens_of(name):
         lookups = [tok, tok.rstrip(".")] if tok.endswith(".") else [tok]
         for look in [x for x in lookups if x]:
             for shape, fn in _ABBREV_SHAPES:
                 try:
-                    term = fn(look, text)
+                    term = fn(look, src)
                 except re.error:
                     term = None
                 if not term:
@@ -169,12 +190,12 @@ def _quote2(text, term, token):
 
 
 def token_candidates(text: str, token: str) -> list:
-    out, seen = [], set()
+    out, seen, src = [], set(), finder_text(text)
     looks = [token, token.rstrip(".")] if token.endswith(".") else [token]
     for look in [x for x in looks if x]:      # a header '.' strips to '': the shapes index its first letter
         for shape, fn in _ABBREV_SHAPES:
             try:
-                term = fn(look, text)
+                term = fn(look, src)
             except re.error:
                 term = None
             if not term:
