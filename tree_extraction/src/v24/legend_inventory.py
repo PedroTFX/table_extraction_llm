@@ -27,6 +27,7 @@ right; 19 columns -> 'og' lost, 0/27). Here the evidence is a property of the pa
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -58,11 +59,23 @@ def shape_hits(text):
     return sum(len(p.findall(text)) for p in SHAPES)
 
 
+WIDE_TABLES = os.environ.get("TREE_WIDE_TABLES") == "1"     # OFF by default: see wide_tables.py
+WIDE_GATE = {}                                                # paper -> {table: nimble's decision}, for the file
+
+
 def units(paper):
-    """[{id, kind, text}] — the paper's source units, independent of any column."""
+    """[{id, kind, text}] — the paper's source units, independent of any column. With WIDE_TABLES, a table wider
+    than 4 columns is cut too when nimble's two questions say it prints code meanings (wide_tables.gate)."""
     raw = (_paths.PAPERS / paper / f"{paper}_full.md").read_text(encoding="utf-8", errors="replace")
     prose = re.sub(r"<table.*?</table>", "\n\n", _drop_reference_lists(raw), flags=re.S | re.I)
     out = []
+    wide = {}
+    if WIDE_TABLES:
+        import wide_tables
+        if paper not in WIDE_GATE:
+            WIDE_GATE[paper] = wide_tables.gate(paper, {j: ht.grid_from_html(h)
+                                                       for j, h in enumerate(hb.html_tables(paper))})
+        wide = WIDE_GATE[paper]
     for p in re.split(r"\n\s*\n", dk.clean(prose)):
         t = " ".join(p.split())
         if len(t) > 3 and shape_hits(t) >= 2:
@@ -76,7 +89,7 @@ def units(paper):
                 x = next(iter(filled.values()))
                 if x.colspan >= 0.6 * g.ncols and len(x.text) > 15 and shape_hits(x.text) >= 1:
                     out.append((f"footnote of table {j}", " ".join(x.text.split())))
-        if g.ncols <= 4:                                                 # small tables
+        if g.ncols <= 4 or wide.get(j, {}).get("pass"):                 # small tables, and wide ones nimble passed
             lines = []
             for r in range(g.nrows):
                 cells = [" ".join(str(g.at(r, c).text).split()) for c in range(g.ncols)
@@ -165,8 +178,11 @@ def build(paper):
         if c["label"].lower() not in have:
             have.add(c["label"].lower())
             cats.append(c)
-    return {"paper": paper, "units": us, "batches": [[u["id"] for u in b] for b in batches(us)],
-            "calls": calls, "categories": cats, "dropped": dropped}
+    inv = {"paper": paper, "units": us, "batches": [[u["id"] for u in b] for b in batches(us)],
+           "calls": calls, "categories": cats, "dropped": dropped}
+    if WIDE_TABLES:
+        inv["wide_gate"] = {str(j): d for j, d in WIDE_GATE.get(paper, {}).items()}
+    return inv
 
 
 def coded_papers():
