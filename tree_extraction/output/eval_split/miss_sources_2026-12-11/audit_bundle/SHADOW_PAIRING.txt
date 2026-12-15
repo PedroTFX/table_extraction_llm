@@ -1,0 +1,122 @@
+Shadow few-species trait pairing (read-only; source/evaluate.py unchanged) — tables only, tuning papers without Harmon2013, Normandin2017.
+Pairs proposed only where the scorer cannot pair by values (< 5 shared species). Unresolved pairs never count.
+
+gemma: 80 papers, mean F1 0.6623 -> 0.6847 (+0.0225); papers that move: Brant2021 0.000->1.000, Mirzaee2023 0.000->0.625, Oliveira2022 0.304->0.441, Orr2024 0.963->1.000
+frozen: 80 papers, mean F1 0.6783 -> 0.7000 (+0.0217); papers that move: Brant2021 0.000->1.000, Mirzaee2023 0.000->0.625, Oliveira2022 0.485->0.562, Orr2024 0.963->1.000
+bonsai: 80 papers, mean F1 0.6621 -> 0.6846 (+0.0225); papers that move: Brant2021 0.000->1.000, Mirzaee2023 0.000->0.625, Oliveira2022 0.304->0.441, Orr2024 0.963->1.000
+
+PAIRS (run, paper: run trait -> GT trait | species, GT rows, run rows, agreeing rows, distinct agreeing values, agreement, name similarity, unit GT/run, statistic GT/run, best competitor's agreeing rows)
+
+== accepted: 29
+  gemma   Orr2024: 'gaster segment length' -> 'Second Tergite of Gaster Length' | sp 1, GT 919, run 919, agree 919, distinct 915, 1.00, name 0.78, unit ['μm', 'μm'], stat ['individual', 'individual'], rival 0
+  frozen  Orr2024: 'gaster segment length' -> 'Second Tergite of Gaster Length' | sp 1, GT 919, run 919, agree 919, distinct 915, 1.00, name 0.78, unit ['μm', 'μm'], stat ['individual', 'individual'], rival 0
+  bonsai  Orr2024: 'gaster segment length' -> 'Second Tergite of Gaster Length' | sp 1, GT 919, run 919, agree 919, distinct 915, 1.00, name 0.78, unit ['μm', 'μm'], stat ['individual', 'individual'], rival 0
+  gemma   Brant2021: 'Intertegular.d' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 240, distinct 81, 1.00, name 0.63, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  gemma   Brant2021: 'Head.w' -> 'head width' | sp 1, GT 240, run 240, agree 240, distinct 116, 1.00, name 0.67, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  frozen  Brant2021: 'Intertegular.d' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 240, distinct 81, 1.00, name 0.63, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  frozen  Brant2021: 'Head.w' -> 'head width' | sp 1, GT 240, run 240, agree 240, distinct 116, 1.00, name 0.67, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  bonsai  Brant2021: 'Intertegular.d' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 240, distinct 81, 1.00, name 0.63, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  bonsai  Brant2021: 'Head.w' -> 'head width' | sp 1, GT 240, run 240, agree 240, distinct 116, 1.00, name 0.67, unit ['mm', ''], stat ['individual', 'individual'], rival 14
+  gemma   Oliveira2022: 'ratio of clypeus length to mesosoma leng' -> 'Clypeus length ratio' | sp 3, GT 40, run 80, agree 40, distinct 33, 1.00, name 0.90, unit ['ratio', ''], stat ['mean', 'mean'], rival 6
+  gemma   Oliveira2022: 'ratio of eye length to mesosoma length' -> 'Eye length ratio' | sp 3, GT 40, run 80, agree 40, distinct 30, 1.00, name 0.90, unit ['ratio', ''], stat ['mean', 'individual'], rival 6
+  gemma   Oliveira2022: 'count of hairs crossing mesosoma profile' -> 'Pilosity' | sp 3, GT 40, run 80, agree 40, distinct 24, 1.00, name 0.36, unit ['', ''], stat ['mean', 'mean'], rival 1
+  frozen  Oliveira2022: 'ratio of inter-ocular width to mesosoma ' -> 'Eye position ratio' | sp 3, GT 40, run 80, agree 40, distinct 34, 1.00, name 0.50, unit ['ratio', ''], stat ['mean', 'mean'], rival 0
+  frozen  Oliveira2022: 'Traits P mean' -> 'Pilosity' | sp 3, GT 40, run 40, agree 40, distinct 24, 1.00, name 0.23, unit ['', ''], stat ['mean', 'individual'], rival 1
+  bonsai  Oliveira2022: 'ratio of clypeus length to mesosoma leng' -> 'Clypeus length ratio' | sp 3, GT 40, run 80, agree 40, distinct 33, 1.00, name 0.90, unit ['ratio', ''], stat ['mean', 'mean'], rival 6
+  bonsai  Oliveira2022: 'ratio of eye length to mesosoma length' -> 'Eye length ratio' | sp 3, GT 40, run 80, agree 40, distinct 30, 1.00, name 0.90, unit ['ratio', ''], stat ['mean', 'individual'], rival 6
+  bonsai  Oliveira2022: 'count of hairs crossing mesosoma profile' -> 'Pilosity' | sp 3, GT 40, run 80, agree 40, distinct 24, 1.00, name 0.36, unit ['', ''], stat ['mean', 'mean'], rival 1
+  gemma   Mirzaee2023: 'Width' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'individual'], rival 1
+  gemma   Mirzaee2023: 'Length' -> 'Ootheca length' | sp 1, GT 5, run 6, agree 5, distinct 5, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'range'], rival 1
+  gemma   Mirzaee2023: 'Incubation duration' -> 'Ootheca incubation duration' | sp 1, GT 5, run 6, agree 5, distinct 3, 1.00, name 0.86, unit ['days', 'days'], stat ['count', 'range'], rival 1
+  gemma   Mirzaee2023: 'n eggs' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.86, unit ['', ''], stat ['count', 'count'], rival 2
+  frozen  Mirzaee2023: 'Width' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'individual'], rival 1
+  frozen  Mirzaee2023: 'Length' -> 'Ootheca length' | sp 1, GT 5, run 6, agree 5, distinct 5, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'individual'], rival 1
+  frozen  Mirzaee2023: 'Incubation duration' -> 'Ootheca incubation duration' | sp 1, GT 5, run 6, agree 5, distinct 3, 1.00, name 0.86, unit ['days', 'days'], stat ['count', 'individual'], rival 1
+  frozen  Mirzaee2023: 'n eggs' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.86, unit ['', ''], stat ['count', 'count'], rival 2
+  bonsai  Mirzaee2023: 'Width' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'individual'], rival 1
+  bonsai  Mirzaee2023: 'Length' -> 'Ootheca length' | sp 1, GT 5, run 6, agree 5, distinct 5, 1.00, name 0.83, unit ['mm', 'mm'], stat ['individual', 'range'], rival 1
+  bonsai  Mirzaee2023: 'Incubation duration' -> 'Ootheca incubation duration' | sp 1, GT 5, run 6, agree 5, distinct 3, 1.00, name 0.86, unit ['days', 'days'], stat ['count', 'range'], rival 1
+  bonsai  Mirzaee2023: 'n eggs' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 5, distinct 4, 1.00, name 0.86, unit ['', ''], stat ['count', 'count'], rival 2
+== unresolved: 35
+  frozen  Mirzaee2023: 'n hatched nymphs' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 5, distinct 5, 1.00, name 0.93, unit ['', ''], stat ['count', 'count'], rival 3
+  gemma   Tran2022: 'Total flight time' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.88, unit ['s', 's'], stat ['max', 'min'], rival 2
+  gemma   Tran2022: 'No. bouts' -> 'Nº of Bouts in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 3, 1.00, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 1
+  gemma   Tran2022: 'Free-flight chamber' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 2
+  gemma   Tran2022: 'Tethered flight mill' -> 'Duration of first flight in flight tethe' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 1
+  frozen  Tran2022: 'Total flight time' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.88, unit ['s', 's'], stat ['max', 'min'], rival 2
+  frozen  Tran2022: 'No. bouts' -> 'Nº of Bouts in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 3, 1.00, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 1
+  frozen  Tran2022: 'Free-flight chamber' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 2
+  frozen  Tran2022: 'Tethered flight mill' -> 'Duration of first flight in flight tethe' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 1
+  bonsai  Tran2022: 'Total flight time' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.88, unit ['s', 's'], stat ['max', 'min'], rival 2
+  bonsai  Tran2022: 'No. bouts' -> 'Nº of Bouts in free flight chamber' | sp 1, GT 4, run 4, agree 4, distinct 3, 1.00, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 1
+  bonsai  Tran2022: 'Free-flight chamber' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 2
+  bonsai  Tran2022: 'Tethered flight mill' -> 'Duration of first flight in flight tethe' | sp 1, GT 4, run 4, agree 4, distinct 4, 1.00, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 1
+  gemma   Mirzaee2023: 'Ootheca' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 3, distinct 3, 0.60, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 2
+  frozen  Mirzaee2023: 'Ootheca' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 3, distinct 3, 0.60, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'Ootheca' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 3, distinct 3, 0.60, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 2
+  gemma   Tran2022: 'Total flight time' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.57, unit ['s', 's'], stat ['max', 'min'], rival 4
+  gemma   Tran2022: 'Free-flight chamber' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.88, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 4
+  frozen  Tran2022: 'Total flight time' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.57, unit ['s', 's'], stat ['max', 'min'], rival 4
+  frozen  Tran2022: 'Free-flight chamber' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.88, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 4
+  bonsai  Tran2022: 'Total flight time' -> 'Duration of first flight in free flight ' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.57, unit ['s', 's'], stat ['max', 'min'], rival 4
+  bonsai  Tran2022: 'Free-flight chamber' -> 'Total Flight Time in free flight chamber' | sp 1, GT 4, run 4, agree 2, distinct 2, 0.50, name 0.88, unit ['s', 's'], stat ['max', 'free-flight chamber'], rival 4
+  gemma   Mirzaee2023: 'Width' -> 'Ootheca SD width' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.77, unit ['mm', 'mm'], stat ['sd', 'individual'], rival 5
+  gemma   Mirzaee2023: 'Length' -> 'Ootheca SD length' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.72, unit ['mm', 'mm'], stat ['sd', 'range'], rival 5
+  gemma   Mirzaee2023: 'Incubation duration' -> 'Ootheca SD incubation duration' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.79, unit ['days', 'days'], stat ['sd', 'range'], rival 5
+  gemma   Mirzaee2023: 'n eggs' -> 'Ootheca SD n eggs' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.81, unit ['', ''], stat ['sd', 'count'], rival 5
+  frozen  Mirzaee2023: 'Width' -> 'Ootheca SD width' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.77, unit ['mm', 'mm'], stat ['sd', 'individual'], rival 5
+  frozen  Mirzaee2023: 'Length' -> 'Ootheca SD length' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.72, unit ['mm', 'mm'], stat ['sd', 'individual'], rival 5
+  frozen  Mirzaee2023: 'Incubation duration' -> 'Ootheca SD incubation duration' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.79, unit ['days', 'days'], stat ['sd', 'individual'], rival 5
+  frozen  Mirzaee2023: 'n eggs' -> 'Ootheca SD n eggs' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.81, unit ['', ''], stat ['sd', 'count'], rival 5
+  frozen  Mirzaee2023: 'n hatched nymphs' -> 'Ootheca SD n hatched nymphs' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.87, unit ['', ''], stat ['sd', 'count'], rival 5
+  bonsai  Mirzaee2023: 'Width' -> 'Ootheca SD width' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.77, unit ['mm', 'mm'], stat ['sd', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'Length' -> 'Ootheca SD length' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.72, unit ['mm', 'mm'], stat ['sd', 'range'], rival 5
+  bonsai  Mirzaee2023: 'Incubation duration' -> 'Ootheca SD incubation duration' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.79, unit ['days', 'days'], stat ['sd', 'range'], rival 5
+  bonsai  Mirzaee2023: 'n eggs' -> 'Ootheca SD n eggs' | sp 1, GT 1, run 6, agree 1, distinct 1, 1.00, name 0.81, unit ['', ''], stat ['sd', 'count'], rival 5
+== rejected: 46
+  gemma   Brant2021: 'Intertegular.d' -> 'head width' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.35, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  gemma   Brant2021: 'Head.w' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.17, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  frozen  Brant2021: 'Intertegular.d' -> 'head width' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.35, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  frozen  Brant2021: 'Head.w' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.17, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  bonsai  Brant2021: 'Intertegular.d' -> 'head width' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.35, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  bonsai  Brant2021: 'Head.w' -> 'intertegular distance' | sp 1, GT 240, run 240, agree 14, distinct 12, 0.06, name 0.17, unit ['mm', ''], stat ['individual', 'individual'], rival 240
+  gemma   Oliveira2022: 'ratio of clypeus length to mesosoma leng' -> 'Eye length ratio' | sp 3, GT 40, run 80, agree 6, distinct 6, 0.15, name 0.72, unit ['ratio', ''], stat ['mean', 'mean'], rival 40
+  gemma   Oliveira2022: 'ratio of eye length to mesosoma length' -> 'Clypeus length ratio' | sp 3, GT 40, run 80, agree 6, distinct 6, 0.15, name 0.74, unit ['ratio', ''], stat ['mean', 'individual'], rival 40
+  bonsai  Oliveira2022: 'ratio of clypeus length to mesosoma leng' -> 'Eye length ratio' | sp 3, GT 40, run 80, agree 6, distinct 6, 0.15, name 0.72, unit ['ratio', ''], stat ['mean', 'mean'], rival 40
+  bonsai  Oliveira2022: 'ratio of eye length to mesosoma length' -> 'Clypeus length ratio' | sp 3, GT 40, run 80, agree 6, distinct 6, 0.15, name 0.74, unit ['ratio', ''], stat ['mean', 'individual'], rival 40
+  gemma   Mirzaee2023: 'Ootheca' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 5
+  gemma   Mirzaee2023: 'n eggs' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.51, unit ['', ''], stat ['count', 'count'], rival 5
+  frozen  Mirzaee2023: 'Ootheca' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 5
+  frozen  Mirzaee2023: 'n eggs' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.51, unit ['', ''], stat ['count', 'count'], rival 5
+  frozen  Mirzaee2023: 'n hatched nymphs' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.56, unit ['', ''], stat ['count', 'count'], rival 5
+  bonsai  Mirzaee2023: 'Ootheca' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.70, unit ['', ''], stat ['count', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'n eggs' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 2, distinct 2, 0.40, name 0.51, unit ['', ''], stat ['count', 'count'], rival 5
+  gemma   Mirzaee2023: 'Ootheca' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.83, unit ['mm', ''], stat ['individual', 'individual'], rival 5
+  gemma   Mirzaee2023: 'Width' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.22, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  gemma   Mirzaee2023: 'Width' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.25, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  gemma   Mirzaee2023: 'n eggs' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.09, unit ['mm', ''], stat ['individual', 'count'], rival 5
+  frozen  Mirzaee2023: 'Ootheca' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.83, unit ['mm', ''], stat ['individual', 'individual'], rival 5
+  frozen  Mirzaee2023: 'Width' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.22, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  frozen  Mirzaee2023: 'Width' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.25, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  frozen  Mirzaee2023: 'n eggs' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.09, unit ['mm', ''], stat ['individual', 'count'], rival 5
+  frozen  Mirzaee2023: 'n hatched nymphs' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.25, unit ['mm', ''], stat ['individual', 'count'], rival 5
+  frozen  Mirzaee2023: 'Value' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 28, agree 1, distinct 1, 0.20, name 0.23, unit ['', ''], stat ['count', 'count'], rival 5
+  bonsai  Mirzaee2023: 'Ootheca' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.83, unit ['mm', ''], stat ['individual', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'Width' -> 'Ootheca n eggs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.22, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'Width' -> 'Ootheca n hatched nymphs' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.25, unit ['', 'mm'], stat ['count', 'individual'], rival 5
+  bonsai  Mirzaee2023: 'n eggs' -> 'Ootheca width' | sp 1, GT 5, run 6, agree 1, distinct 1, 0.20, name 0.09, unit ['mm', ''], stat ['individual', 'count'], rival 5
+  gemma   Oliveira2022: "Weber's length" -> 'Pilosity' | sp 3, GT 40, run 80, agree 1, distinct 1, 0.03, name 0.23, unit ['', ''], stat ['mean', 'individual'], rival 40
+  frozen  Oliveira2022: 'Traits P variance' -> 'Pilosity' | sp 3, GT 40, run 40, agree 1, distinct 1, 0.03, name 0.25, unit ['', ''], stat ['mean', 'individual'], rival 40
+  bonsai  Oliveira2022: "Weber's length" -> 'Pilosity' | sp 3, GT 40, run 80, agree 1, distinct 1, 0.03, name 0.23, unit ['', ''], stat ['mean', 'individual'], rival 40
+  gemma   Tran2022: 'Total flight time' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.50, unit ['bouts', 's'], stat ['max', 'min'], rival 4
+  gemma   Tran2022: 'No. bouts' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 4
+  gemma   Tran2022: 'Free-flight chamber' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.47, unit ['bouts', 's'], stat ['max', 'free-flight chamber'], rival 4
+  gemma   Tran2022: 'Tethered flight mill' -> 'Total Flight Time in the tethered flight' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 4
+  frozen  Tran2022: 'Total flight time' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.50, unit ['bouts', 's'], stat ['max', 'min'], rival 4
+  frozen  Tran2022: 'No. bouts' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 4
+  frozen  Tran2022: 'Free-flight chamber' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.47, unit ['bouts', 's'], stat ['max', 'free-flight chamber'], rival 4
+  frozen  Tran2022: 'Tethered flight mill' -> 'Total Flight Time in the tethered flight' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 4
+  bonsai  Tran2022: 'Total flight time' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.50, unit ['bouts', 's'], stat ['max', 'min'], rival 4
+  bonsai  Tran2022: 'No. bouts' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.73, unit ['bouts', ''], stat ['max', 'no. bouts'], rival 4
+  bonsai  Tran2022: 'Free-flight chamber' -> 'No. of Bouts in the tethered flight mill' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.47, unit ['bouts', 's'], stat ['max', 'free-flight chamber'], rival 4
+  bonsai  Tran2022: 'Tethered flight mill' -> 'Total Flight Time in the tethered flight' | sp 1, GT 4, run 4, agree 1, distinct 1, 0.25, name 0.89, unit ['s', 's'], stat ['max', 'min'], rival 4

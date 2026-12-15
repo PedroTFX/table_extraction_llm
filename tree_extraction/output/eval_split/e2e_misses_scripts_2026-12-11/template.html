@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Misses review: end-to-end runs 2026-12-11</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#1f2328;--ink2:#59636e;--line:#d8dde3;--soft:#f1f3f5;--acc:#2f5fb3;
+--lost:#fbe3e1;--lostInk:#8a1f17;--gain:#dff3e4;--gainInk:#1b5e2c;--chg:#fff1c7;--chgInk:#6b4a00;--sel:#e7eefb}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--panel:#1d2026;--ink:#e6e8eb;--ink2:#9aa4ae;--line:#343a42;--soft:#24282f;
+--acc:#8fb3f5;--lost:#4a2422;--lostInk:#ffb4ab;--gain:#1f3a27;--gainInk:#9fe0b0;--chg:#3d3418;--chgInk:#f3d58a;--sel:#26324a}}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header.top{padding:14px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:17px;margin:0 0 4px}
+.sub{color:var(--ink2);max-width:1100px}
+.totals{margin-top:8px;border-collapse:collapse}
+.totals td,.totals th{padding:2px 10px 2px 0;text-align:right;font-variant-numeric:tabular-nums}
+.totals th{color:var(--ink2);font-weight:500}.totals td:first-child,.totals th:first-child{text-align:left}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:5px 10px;font:inherit;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--sel);color:var(--acc);font-weight:600}
+.controls label{color:var(--ink2);display:inline-flex;gap:4px;align-items:center}
+input[type=search]{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:220px}
+button.btn{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+main{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 160px)}
+nav{border-right:1px solid var(--line);background:var(--panel);overflow:auto;max-height:calc(100vh - 120px);position:sticky;top:52px}
+nav .p{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 12px;border-bottom:1px solid var(--soft);cursor:pointer}
+nav .p:hover{background:var(--soft)}nav .p.on{background:var(--sel)}
+nav .p .n{font-weight:600;font-variant-numeric:tabular-nums}
+nav .p .s{grid-column:1/3;color:var(--ink2);font-size:11.5px;font-variant-numeric:tabular-nums}
+#view{padding:14px 20px 60px;min-width:0}
+h2{font-size:16px;margin:0 0 6px}
+.note{background:var(--chg);color:var(--chgInk);padding:6px 10px;border-radius:6px;margin:6px 0;display:inline-block}
+table.t{border-collapse:collapse;margin:6px 0;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border-bottom:1px solid var(--soft);padding:3px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--ink2);font-weight:500;background:var(--soft)}
+td.num,th.num{text-align:right}
+.chg{background:var(--chg);color:var(--chgInk)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.card.done{opacity:.72}
+.card h3{font-size:14.5px;margin:0;display:inline}
+.card .meta{color:var(--ink2);margin-left:10px}
+.chip{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;margin-left:6px}
+.chip.l{background:var(--lost);color:var(--lostInk)}.chip.g{background:var(--gain);color:var(--gainInk)}
+.grid2{display:flex;flex-wrap:wrap;gap:6px 28px}
+.k{color:var(--ink2)}
+table.rows{width:100%;table-layout:auto}
+table.rows td{max-width:340px;word-break:break-word}
+td.found{color:var(--ink2)}
+td.lost{background:var(--lost);color:var(--lostInk)}
+td.gain{background:var(--gain);color:var(--gainInk)}
+.tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.verdict{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--soft)}
+.verdict button{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.verdict button.on{background:var(--acc);border-color:var(--acc);color:var(--panel)}
+.verdict textarea{flex:1 1 320px;min-height:28px;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.more{margin-top:4px}
+.empty{color:var(--ink2);padding:30px 0}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Misses review: end-to-end runs of 2026-12-11</h1>
+<div class="sub">Three runs: <b>frozen</b> v24 (made 2026-11-21) and the two runs of today, <b>gemma</b> (nimble decides, gemma4:e4b reads text) and <b>Bonsai</b> (nimble decides, bonsai2.5:27b reads text). Both of today's runs ask property_check (wording run 3) after kind = organism_property. All three: two_step output (tables + prose), 82 tuning papers, today's GT, repeatable scorer (no model). A <i>miss</i> is a GT row no row of the run matched on species + trait + value. <b>New miss</b> = frozen matched that GT row and this run did not. <b>Found again</b> = frozen missed it and this run matched it. Frozen's two_step has no prose rows for Xu2024, Xia2022 and Ustjuzhanin2024, so their prose rows show as found again. Gemma and Bonsai have byte-identical column tags; frozen's tags differ from both partly because of the Ollama reinstall of 2026-12-03, not only the new question. Verdicts are kept in this browser; use Export to save them to a file.</div>
+<table class="totals" id="totals"></table>
+</header>
+<div class="controls">
+<div class="seg" id="views"></div>
+<label>Cause:
+<span id="causes"></span></label>
+<input type="search" id="q" placeholder="Paper, trait or species">
+<label><input type="checkbox" id="hideDone"> Hide reviewed</label>
+<button class="btn" id="exp">Export verdicts</button>
+<label class="btn" style="cursor:pointer">Import<input type="file" id="imp" accept=".json" hidden></label>
+<span id="revcount" class="k"></span>
+</div>
+<main>
+<nav id="papers"></nav>
+<section id="view"></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const RUNS = [['F','frozen',10,13],['G','gemma',11,14],['B','Bonsai',12,15]];
+const CAUSES = [['species not in run','species'],['trait missing','trait'],['value differs','value'],['extra GT copies','copies']];
+const VIEWS = {
+  lostG:{label:'New misses: gemma',cnt:c=>c.lostG,row:s=>s[11]>s[10]},
+  lostB:{label:'New misses: Bonsai',cnt:c=>c.lostB,row:s=>s[12]>s[10]},
+  GvB:{label:'Gemma ≠ Bonsai',cnt:c=>c.GvB,row:s=>s[11]!==s[12]},
+  gain:{label:'Found again',cnt:c=>c.gainG+c.gainB,row:s=>s[10]>s[11]||s[10]>s[12]},
+  all3:{label:'Missed by all three',cnt:c=>c.all3,row:s=>s[10]>0&&s[11]>0&&s[12]>0},
+  all:{label:'All misses',cnt:c=>Math.max(c.miss.F,c.miss.G,c.miss.B),row:s=>true}
+};
+const VERDICTS = [['pipeline','Pipeline miss'],['gt','GT wrong'],['scorer','Scorer wrong'],['fine','Fine as is'],['unsure','Unsure']];
+const KEY = 'e2e_misses_review_2026-12-11';
+let V = {}; try{V = JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){V={}}
+const save = ()=>{try{localStorage.setItem(KEY, JSON.stringify(V))}catch(e){} countRev()};
+const st = {view:'lostG', causes:new Set(CAUSES.map(c=>c[0])), q:'', hide:false, paper:null, open:{}};
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n=>Number(n).toLocaleString('en-US');
+const clean = s=>String(s??'').replace(/\s+/g,' ').trim();
+const ckey = (p,c)=>p.paper+'|'+c.trait;
+const causeOf = ctx=>ctx? ctx.split(':')[0] : '';
+
+function rowPass(s){
+  if(!VIEWS[st.view].row(s)) return false;
+  return RUNS.some(([k,,ci,xi])=> s[ci]>0 && st.causes.has(causeOf(s[xi])));
+}
+function qMatch(p,c){
+  const q = st.q; if(!q) return true;
+  if(p.paper.toLowerCase().includes(q)) return true;
+  if(c){ if(c.trait.toLowerCase().includes(q)) return true; return c.sigs.some(s=>String(s[0]).toLowerCase().includes(q)); }
+  return p.clusters.some(cc=>qMatch({paper:''},cc));
+}
+function clusterShown(p,c){
+  if(VIEWS[st.view].cnt(c)<=0) return false;
+  if(st.hide && V[ckey(p,c)] && V[ckey(p,c)].v) return false;
+  const anyCause = RUNS.some(([k])=>Object.keys(c.causes[k]).some(cs=>st.causes.has(CAUSES.find(x=>x[1]===cs)[0])));
+  if(!anyCause) return false;
+  if(st.q && !p.paper.toLowerCase().includes(st.q) && !qMatch({paper:''},c)) return false;
+  return true;
+}
+function paperCount(p){ return p.clusters.filter(c=>clusterShown(p,c)).reduce((a,c)=>a+VIEWS[st.view].cnt(c),0); }
+
+function renderTotals(){
+  const s = {F:[0,0,0],G:[0,0,0],B:[0,0,0]};
+  D.papers.forEach(p=>RUNS.forEach(([k])=>p.score[k].forEach((v,i)=>s[k][i]+=v)));
+  const sum = k=>D.papers.reduce((a,p)=>a+p[k],0);
+  document.getElementById('totals').innerHTML =
+    '<tr><th>82 tuning papers</th><th>TP</th><th>missed (FN)</th><th>in-scope FP</th><th>new misses vs frozen</th><th>found again vs frozen</th></tr>'+
+    RUNS.map(([k,n])=>`<tr><td>${n}</td><td>${fmt(s[k][0])}</td><td>${fmt(s[k][1])}</td><td>${fmt(s[k][2])}</td>`+
+      (k==='F'?'<td>–</td><td>–</td>':`<td>${fmt(sum('lost'+k))}</td><td>${fmt(sum('gain'+k))}</td>`)+'</tr>').join('')+
+    `<tr><td colspan="6" class="k" style="text-align:left">GT rows missed by all three runs: ${fmt(sum('all3'))} · GT rows where gemma and Bonsai differ: ${fmt(sum('GvB'))} · column tags that differ between runs: ${fmt(D.papers.reduce((a,p)=>a+p.tagchanges.length,0))}</td></tr>`;
+}
+function renderControls(){
+  document.getElementById('views').innerHTML = Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}" class="${k===st.view?'on':''}">${v.label}</button>`).join('');
+  document.getElementById('causes').innerHTML = CAUSES.map(([lab])=>`<label><input type="checkbox" data-c="${esc(lab)}" ${st.causes.has(lab)?'checked':''}>${lab}</label>`).join(' ');
+}
+function renderPapers(){
+  const list = D.papers.map(p=>({p,n:paperCount(p)})).filter(x=>x.n>0 && qMatch(x.p)).sort((a,b)=>b.n-a.n);
+  if(!st.paper || !list.some(x=>x.p.paper===st.paper)) st.paper = list.length? list[0].p.paper : null;
+  document.getElementById('papers').innerHTML = list.length? list.map(({p,n})=>{
+    const nc = p.clusters.filter(c=>clusterShown(p,c)).length;
+    const nr = p.clusters.filter(c=>VIEWS[st.view].cnt(c)>0 && V[ckey(p,c)] && V[ckey(p,c)].v).length;
+    return `<div class="p ${p.paper===st.paper?'on':''}" data-p="${esc(p.paper)}"><span>${esc(p.paper)}</span><span class="n">${fmt(n)}</span>`+
+      `<span class="s">FN F ${fmt(p.score.F[1])} · G ${fmt(p.score.G[1])} · B ${fmt(p.score.B[1])} · ${nc} trait${nc===1?'':'s'}${nr?` · ${nr} reviewed`:''}</span></div>`}).join('')
+    : '<div class="empty" style="padding:20px">No paper has misses of this kind.</div>';
+}
+function tagCells(arr, base){ // arr = [F,G,B] tags
+  return arr.map((t,i)=>`<td class="${i>0 && t!==arr[0]?'chg':''}">${esc(t)}</td>`).join('');
+}
+function renderPaper(){
+  const el = document.getElementById('view');
+  const p = D.papers.find(x=>x.paper===st.paper);
+  if(!p){ el.innerHTML = '<div class="empty">Nothing to show for this view and filter.</div>'; return; }
+  const cl = p.clusters.filter(c=>clusterShown(p,c)).sort((a,b)=>VIEWS[st.view].cnt(b)-VIEWS[st.view].cnt(a));
+  let h = `<h2>${esc(p.paper)}</h2>`;
+  if(p.prose_note) h += '<div class="note">Frozen’s two_step has no prose rows for this paper; prose rows of today’s runs show as found again.</div>';
+  h += '<table class="t"><tr><th></th><th class="num">TP</th><th class="num">missed</th><th class="num">in-scope FP</th><th class="num">new misses</th><th class="num">found again</th></tr>'+
+    RUNS.map(([k,n])=>`<tr><td>${n}</td><td class="num">${fmt(p.score[k][0])}</td><td class="num">${fmt(p.score[k][1])}</td><td class="num">${fmt(p.score[k][2])}</td>`+
+    (k==='F'?'<td class="num">–</td><td class="num">–</td>':`<td class="num">${fmt(p['lost'+k])}</td><td class="num">${fmt(p['gain'+k])}</td>`)+'</tr>').join('')+
+    `</table><div class="k">GT rows: ${fmt(p.n_gt)}</div>`;
+  if(p.tagchanges.length){
+    h += `<details><summary>${p.tagchanges.length} column tag${p.tagchanges.length===1?'':'s'} differ between the runs</summary><table class="t"><tr><th>table</th><th>header</th><th>frozen</th><th>gemma</th><th>Bonsai</th></tr>`+
+      p.tagchanges.map(r=>`<tr><td>t${r[0]}</td><td>${esc(r[1])}</td>${tagCells([r[2],r[3],r[4]])}</tr>`).join('')+'</table></details>';
+  }
+  if(!cl.length) h += '<div class="empty">No trait of this paper has misses of this kind (or all are reviewed and hidden).</div>';
+  cl.forEach(c=>h+=renderCluster(p,c));
+  el.innerHTML = h;
+  el.scrollTop = 0;
+}
+function renderCluster(p,c){
+  const key = ckey(p,c), v = V[key]||{}, vc = VIEWS[st.view];
+  const id = 'c'+btoa(unescape(encodeURIComponent(key))).replace(/[^a-zA-Z0-9]/g,'');
+  let h = `<div class="card ${v.v?'done':''}" id="${id}"><div><h3>${esc(c.trait)}</h3><span class="meta">GT rows ${fmt(c.n_gt)} · missed: frozen ${fmt(c.miss.F)}, gemma ${fmt(c.miss.G)}, Bonsai ${fmt(c.miss.B)}</span>`;
+  if(c.lostG) h += `<span class="chip l">gemma new misses ${fmt(c.lostG)}</span>`;
+  if(c.lostB) h += `<span class="chip l">Bonsai new misses ${fmt(c.lostB)}</span>`;
+  if(c.gainG) h += `<span class="chip g">gemma found again ${fmt(c.gainG)}</span>`;
+  if(c.gainB) h += `<span class="chip g">Bonsai found again ${fmt(c.gainB)}</span>`;
+  h += '</div><div class="grid2">';
+  h += '<table class="t"><tr><th>why missed</th>'+CAUSES.map(([l])=>`<th class="num">${l}</th>`).join('')+'<th class="num">in-scope FP rows</th></tr>'+
+    RUNS.map(([k,n])=>`<tr><td>${n}</td>`+CAUSES.map(([,cs])=>`<td class="num">${c.causes[k][cs]?fmt(c.causes[k][cs]):''}</td>`).join('')+`<td class="num">${c.fp[k]?fmt(c.fp[k]):''}</td></tr>`).join('')+'</table>';
+  if(c.cols.length){
+    h += '<table class="t"><tr><th>columns that may hold it</th><th>frozen</th><th>gemma</th><th>Bonsai</th><th>matched by</th></tr>'+
+      c.cols.map(r=>`<tr><td>t${r[0]} · ${esc(r[1])}</td>${tagCells([r[2],r[3],r[4]])}<td class="k">${esc(r[5])}</td></tr>`).join('')+'</table>';
+  } else h += '<div class="k" style="padding-top:8px">No column header looks like this trait or its GT values.</div>';
+  const nearAny = RUNS.some(([k])=>c.near[k].length);
+  if(nearAny){
+    h += '<table class="t"><tr><th>nearest trait names in the run</th><th>name (similarity, rows)</th></tr>'+
+      RUNS.filter(([k])=>c.near[k].length).map(([k,n])=>`<tr><td>${n}</td><td>${c.near[k].map(x=>`${esc(x[0])} (${x[1]}, ${fmt(x[2])})`).join('; ')}</td></tr>`).join('')+'</table>';
+  }
+  h += '</div>';
+  if(['G','B'].some(k=>(c.causes[k].species||0)>(c.causes.F.species||0))){
+    const sp = p.tagchanges.filter(r=>r.slice(2).includes('verbatimIdentification'));
+    h += '<div class="k" style="margin:4px 0">More “species not in run” than frozen. '+(sp.length?
+      'Species-column tag changes in this paper: '+sp.map(r=>`t${r[0]} · ${esc(r[1])}: frozen <b>${esc(r[2])}</b>, gemma <b>${esc(r[3])}</b>, Bonsai <b>${esc(r[4])}</b>`).join('; ')
+      : 'No column of this paper changed to or from verbatimIdentification, so the names went missing after tagging (species reader, decoding or dropped rows).')+'</div>';
+  }
+  const rows = c.sigs.filter(rowPass);
+  const lim = st.open[key]? rows.length : 15;
+  if(rows.length){
+    h += '<table class="t rows"><tr><th>species (GT)</th><th>value (GT)</th><th>unit</th><th>statistic</th><th>other GT fields</th><th class="num">GT copies</th><th>frozen</th><th>gemma</th><th>Bonsai</th></tr>';
+    rows.slice(0,lim).forEach(s=>{
+      const other = [['sex',s[4]],['life stage',s[5]],['caste',s[6]],['locality',s[7]],['remarks',s[8]]].filter(x=>clean(x[1])).map(x=>`${x[0]}: ${esc(clean(x[1]).slice(0,120))}`).join('<br>');
+      h += `<tr><td title="${esc(s[0])}">${esc(clean(s[0]))}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td><td class="k">${other}</td><td class="num">${s[9]}</td>`;
+      RUNS.forEach(([k,,ci,xi])=>{
+        const n = s[ci], f = s[10];
+        if(n===0){ const g = k!=='F' && f>0; h += `<td class="${g?'gain':'found'}">${g?'<span class="tag">found again</span>':'found'}</td>`; }
+        else { const l = k!=='F' && n>f;
+          h += `<td class="${l?'lost':''}">${l?'<span class="tag">new miss</span> ':''}${n<s[9]?`missed ${n} of ${s[9]}: `:''}${esc(s[xi])}</td>`; }
+      });
+      h += '</tr>';
+    });
+    h += '</table>';
+    if(rows.length>lim) h += `<button class="btn more" data-more="${esc(key)}">Show all ${rows.length} rows of this kind</button>`;
+  } else h += '<div class="k">The rows of this kind are beyond the 120 kept per trait for this page; they are in the CSV.</div>';
+  if(c.nsigs>c.sigs.length) h += `<div class="k">${fmt(c.nsigs-c.sigs.length)} more distinct GT rows of this trait are not on this page (rows that differ between runs come first); all are in E2E_MISSES_2026-12-11.csv.</div>`;
+  h += `<div class="verdict" data-k="${esc(key)}"><span class="k">Verdict:</span>`+
+    VERDICTS.map(([vk,lab])=>`<button data-vv="${vk}" class="${v.v===vk?'on':''}">${lab}</button>`).join('')+
+    `<textarea placeholder="Note (what is wrong, where)">${esc(v.note||'')}</textarea></div></div>`;
+  return h;
+}
+function countRev(){
+  const n = Object.values(V).filter(x=>x.v).length;
+  document.getElementById('revcount').textContent = n? `${n} trait${n===1?'':'s'} reviewed` : '';
+}
+function all(){ renderControls(); renderPapers(); renderPaper(); countRev(); }
+
+document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; st.view=b.dataset.v; st.paper=null; all();});
+document.getElementById('causes').addEventListener('change',e=>{const c=e.target.dataset.c; if(!c) return; e.target.checked? st.causes.add(c): st.causes.delete(c); renderPapers(); renderPaper();});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase(); renderPapers(); renderPaper();});
+document.getElementById('hideDone').addEventListener('change',e=>{st.hide=e.target.checked; renderPapers(); renderPaper();});
+document.getElementById('papers').addEventListener('click',e=>{const d=e.target.closest('.p'); if(!d) return; st.paper=d.dataset.p; renderPapers(); renderPaper(); window.scrollTo(0,0);});
+document.getElementById('view').addEventListener('click',e=>{
+  const m=e.target.closest('[data-more]'); if(m){ st.open[m.dataset.more]=true; renderPaper(); return; }
+  const b=e.target.closest('[data-vv]'); if(!b) return;
+  const k=b.closest('.verdict').dataset.k; V[k]=V[k]||{};
+  V[k].v = V[k].v===b.dataset.vv? '' : b.dataset.vv; V[k].t = new Date().toISOString(); save();
+  const card=b.closest('.card'); card.classList.toggle('done',!!V[k].v);
+  b.parentElement.querySelectorAll('[data-vv]').forEach(x=>x.classList.toggle('on',x.dataset.vv===V[k].v));
+  renderPapers();
+});
+document.getElementById('view').addEventListener('input',e=>{
+  if(e.target.tagName!=='TEXTAREA') return; const k=e.target.closest('.verdict').dataset.k;
+  V[k]=V[k]||{}; V[k].note=e.target.value; V[k].t=new Date().toISOString(); save();
+});
+document.getElementById('exp').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({page:'E2E_MISSES_REVIEW_2026-12-11',saved:new Date().toISOString(),verdicts:V},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='E2E_MISSES_VERDICTS.json'; a.click();
+});
+document.getElementById('imp').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const j=JSON.parse(r.result); Object.assign(V, j.verdicts||j); save(); all(); }catch(err){ alert('Not a verdicts file'); } };
+  r.readAsText(f);
+});
+renderTotals(); all();
+</script>
+</body>
+</html>

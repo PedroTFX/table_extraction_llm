@@ -1,0 +1,51 @@
+Why printed legend entries never became an inventory unit (legend_gap_check step 2), gemma e2e run 2026-12-11.
+A = cut tables of any width into units (today <= 4 columns); B = dk.SAFE_TAGS (markup-only tag strip).
+
+reason | first variant that captures it                                           entries   rows    loss
+list item: text | captured by: A wide tables                                            1     10  0.0001
+      e.g. Kratschmer2019: 'A' = 'Above-ground nesting' — text
+list item: text | captured by: neither                                                  8     78  0.0005
+      e.g. Tonelli2021: '11' = 'No-nest building: eggs are laid within d' — text
+      e.g. Tonelli2021: '10' = 'Cleptocoprid: use of brood masses/balls ' — text
+      e.g. Tonelli2021: '1' = 'Nest composed of a single brood mass loc' — text
+      e.g. Tonelli2021: '5' = 'Nest composed of several isolated brood ' — text
+      e.g. Tonelli2021: '9' = 'Nest composed of several brood balls per' — text
+      e.g. Tonelli2021: '2' = 'Winter and spring' — text
+sentence: text | captured by: A wide tables                                             8    178  0.0012
+      e.g. Tonelli2021: '2' = 'developed' — text
+      e.g. Tonelli2021: '1' = 'underdeveloped' — text
+      e.g. Tonelli2021: '0' = 'within excrement' — text
+      e.g. Tonelli2021: '1' = 'dung soil interphase' — text
+      e.g. Tonelli2021: '1' = 'diurnal' — text
+      e.g. Tonelli2021: '2' = 'nocturnal/crepuscolar' — text
+sentence: text | captured by: B safe tags                                               9    635  0.0014
+      e.g. Guariento2020: '1' = 'oviposition and larval feeding predomina' — text
+      e.g. Guariento2020: '0' = 'oviposition and larval feeding predomina' — text
+      e.g. Taillefer2018: 'P' = 'Pupae' — text
+      e.g. Taillefer2018: 'A' = 'Adults' — text
+      e.g. Taillefer2018: 'L' = 'Larvae' — text
+      e.g. Taillefer2018: 'E' = 'Eggs' — text
+sentence: text | captured by: neither                                                   3     33  0.0004
+      e.g. Tonelli2021: '7' = 'Spring, summer and autumn' — text
+      e.g. Uemori2022: '2' = 'above ground' — text
+      e.g. Viza2023: '0.0' = 'High-mountain' — text
+table cell: table wider than 4 columns | captured by: A wide tables                    35    717  0.0068
+      e.g. Hendriks2013: 'wide' = 'specialist' — table 4 (7 cols x 48 rows, read as a data table)
+      e.g. Kratschmer2019: 'pl' = 'polylectic' — table 8 (7 cols x 16 rows, read as a data table)
+      e.g. Kratschmer2019: 'G' = 'Ground-nesting' — table 8 (7 cols x 16 rows, read as a data table)
+      e.g. Tonelli2021: '0' = 'No-nester' — table 5 (8 cols x 24 rows, read as a data table)
+      e.g. Tonelli2021: '3' = 'Nest composed of a single brood mass loc' — table 5 (8 cols x 24 rows, read as a data table)
+      e.g. Tonelli2021: '7' = ' Nest composed of a single brood ball lo' — table 5 (8 cols x 24 rows, read as a data table)
+table cell: table wider than 4 columns | captured by: neither                           1      4  0.0000
+      e.g. Viza2023: '0.0' = 'Mid-mountain' — table 7 (53 cols x 88 rows, read as a data table)
+
+COST: units and characters per paper (today -> A, B, A+B); gemma reads every unit once per paper
+  Guariento2020          today 47 u / 16,469 ch  B 51 u / 18,836 ch  A 189 u / 227,856 ch  A+B 193 u / 230,223 ch
+  Hendriks2013           today 17 u / 13,156 ch  B 17 u / 13,156 ch  A 31 u / 19,800 ch  A+B 31 u / 19,800 ch
+  Kratschmer2019         today 30 u / 13,296 ch  B 31 u / 14,231 ch  A 64 u / 106,716 ch  A+B 65 u / 107,651 ch
+  Taillefer2018          today 40 u / 20,352 ch  B 48 u / 24,980 ch  A 88 u / 46,307 ch  A+B 96 u / 50,935 ch
+  Tonelli2021            today 26 u / 12,322 ch  B 28 u / 14,066 ch  A 45 u / 34,870 ch  A+B 47 u / 36,614 ch
+  Torok2022              today 9 u / 6,260 ch  B 9 u / 6,260 ch  A 24 u / 16,365 ch  A+B 24 u / 16,365 ch
+  Uemori2022             today 22 u / 15,286 ch  B 23 u / 15,393 ch  A 33 u / 20,912 ch  A+B 34 u / 21,019 ch
+  Vidal2023              today 78 u / 39,548 ch  B 78 u / 38,931 ch  A 185 u / 265,053 ch  A+B 185 u / 264,436 ch
+  Viza2023               today 32 u / 16,623 ch  B 32 u / 16,692 ch  A 64 u / 58,650 ch  A+B 64 u / 58,719 ch

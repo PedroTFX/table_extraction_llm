@@ -1,0 +1,146 @@
+Who would fix what — the gemma end-to-end run (2026-12-11), tables only, 80 tuning papers without Harmon2013, Normandin2017, repeatable scorer.
+1 - mean F1 = 0.3377; sum of the fixes = 0.3377. Each missed GT row, its spurious twin and each
+spurious-only row has one owner and one fix; a fix's size is the loss of its rows (the most it can recover).
+
+BY OWNER
+
+  owner           misses  spurious   total  share
+  pipeline        0.1903    0.0498  0.2401  71.1%
+  scorer          0.0351    0.0028  0.0379  11.2%
+  GT              0.0100    0.0122  0.0223   6.6%
+  unresolved      0.0191    0.0019  0.0210   6.2%
+  scorer or GT    0.0101    0.0064  0.0165   4.9%
+
+BY FIX (largest first)
+
+  fix   owner           loss  (misses  spurious)    rows  what
+  P1    pipeline      0.0470   0.0470     0.0000   1,784  prose step: traits printed in the text (prose papers, and text-only values in table papers)
+        papers: Xu2024 684, Xia2022 399, Ustjuzhanin2024 243, Taillefer2018 212, Torok2022 86, McCune2023 48
+        e.g. Araujo2021: 'Andrena vilhenae' 'Elevation' = '254'
+        e.g. Khayati2024: 'Aenictus vaucheri' '' = 'province of Tetouan, in northern Mor'
+  P6a   pipeline      0.0345   0.0202     0.0143   4,760  legend list: entries missing, or another variable's key offered
+        papers: Viza2023 874, Tonelli2021 694, Guariento2020 573, Vidal2023 570, Kratschmer2019 514, Uemori2022 426
+        e.g. Cecala2021: 'Ceratina arizonensis' 'nesting location' = 'below ground' | run 'nesting location' = 'cavity'
+        e.g. Forrest2015: 'Agapostemon texanus' 'Lecty' = 'Polylectic' | run 'Lecty' = 'poly'
+  S1    scorer        0.0343   0.0331     0.0013   1,944  pair trait names by values when a trait has fewer than 5 species
+        papers: Orr2024 919, Brant2021 480, Oliveira2022 280, Tsai2020 220, Mirzaee2023 29, Tran2022 16
+        e.g. Brant2021: 'Halictus ligatus' 'head width' = '0.215' | run 'Head.w' = '0.215'
+  P5    pipeline      0.0280   0.0250     0.0029   3,988  fold category columns and species x category matrices into one trait
+        papers: Guareschi2015 1551, Viza2023 1275, Wallon2024 701, Ji2024 330, MacDonald2021 122, Odanaka2019 9
+        e.g. Guareschi2015: 'Acilius' 'Aquatic stages' = 'Egg'
+  P3a   pipeline      0.0250   0.0250     0.0000     546  column roles: a species column not tagged species
+        papers: Cao2024 421, Renoz2020 125
+        e.g. Cao2024: 'Ablabesmyia' 'Body size' = '>10'
+  W     scorer or GT  0.0165   0.0101     0.0064   1,973  wording of a decoded meaning: the paper's legend vs the GT's words
+        papers: Guariento2020 857, Wallon2024 287, Taillefer2018 272, Keller1998 179, Teder2020 114, Derhe2016 89
+        e.g. AmbspergTraun1991: 'Amitermes perelegans (Hill)' 'Nesting group' = 'Found in mounds of other termites' | run 'Nesting group' = 'mounds of other termites'
+        e.g. Arnan2012: 'Linepithema humile' 'Defense of resources' = 'food and/or territory' | run 'Defense of resources' = 'defence of food or territory (foraging a'
+  P2    pipeline      0.0161   0.0161     0.0000     830  table layout: tables too big for the head reader, continuation pages, mid-table headings
+        papers: Chichorro2022 620, Weber2023 115, Taillefer2018 87, Keller1998 4, McCravy2019 4
+        e.g. Chichorro2022: 'Acinipe segurensis' 'Dispersal Ability' = 'flightless'
+  P3b   pipeline      0.0151   0.0151     0.0000     697  column roles: a trait column not tagged a trait, or dropped by a later layer
+        papers: Taillefer2018 252, Kratschmer2019 134, Vidal2023 121, Guareschi2015 81, Ji2024 47, Leong2023 30
+        e.g. Guareschi2015: 'Acilius' 'Reproduction' = 'Clutches, in vegetation (endophytic)'
+        e.g. Ji2024: 'Nicrophorus quadripunctatus' 'Elevation' = '800'
+  P4a   pipeline      0.0125   0.0125     0.0000     978  species step: one-species papers, the paper's species not given to the table's rows
+        papers: Luo2023 978
+        e.g. Luo2023: 'Pheidole nodus' 'Head width' = '0.70772'
+  P7b   pipeline      0.0112   0.0066     0.0047     103  strip footnote marks from values
+        papers: Kovacs2008 58, Lichtenberg2017 28, Keller1998 14, Arnan2012 3
+        e.g. Arnan2012: 'Pheidole pallidula' 'Body Length' = '4.1' | run 'Body Length' = '1.9*/4.1**'
+        e.g. Keller1998: 'Atta cephalotes' 'maximum lifespan' = '13.0' | run 'maximum lifespan' = '13.0^h'
+  G6    GT            0.0111   0.0000     0.0111     742  GT does not cover these species for the trait (e.g. Schirmel's spiders)
+        papers: Schirmel2012 492, McCravy2019 88, Oliveira2022 80, Cerini2023 38, Gathof2022 23, Forrest2015 21
+        e.g. Cerini2023: 'Cordulegaster.maculata' 'Flight season end -> flight season' = '(spurious)' | run '' = '31/7'
+        e.g. Forrest2015: 'Andrena hypoleuca' 'Lecty -> Lecty' = '(spurious)' | run '' = 'trait status unknown'
+  U2    unresolved    0.0100   0.0100     0.0000     517  GT value in a table, not in a row naming the species
+        papers: MacDonald2021 290, Pessoa2017 125, Ji2024 55, Wallon2024 24, Raine2018 21, Lichtenberg2017 2
+        e.g. Ji2024: 'Silpha perforata' 'Elevation' = '1850'
+        e.g. Lichtenberg2017: 'Scaptotrigona pectoralis' 'Body Size' = '2.5'
+  P6b   pipeline      0.0090   0.0053     0.0037   2,396  decoder choice: nimble with the right entry offered (QK 'word', keeps the code, other entry)
+        papers: Guariento2020 1489, Eckert2023 594, Taillefer2018 114, Arnan2012 90, Uemori2022 44, Teder2020 40
+        e.g. AmbspergTraun1991: 'Mastotermes darwiniensis Fro' 'Feeding group' = 'Wood' | run 'Feeding group' = 'W'
+        e.g. Arnan2012: 'Linepithema humile' 'Polymorphism' = 'monomorphism' | run 'Polymorphism' = '1'
+  P7a   pipeline      0.0088   0.0062     0.0026     575  split list cells into one row per item
+        papers: Wijas2021 442, Ibarra2021 84, Gathof2022 25, Taillefer2018 24
+        e.g. Gathof2022: 'Anthidium punctatum' 'Nesting behavior' = 'endogeic\n\n' | run 'Nesting behavior' = 'endogeic / hypergeic'
+        e.g. Ibarra2021: 'Psyllobora picta' 'Main foraging guild' = 'Mycetophagous' | run 'Main foraging guild' = 'Predator/ Mycetophagous'
+  P7c   pipeline      0.0085   0.0000     0.0085     175  values the GT does not record (SD / ratio rows, list parts, marks) written as values
+        papers: Oliveira2022 119, Raine2018 29, Kovacs2010 20, Lizee2016 4, AmbspergTraun1991 2, CamargoVanegas2024 1
+        e.g. AmbspergTraun1991: 'Ephelotermes taylori (Hill)' 'Microhabitat found§ -> Microhabitat foun' = '(spurious)' | run '' = 'lying dead wood'
+        e.g. CamargoVanegas2024: 'Azteca sp. 1' 'Weber length Mean -> Weber length' = '(spurious)' | run '' = '0.527'
+  P9    pipeline      0.0068   0.0000     0.0068   1,155  copies: a value written more times than the GT has it (tables printed twice)
+        papers: CamargoVanegas2024 841, Tsai2020 216, Araujo2021 70, Lizee2016 26, Wallon2024 2
+        e.g. Araujo2021: 'Andrena vilhenae' 'Left wing length -> Left wing length' = '(spurious)' | run '' = '7.32'
+        e.g. CamargoVanegas2024: 'Acromyrmex santschii' 'head length Mean -> Head length' = '(spurious)' | run '' = '1.237'
+  U5    unresolved    0.0055   0.0039     0.0016     388  other values
+        papers: Noriega2023 287, Kovacs2008 41, Torok2022 18, Araujo2021 14, Keller1998 10, Cerini2023 8
+        e.g. Araujo2021: 'Andrena vilhenae' 'Pollen transport' = 'Abdomen scopa' | run 'Nesting material' = 'resine and plants'
+        e.g. Cerini2023: 'Lestes dryas' 'aquatic habitats' = 'lake' | run 'aquatic habitats' = 'ephemeral'
+  P4b   pipeline      0.0048   0.0028     0.0020     550  species step: rows without a species, non-taxa read as species
+        papers: Taillefer2018 251, Vidal2023 111, Graf2021 53, Torok2022 38, Wallon2024 27, McCravy2019 20
+        e.g. Araujo2021: 'P. guadulpensis' 'Left wing length -> Left wing length' = '(spurious)' | run '' = '8.11'
+        e.g. CamargoVanegas2024: 'Apterostygma pariense' 'Femur length' = '1.957'
+  G1    GT            0.0048   0.0048     0.0000     291  GT value not printed as the GT has it (derived, converted or wrong)
+        papers: Tonelli2021 116, Raine2018 95, Pessoa2017 48, Lichtenberg2017 11, Kovacs2008 9, Tsai2020 5
+        e.g. Keller1998: 'Camponotus lateralis' 'minimum lifespan' = '5.6'
+        e.g. Kovacs2008: 'Vespula maculifrons' 'Head to end of thorax length' = '7.00 ± 0.09 '
+  P8a   pipeline      0.0043   0.0033     0.0010     323  trait names: head reader gave no usable column name
+        papers: Taillefer2018 191, Lizee2016 66, Wallon2024 66
+        e.g. Lizee2016: 'Anthocharis cardamines' 'Voltinism' = 'univoltine' | run '(no name, column 1)' = 'uni- or bivoltine'
+        e.g. Taillefer2018: 'Allophyla atricornis (Meigen' 'Size' = '4.67' | run 'Opomyzidae #3' = '4.67'
+  G2    GT            0.0041   0.0041     0.0000     226  GT species name not printed as the GT writes it
+        papers: McCravy2019 84, Oliveira2022 70, Ibarra2021 24, Taillefer2018 20, CamargoVanegas2024 17, Araujo2021 7
+        e.g. Araujo2021: 'Polistes guadeloupensis' 'Body Size' = '2.53'
+        e.g. CamargoVanegas2024: 'N1 Ants' 'funcional equitability' = '0.618 ± 0.048'
+  U3    unresolved    0.0034   0.0032     0.0002     658  other numbers (statistic swaps, units, rounding)
+        papers: CamargoVanegas2024 326, Scalercio2020 241, Viza2023 50, Figueroa2021 15, Tonelli2021 10, Noriega2023 6
+        e.g. CamargoVanegas2024: 'Acromyrmex santschii' 'Head length' = '0.356' | run 'Head length' = '1.237'
+  P6c   pipeline      0.0033   0.0020     0.0014   1,222  yes-no layer writes Yes / No where the legend gives meanings
+        papers: Guariento2020 894, Viza2023 168, Eskilden2015 158, Hendriks2013 2
+        e.g. Eskilden2015: 'Aglais urticae' 'Migratory behaviour' = 'non-migratory' | run 'Migratory behaviour' = 'No'
+        e.g. Guariento2020: 'Abraxas grossulariata' 'Adult feeding' = 'adults feed on flower nectar' | run 'Imago on non-nectar food-sources' = 'No'
+  P8b   pipeline      0.0023   0.0023     0.0000   3,939  trait names: group heading or statistic words kept in the name
+        papers: Raine2018 3382, CamargoVanegas2024 557
+        e.g. CamargoVanegas2024: 'Hylomyrma columbica' 'Eye length' = '0.217' | run 'eye length standard deviation' = '0.217'
+  U4    unresolved    0.0021   0.0021     0.0000     291  the run wrote fewer copies of a value than the GT
+        papers: Tsai2020 244, Scalercio2020 41, Kratschmer2019 5, Figueroa2021 1
+        e.g. Figueroa2021: 'Lasioglossum sp' 'Intertegular Distance' = '1.33'
+        e.g. Kratschmer2019: 'Andrena pusilla Perez, 1903' 'Intertegular Distance' = '1.102'
+  G4    GT            0.0015   0.0007     0.0007     221  GT typo or wording not printed in the paper
+        papers: Eckert2023 116, Forrest2015 62, Cerini2023 18, Schirmel2012 18, Wallon2024 3, Hendriks2013 2
+        e.g. Cerini2023: 'Aeshna canadensis' 'flight season' = '20/10-6/5' | run 'flight season' = '20/10'
+        e.g. Eckert2023: 'Anochetus sp. 1' 'Habitat position' = 'Litter-dweller' | run 'Habitat position' = 'Litter'
+  S6    scorer        0.0014   0.0008     0.0007      78  normalise case, spaces and hyphens in values
+        papers: Wallon2024 32, Cajaiba2023 28, Keller1998 14, Torok2022 2, Wijas2021 2
+        e.g. Cajaiba2023: 'Cyphomyrmex laevigatus' 'Trophic type' = 'Non-leaf-cutting Attini' | run 'Trophic type' = 'Non Leaf-cutting Attini'
+        e.g. Keller1998: 'Stenamma westwoodi' 'maximum lifespan' = '17-18' | run 'maximum lifespan' = '17–18'
+  S4    scorer        0.0012   0.0003     0.0009     175  species names: run vs GT spellings of the same species
+        papers: Raine2018 58, Ibarra2021 24, Wallon2024 23, Taillefer2018 18, Torok2022 13, CamargoVanegas2024 12
+        e.g. CamargoVanegas2024: 'Apterostigma pariiense' 'head length Mean -> Head length' = '(spurious)' | run '' = '1.174'
+        e.g. Cerini2023: 'Boyeria vinosa' 'body colors -> body colors' = '(spurious)' | run '' = 'brown'
+  P5r   pipeline      0.0010   0.0005     0.0005     234  fold a start column and an end column into one range (the GT writes '26/9-22/6')
+        papers: Cerini2023 234
+        e.g. Cerini2023: 'Aeshna clepsydra' 'flight season' = '26/9-22/6' | run 'flight season' = '26/9'
+  P7d   pipeline      0.0009   0.0000     0.0009      37  rows whose value is 'unknown' / 'unclassified' / NA, which the GT leaves out
+        papers: Barber2017 12, Nelson2020 9, Cajaiba2022 7, Cajaiba2023 7, Derhe2016 1, Kratschmer2019 1
+        e.g. Barber2017: 'Acupalpus partiarius' 'Breeding season -> Breeding season' = '(spurious)' | run '' = 'unknown'
+        e.g. Cajaiba2022: 'Paraponera clavata' 'Trophic type -> Trophic type' = '(spurious)' | run '' = 'Unclassified'
+  G5    GT            0.0007   0.0004     0.0004     362  GT keeps the printed code where the paper defines its meaning
+        papers: Gossner2013 282, Teder2020 78, Wallon2024 2
+        e.g. Gossner2013: 'Rhizophagus brancsiki' 'Canopy cover' = '3.00' | run 'Canopy cover' = 'preferred'
+        e.g. Teder2020: 'Dendrolimus Germar, 1811 pin' 'Host type' = 'W(c)' | run 'Host type' = 'woody plants (species feeding exclusivel'
+  S2    scorer        0.0006   0.0006     0.0000      77  the one-to-one name pass gives the GT name to another run trait (many-to-one not allowed)
+        papers: Wallon2024 76, Kratschmer2019 1
+        e.g. Kratschmer2019: 'Lasioglossum pauperatum (Bru' 'Intertegular Distance' = '1.082' | run 'Intertegular Distance' = '1.082'
+        e.g. Wallon2024: 'Aeolus melliculus moreleti' 'Presence of iridescence on beetle cuticl' = 'No' | run 'Animals' = 'No'
+  P8c   pipeline      0.0005   0.0005     0.0000      61  trait names: printed codes / abbreviations not written out
+        papers: Vidal2023 61
+        e.g. Vidal2023: 'Amblyopone gaetulica' 'Body size' = '3.5' | run 'bod.siz' = '3.5'
+  P4c   pipeline      0.0005   0.0000     0.0005     111  species step: higher-taxon / summary rows written as species
+        papers: CamargoVanegas2024 74, Cappellari2022 30, Schirmel2012 3, Taillefer2018 3, Graf2021 1
+        e.g. CamargoVanegas2024: 'Hylomyrmacolumbica' 'head length Mean -> Head length' = '(spurious)' | run '' = '0.891'
+        e.g. Cappellari2022: 'Andrenidae' 'Proboscis -> Proboscis length' = '(spurious)' | run '' = '1.73 (0.67)'
+  S3    scorer        0.0003   0.0003     0.0000     449  values agree but neither the name pass nor the value pass pairs the names
+        papers: Guariento2020 447, Pessoa2017 2
+        e.g. Guariento2020: 'Abraxas grossulariata' 'Larva Feeding Place' = 'larvae are external feeders througho' | run 'Larvae endophagous' = 'larvae are external feeders throughout t'

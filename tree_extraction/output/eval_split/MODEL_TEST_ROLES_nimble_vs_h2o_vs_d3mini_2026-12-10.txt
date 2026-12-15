@@ -1,0 +1,57 @@
+Column-role bench, frozen tree wording, model swapped. Key: column_role_bench.derive_labels; tuning papers.
+'used' = columns the GT draws on (the reliable key); 'none' = columns it does not use (many are real traits
+the GT lacks, so a weak key). A trait / value tag counts right for either.
+
+== nimble
+  dev     used    535 columns  right   514   96.1%
+  dev     none    445 columns  right   125   28.1%
+  held_a  used    204 columns  right   196   96.1%
+  held_a  none    375 columns  right   137   36.5%
+  all     used    739 columns  right   710   96.1%
+  all     none    820 columns  right   262   32.0%
+
+== h2o
+  dev     used    535 columns  right   511   95.5%
+  dev     none    445 columns  right   132   29.7%
+  held_a  used    204 columns  right   195   95.6%
+  held_a  none    375 columns  right   160   42.7%
+  all     used    739 columns  right   706   95.5%
+  all     none    820 columns  right   292   35.6%
+
+== d3mini
+  dev     used    535 columns  right   508   95.0%
+  dev     none    445 columns  right   147   33.0%
+  held_a  used    204 columns  right   196   96.1%
+  held_a  none    375 columns  right   209   55.7%
+  all     used    739 columns  right   704   95.3%
+  all     none    820 columns  right   356   43.4%
+
+agreement nimble vs h2o: 1325/1559 columns (85.0%)
+  used : only nimble right 14, only h2o right 10
+  none : only nimble right 46, only h2o right 76
+
+Used columns where they differ (tag nimble / h2o, GT):
+  Arnan2012#5                  'Colony population': measurementType / none  (GT measurementType)
+  Cao2024#7                    'Locomotion': verbatimIdentification / measurementType  (GT measurementType)
+  Cao2024#7                    'Species': measurementType / verbatimIdentification  (GT verbatimIdentification)
+  Gibb2005#5                   'Species': verbatimIdentification / none  (GT verbatimIdentification)
+  Guariento2020#6              'Replacement for': measurementType / verbatimIdentification  (GT verbatimIdentification)
+  Ibarra2021#3                 'Habitat-use guild': measurementType / verbatimIdentification  (GT measurementType)
+  Ji2024#5                     'Elevation': none / measurementType  (GT measurementType)
+  Keller1998#0                 'Queen number': measurementType / caste  (GT measurementType)
+  Kovacs2008#0                 'Colony-of-origin A': measurementType / none  (GT measurementType)
+  Lizee2016#7                  'Voltinism #2': measurementRemarks / measurementType  (GT measurementType)
+  Mirzaee2023#1                'Ootheca': measurementType / none  (GT measurementType)
+  Normandin2017#12             'Nesting': measurementType / verbatimIdentification  (GT measurementType)
+  Normandin2017#12             'Social': verbatimIdentification / measurementType  (GT measurementType)
+  Normandin2017#6              'Location': verbatimIdentification / none  (GT verbatimIdentification)
+  Odanaka2019#7                'High management intensity': measurementType / none  (GT measurementType)
+  Odanaka2019#7                'Low management intensity': measurementType / none  (GT measurementType)
+  Odanaka2019#7                'Moderate management intensity': measurementType / none  (GT measurementType)
+  Orr2024#0                    'Trait': none / measurementType  (GT measurementType)
+  Pessoa2017#38                'Generalism': measurementType / none  (GT measurementType)
+  Torok2022#8                  '(no name, column 1)': verbatimIdentification / measurementType  (GT measurementType)
+  Tran2022#3                   'Tethered flight mill': measurementType / sampleSizeValue  (GT measurementType)
+  Tsai2020#5                   'photoperiod': none / measurementType  (GT measurementType)
+  Vidal2023#11                 'col.siz': none / measurementType  (GT measurementType)
+  Vidal2023#11                 'dom': measurementType / caste  (GT measurementType)

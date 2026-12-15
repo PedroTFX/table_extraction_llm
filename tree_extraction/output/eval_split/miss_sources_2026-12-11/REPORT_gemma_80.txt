@@ -1,0 +1,280 @@
+Where the misses of the gemma end-to-end run (2026-12-11, nimble + gemma4:e4b, property_check run 3) come from.
+Tables only (full_run_v24), 80 tuning papers without Harmon2013, Normandin2017; repeatable scorer; mean F1 0.6623, loss to the mean 0.3377; 26,449 missed GT rows.
+Each missed GT row is traced to the first stage that lost it (miss_trace.py: the run re-assembled with each row's
+source cell, the GT value's source cell found in the paper's tables, the run's trait matched by values).
+loss = the share of (1 - mean F1) the rows cost; spurious rows (FP) cost 0.0731 of it.
+
+stage                                                                       rows papers    loss
+A. not in the tables (text)                                                  549      9  0.0101
+A0. prose papers (their prose rows come from step 2, not traced here)      1,326      3  0.0375
+B. GT value or name not printed as the GT has it                           1,034     19  0.0189
+C. table shape the GT folds (category columns, species x category matrices)   3,523      6  0.0250
+D. table layout (MinerU / head reader)                                       624      2  0.0126
+E. decisions: kind / relevance / later layers dropped it                     102      3  0.0068
+F. decisions: column tags                                                  2,119      9  0.0458
+G. species step: rows without a species                                      481     10  0.0057
+H. species names differ (run vs GT)                                           32      2  0.0003
+I. trait name differs, values right (naming / scorer pairing)              6,689     15  0.0401
+J. decoding: codes left as codes                                           5,545     20  0.0235
+K. decoding: wrong meaning                                                   618     11  0.0039
+L. same meaning, other form (wording, marks, lists)                        2,440     23  0.0247
+M. other numbers                                                             622      9  0.0032
+N. other values                                                              745     14  0.0065
+spurious rows (FP)                                                                       0.0731
+total                                                                     26,449         0.3377
+
+stage I, 6,689 rows: the run's name is a head-reader placeholder ('(no name, column n)', 'Family #n') in 299; the trait has fewer than 5 species (the scorer pairs names by values only from 5) in 1,864.
+
+BY LABEL (stage letter, rows, papers, loss; the papers with most rows)
+
+== A. not in the tables (text)
+      521 rows   6 papers loss 0.0094  reach: value only in the text
+          Taillefer2018 299, Torok2022 86, McCune2023 48, Khayati2024 45, Araujo2021 38, Lichtenberg2017 5
+          e.g. Araujo2021: 'Andrena vilhenae' 'Elevation' = '254'
+          e.g. Khayati2024: 'Aenictus vaucheri' '' = 'province of Tetouan, in northern Morocco'
+          e.g. Lichtenberg2017: 'Melipona costaricensis or pa' 'Body Size' = '4.01'
+       28 rows   3 papers loss 0.0007  reach: species only in the text
+          McCravy2019 20, Keller1998 4, Tonelli2021 4
+          e.g. Keller1998: 'Aphaenogaster rudis' 'colony founding' = 'primarily use independent colony founding'
+          e.g. McCravy2019: 'Hylaeus mesillae' 'Body length' = '4.25'
+          e.g. Tonelli2021: 'Dung beetles (Scarabaeidae: ' 'altitudinal range' = '500–900'
+== A0. prose papers (their prose rows come from step 2, not traced here)
+    1,326 rows   3 papers loss 0.0375  A0. prose papers (their prose rows come from step 2, not traced here)
+          Xu2024 684, Xia2022 399, Ustjuzhanin2024 243
+          e.g. Ustjuzhanin2024: 'Alucita erzayi Ustjuzhanin &' 'aedeagus' = '~ 4 × longer than the entire genital structu'
+          e.g. Xia2022: 'Thoracostrongylus acerosus Y' 'Body Length' = '8.2-9.7'
+== B. GT value or name not printed as the GT has it
+      517 rows   6 papers loss 0.0100  reach: value in a table, not in a row naming the species
+          MacDonald2021 290, Pessoa2017 125, Ji2024 55, Wallon2024 24, Raine2018 21, Lichtenberg2017 2
+          e.g. Ji2024: 'Silpha perforata' 'Elevation' = '1850'
+          e.g. Lichtenberg2017: 'Scaptotrigona pectoralis' 'Body Size' = '2.5'
+          e.g. MacDonald2021: 'Pieris rapae' 'larval host plant' = 'Barbarea orthoceras'
+      291 rows  10 papers loss 0.0048  reach: value not printed
+          Tonelli2021 116, Raine2018 95, Pessoa2017 48, Lichtenberg2017 11, Kovacs2008 9, Tsai2020 5
+          e.g. Keller1998: 'Camponotus lateralis' 'minimum lifespan' = '5.6'
+          e.g. Kovacs2008: 'Vespula maculifrons' 'Head to end of thorax length' = '7.00 ± 0.09 '
+          e.g. Kratschmer2019: 'Lasioglossum morio (Fabriciu' 'Intertegular Distance' = '1.01666666666667'
+      226 rows   7 papers loss 0.0041  reach: species not printed as the GT writes it
+          McCravy2019 84, Oliveira2022 70, Ibarra2021 24, Taillefer2018 20, CamargoVanegas2024 17, Araujo2021 7
+          e.g. Araujo2021: 'Polistes guadeloupensis' 'Body Size' = '2.53'
+          e.g. CamargoVanegas2024: 'N1 Ants' 'funcional equitability' = '0.618 ± 0.048'
+          e.g. Ibarra2021: 'Enneboeus baeckstroemi' 'Body Length' = '3.69 ± 0'
+== C. table shape the GT folds (category columns, species x category matrices)
+    3,062 rows   3 papers loss 0.0194  shape: category columns (one 0/1 or score column per category) the GT folds into one trait
+          Guareschi2015 1525, Viza2023 1023, Wallon2024 514
+          e.g. Guareschi2015: 'Acilius' 'Aquatic stages' = 'Egg' | t3 {'adult': [11, 0.994], 'larva + pupa': [10, 0.993], 'egg': [9, 1.0]}; species with several values 90%
+      122 rows   1 papers loss 0.0032  shape: species across the head, the GT value a row label (a mark in the cell)
+          MacDonald2021 122
+          e.g. MacDonald2021: 'Papilio canadensis' 'larval host plant' = 'Acer negundo' | t7 row 3 column 2
+      339 rows   2 papers loss 0.0024  shape: GT value is a column name
+          Ji2024 330, Odanaka2019 9
+          e.g. Ji2024: 'Nicrophorus quadripunctatus' 'Elevation' = '950'
+          e.g. Odanaka2019: 'Bombus bimaculatus' 'Management intensity' = 'Un-grazed landscapes'
+== D. table layout (MinerU / head reader)
+      620 rows   1 papers loss 0.0125  species: table: not read by the head reader
+          Chichorro2022 620
+          e.g. Chichorro2022: 'Acinipe segurensis' 'Dispersal Ability' = 'flightless'
+        4 rows   1 papers loss 0.0001  species: row: not a record (head reader: section, note, header)
+          McCravy2019 4
+          e.g. McCravy2019: 'Lasioglossum smilacinae' 'Body length' = '6.60' | t0
+== E. decisions: kind / relevance / later layers dropped it
+       21 rows   2 papers loss 0.0063  column: tagged a trait, untagged by a later layer
+          Tran2022 16, Noriega2023 5
+          e.g. Noriega2023: 'Aphodius sp3' 'Biomass' = '-' | t8 'Measurement': final tag none, base tag measurementType; kind traits/keep; the run has this trait as 'Bioma
+          e.g. Tran2022: 'Drosophila suzukii' 'Distance in the tethered flight mi' = '283.03' | t1 'Distance (m)': final tag none, base tag measurementType; species not printed in the table's rows (one-spec
+       81 rows   1 papers loss 0.0005  column: dropped by relevance (Q-COL)
+          Guareschi2015 81
+          e.g. Guareschi2015: 'Acilius' 'Reproduction' = 'Clutches, in vegetation (endophytic)' | t3 'E 2': final tag none, base tag measurementType; kind traits/keep; Q-COL statistic
+== F. decisions: column tags
+      546 rows   2 papers loss 0.0250  species: table: the species' column not tagged species, no row at all
+          Cao2024 421, Renoz2020 125
+          e.g. Cao2024: 'Ablabesmyia' 'Body size' = '>10' | t7: the species' column 'Species' tagged measurementType; species columns ['Locomotion']
+      978 rows   1 papers loss 0.0125  table: no column tagged species, no row at all
+          Luo2023 978
+          e.g. Luo2023: 'Pheidole nodus' 'Head width' = '0.70772' | t4, 163 records, species columns [], 6 trait columns; species not printed in the table's rows (one-species tab
+      595 rows   6 papers loss 0.0083  column: not tagged a trait (column tree)
+          Taillefer2018 252, Kratschmer2019 134, Vidal2023 121, Ji2024 47, Leong2023 30, Mirzaee2023 11
+          e.g. Ji2024: 'Nicrophorus quadripunctatus' 'Elevation' = '800' | t5 'Elevation': final tag none, base tag none; kind traits/keep
+          e.g. Kratschmer2019: 'A. mellifera' 'Intertegular Distance' = '2.684' | t10 'ITD': final tag none, base tag none; kind sampling/keep
+          e.g. Leong2023: 'Aenictus parahuonicus' 'Habitat' = 'forest' | t4 'Habitat': final tag verbatimLocality, base tag verbatimLocality; kind traits/keep
+== G. species step: rows without a species
+      115 rows   1 papers loss 0.0029  species: table: in the plan, no row at all
+          Weber2023 115
+          e.g. Weber2023: 'Lasioglossum minutissimum' 'Foraging habit' = 'polylectic' | t5: the species' column '(no name, column 0)' tagged verbatimIdentification; species columns ['(no name, colum
+      317 rows   6 papers loss 0.0024  row: the run's trait comes from a table that does not name this species
+          Taillefer2018 176, Vidal2023 74, Torok2022 38, Wallon2024 20, Fontanilla2019 5, CamargoVanegas2024 4
+          e.g. CamargoVanegas2024: 'Hylomyrma columbica' 'Weber length' = '1.174' | the run has this trait as 'Weber length' for other species
+          e.g. Fontanilla2019: 'Paraparatrechina sauteri' 'Relative Eye Length' = '0.22' | the run has this trait as 'Relative Eye Length' for other species
+          e.g. Taillefer2018: 'Agromyza albipennis Meigen' 'Feeding' = 'Generalist' | the run has this trait as 'Opomyzidae #4' for other species
+       49 rows   4 papers loss 0.0004  row: record read, this cell gave no row (blank / once / long table)
+          Graf2021 35, Figueroa2021 5, Gossner2013 5, CamargoVanegas2024 4
+          e.g. CamargoVanegas2024: 'Apterostygma pariense' 'Femur length' = '1.957' | t35 'WL SD'; the run has this trait as 'Weber length standard deviation' for other species
+          e.g. Figueroa2021: 'Calliopsis andreniformis' 'Intertegular Distance' = '1.22' | t3 'Average Φ size (mm)'; the run has this trait as 'Intertegular Distance' for other species
+          e.g. Gossner2013: 'Corticarina lambiana' 'Canopy cover' = '' | t6 'Canopy cover'; the run has this trait as 'Canopy cover' for other species
+== H. species names differ (run vs GT)
+       32 rows   2 papers loss 0.0003  species: its row was read, the name written differs
+          Wallon2024 22, Torok2022 10
+          e.g. Torok2022: 'Tiphia femorata Fabricus,177' 'Body Size' = '10' | run: 'Tiphia femorata Fabricus,1775' = '(no name, column 2)'
+          e.g. Wallon2024: 'Carpophilus sp.' 'Color of beetle cuticle' = 'Blackish' | run: 'Carpophilus sp. (MF 168)' = 'FoodPI'
+== I. trait name differs, values right (naming / scorer pairing)
+    5,250 rows   9 papers loss 0.0238  name: right values under the run's own name (GT name printed)
+          Raine2018 3382, CamargoVanegas2024 557, Brant2021 480, Tsai2020 220, Oliveira2022 200, Taillefer2018 191
+          e.g. Brant2021: 'Halictus ligatus' 'head width' = '0.215' | run: 'Head.w' = '0.215' | run trait 'Head.w' agrees 100% (balanced) on 100% of species
+    1,407 rows   4 papers loss 0.0148  name: right values under the run's own name (GT name not printed)
+          Orr2024 919, Guariento2020 447, Mirzaee2023 25, Tran2022 16
+          e.g. Guariento2020: 'Abraxas grossulariata' 'Larva Feeding Place' = 'larvae are external feeders throughout their' | run: 'Larvae endophagous' = 'larvae are external feeders throughout their life' | run trait 'Larvae endophagous' agrees 67% (balanced) on 100% of species
+       32 rows   4 papers loss 0.0015  name: source cell read, written under another trait name
+          Wallon2024 25, Mirzaee2023 4, Pessoa2017 2, Kratschmer2019 1
+          e.g. Kratschmer2019: 'Lasioglossum pauperatum (Bru' 'Intertegular Distance' = '1.082' | run: 'Intertegular Distance' = '1.082'
+          e.g. Mirzaee2023: 'Nilomantis floweri' 'Ootheca SD incubation duration' = '1.7' | run: 'Incubation duration' = '1.7' | species not printed in the table's rows (one-species table)
+          e.g. Pessoa2017: 'Canthon lituratus' 'Pronotum length' = '1.77' | run: 'Protorax Height' = '1.77'
+== J. decoding: codes left as codes
+    1,936 rows  18 papers loss 0.0149  value: code left undecoded
+          Tonelli2021 334, Kratschmer2019 257, Viza2023 207, Eckert2023 198, Taillefer2018 191, Uemori2022 171
+          e.g. AmbspergTraun1991: 'Mastotermes darwiniensis Fro' 'Feeding group' = 'Wood' | run: 'Feeding group' = 'W' | run trait 'Feeding group' maps one-to-one onto the GT values (100%)
+          e.g. Arnan2012: 'Linepithema humile' 'Polymorphism' = 'monomorphism' | run: 'Polymorphism' = '1' | run trait 'Polymorphism' maps one-to-one onto the GT values (100%)
+          e.g. Cerini2023: 'Aeshna clepsydra' 'flight season' = '26/9-22/6' | run: 'flight season' = '26/9'
+    2,551 rows   6 papers loss 0.0067  name+value: code left undecoded
+          Guariento2020 1696, Viza2023 291, Vidal2023 207, Taillefer2018 158, Scalercio2020 146, Tonelli2021 53
+          e.g. Guariento2020: 'Abraxas grossulariata' 'Larval feeding on aquatic reed' = 'larva on terrestrial plants' | run: 'Larvae on reed aquatic' = '0' | run trait 'Larvae on reed aquatic' maps one-to-one onto the GT values (100%)
+      978 rows   2 papers loss 0.0011  name+value: written Yes / No by the yes-no layer, the GT has a meaning
+          Guariento2020 894, Viza2023 84
+          e.g. Guariento2020: 'Abraxas grossulariata' 'Adult feeding' = 'adults feed on flower nectar' | run: 'Imago on non-nectar food-sources' = 'No' | run trait 'Imago on non-nectar food-sources' maps one-to-one onto the GT values (100%)
+       80 rows   2 papers loss 0.0009  value: written Yes / No by the yes-no layer, the GT has a meaning
+          Eskilden2015 79, Hendriks2013 1
+          e.g. Eskilden2015: 'Aglais urticae' 'Migratory behaviour' = 'non-migratory' | run: 'Migratory behaviour' = 'No' | run trait 'Migratory behaviour' maps one-to-one onto the GT values (100%)
+          e.g. Hendriks2013: 'Sphingonotus caerulans' 'Herbivore\nin all life\nstages' = 'limited' | run: 'Herbivore\nin all life\nstages' = 'No' | run trait 'Herbivore
+in all life
+stages' maps one-to-one onto the GT values (98%)
+== K. decoding: wrong meaning
+      205 rows  10 papers loss 0.0024  value: decoded to another meaning
+          Uemori2022 64, Uemori2021 40, Teder2020 20, Viza2023 20, Graf2021 16, Vidal2023 16
+          e.g. Cecala2021: 'Ceratina arizonensis' 'nesting location' = 'below ground' | run: 'nesting location' = 'cavity' | run trait 'nesting location' maps one-to-one onto the GT values (99%)
+          e.g. Derhe2016: 'Onthophagus gulmarri' 'Habitat preference' = 'mid-age restold restorationation rainforest' | run: 'Habitat preference' = 'rain forest' | run trait 'Habitat preference' maps one-to-one onto the GT values (100%)
+          e.g. Graf2021: 'Lestrimelitta sulina Marchi ' 'Social Behaviour' = 'highly eussocial' | run: 'Social Behaviour' = 'highly eusocial' | run trait 'Social Behaviour' maps one-to-one onto the GT values (100%)
+      413 rows   4 papers loss 0.0015  name+value: decoded to another meaning
+          Guariento2020 242, Vidal2023 121, Viza2023 45, Tonelli2021 5
+          e.g. Guariento2020: 'Abrostola tripartita' 'Oviposition and larval feeding loc' = 'oviposition and larval feeding predominately' | run: 'Egg larvae arboreal' = 'caterpillars do not feed on woody deciduous plants' | run trait 'Egg larvae arboreal' maps one-to-one onto the GT values (100%)
+          e.g. Tonelli2021: 'Acrossus rufipes' 'Nesting Type' = 'Nest composed of a single brood mass located' | run: 'Nest type (see supplementary material Ra' = 'brood balls developed within dung pat (i.e., Eurys' | run trait 'Nest type (see supplementary material Rationale of selected and measured func-tional traits for det
+          e.g. Vidal2023: 'Amblyopone gaetulica' 'Colony foundation type' = 'Independent colony foundation (ICF)' | run: 'col.fou' = 'fire occurred 0 to 4 years ago' | run trait 'col.fou' maps one-to-one onto the GT values (100%)
+== L. same meaning, other form (wording, marks, lists)
+      202 rows  13 papers loss 0.0080  value: same words, other form (marks, wording)
+          Eckert2023 58, Kovacs2008 38, Forrest2015 31, Cajaiba2023 14, Keller1998 14, Lichtenberg2017 14
+          e.g. Arnan2012: 'Pheidole pallidula' 'Body Length' = '4.1' | run: 'Body Length' = '1.9*/4.1**'
+          e.g. Cajaiba2023: 'Cyphomyrmex laevigatus' 'Trophic type' = 'Non-leaf-cutting Attini' | run: 'Trophic type' = 'Non Leaf-cutting Attini' | run trait 'Trophic type' maps one-to-one onto the GT values (100%)
+          e.g. Cerini2023: 'Aeshna canadensis' 'flight season' = '20/10-6/5' | run: 'flight season' = '20/10'
+      383 rows   3 papers loss 0.0060  value: list kept in one value, the GT has one row per item
+          Wijas2021 310, Ibarra2021 56, Gathof2022 17
+          e.g. Gathof2022: 'Anthidium punctatum' 'Nesting behavior' = 'endogeic\n\n' | run: 'Nesting behavior' = 'endogeic / hypergeic' | run trait 'Nesting behavior' maps one-to-one onto the GT values (100%)
+          e.g. Ibarra2021: 'Psyllobora picta' 'Main foraging guild' = 'Mycetophagous' | run: 'Main foraging guild' = 'Predator/ Mycetophagous' | run trait 'Main foraging guild' maps one-to-one onto the GT values (100%)
+          e.g. Wijas2021: 'Amitermes abruptus' 'Feeding group' = 'dung' | run: 'Feeding group' = 'dung, wood, grass' | run trait 'Feeding group' maps one-to-one onto the GT values (100%)
+      316 rows   7 papers loss 0.0056  value: decoded, wording differs from the GT
+          Keller1998 89, Guariento2020 59, Teder2020 57, Uemori2021 43, Derhe2016 33, Arnan2012 30
+          e.g. AmbspergTraun1991: 'Amitermes perelegans (Hill)' 'Nesting group' = 'Found in mounds of other termites' | run: 'Nesting group' = 'mounds of other termites' | run trait 'Nesting group' maps one-to-one onto the GT values (100%)
+          e.g. Arnan2012: 'Linepithema humile' 'Defense of resources' = 'food and/or territory' | run: 'Defense of resources' = 'defence of food or territory (foraging area)' | run trait 'Defense of resources' maps one-to-one onto the GT values (100%)
+          e.g. Derhe2016: 'Amphistomus complanatus' 'Habitat preference' = 'young restold restorationation mid-age resto' | run: 'Habitat preference' = 'rain forest' | run trait 'Habitat preference' maps one-to-one onto the GT values (100%)
+    1,317 rows   4 papers loss 0.0044  name+value: decoded, wording differs from the GT
+          Guariento2020 739, Wallon2024 287, Taillefer2018 272, Vidal2023 19
+          e.g. Guariento2020: 'Apamea unanimis' 'Larval feeding on aquatic reed' = 'larvae feed on reed (Phragmites australis), ' | run: 'Larvae on reed aquatic' = 'larvae feed on reed (Phragmites australis), other ' | run trait 'Larvae on reed aquatic' maps one-to-one onto the GT values (100%)
+      180 rows   2 papers loss 0.0004  value: right in the cell, changed when written (decode / ending)
+          Gossner2013 141, Teder2020 39
+          e.g. Gossner2013: 'Rhizophagus brancsiki' 'Canopy cover' = '3.00' | run: 'Canopy cover' = 'preferred' | run trait 'Canopy cover' maps one-to-one onto the GT values (100%)
+          e.g. Teder2020: 'Dendrolimus Germar, 1811 pin' 'Host type' = 'W(c)' | run: 'Host type' = 'woody plants (species feeding exclusively on conif' | run trait 'Host type' maps one-to-one onto the GT values (97%)
+       24 rows   1 papers loss 0.0001  name+value: list kept in one value, the GT has one row per item
+          Taillefer2018 24
+          e.g. Taillefer2018: 'Blaesoxipha (Acridiophaga) h' 'Larval feeding habit' = 'Parasite' | run: 'Opomyzidae #2' = 'parasite/parasitoid' | run trait 'Opomyzidae #2' maps one-to-one onto the GT values (100%)
+       16 rows   1 papers loss 0.0001  name+value: source cell read, other name, same words, other form (marks, wording)
+          Wallon2024 16
+          e.g. Wallon2024: 'Amischa analis' 'Color of beetle cuticle' = 'Reddish Brown' | run: '(no name, column 15)' = 'ReddishBrown'
+        2 rows   1 papers loss 0.0000  name+value: right in the cell, changed when written (decode / ending)
+          Wallon2024 2
+          e.g. Wallon2024: 'Bembidion ambiguum' 'Dispersal Abilities' = 'Ldisp' | run: 'Dispersaldisp' = 'low dispersal ability (Ldisp)' | run trait 'Dispersaldisp' maps one-to-one onto the GT values (100%)
+== M. other numbers
+      622 rows   9 papers loss 0.0032  value: another number
+          CamargoVanegas2024 325, Scalercio2020 241, Viza2023 25, Figueroa2021 15, Noriega2023 6, Tonelli2021 5
+          e.g. CamargoVanegas2024: 'Acromyrmex santschii' 'Head length' = '0.356' | run: 'Head length' = '1.237'
+          e.g. Eskilden2015: 'Heteropterus morpheus' 'Forewing Length' = '15.3' | run: 'Forewing Length' = '15.25'
+          e.g. Figueroa2021: 'Anthophora terminalis' 'Intertegular Distance' = '2.55' | run: 'Intertegular Distance' = '3.12'
+== N. other values
+      151 rows   8 papers loss 0.0040  value: other text
+          Eckert2023 99, Kovacs2008 29, Torok2022 9, Keller1998 6, Cerini2023 4, Schirmel2012 2
+          e.g. Cerini2023: 'Lestes dryas' 'aquatic habitats' = 'lake' | run: 'aquatic habitats' = 'ephemeral' | run trait 'aquatic habitats' maps one-to-one onto the GT values (99%)
+          e.g. Eckert2023: 'Anoplolepis sp. 1' 'Forage strategy' = 'Generalist forager' | run: 'Forage strategy' = 'GenForager' | run trait 'Forage strategy' maps one-to-one onto the GT values (100%)
+          e.g. Figueroa2021: 'Xylocopa virginica' 'Nesting location' = 'Below-ground' | run: 'Nesting location' = 'Above-ground' | run trait 'Nesting location' maps one-to-one onto the GT values (98%)
+      289 rows   4 papers loss 0.0021  copies: the run wrote fewer copies of this value than the GT
+          Tsai2020 244, Scalercio2020 41, Kratschmer2019 3, Figueroa2021 1
+          e.g. Figueroa2021: 'Lasioglossum sp' 'Intertegular Distance' = '1.33'
+          e.g. Kratschmer2019: 'Andrena pusilla Perez, 1903' 'Intertegular Distance' = '1.102'
+          e.g. Scalercio2020: 'Anthocharis damone' 'Wingspan' = '39.50'
+      301 rows   2 papers loss 0.0004  name+value: other text
+          Noriega2023 287, Araujo2021 14
+          e.g. Araujo2021: 'Andrena vilhenae' 'Pollen transport' = 'Abdomen scopa' | run: 'Nesting material' = 'resine and plants' | run trait 'Nesting material' maps one-to-one onto the GT values (100%)
+          e.g. Noriega2023: 'Acanthobodilus immundus' 'Relocation Size' = 'small endocoprids' | run: 'reloc.size behav' = 'endo.sma' | run trait 'reloc.size behav' maps one-to-one onto the GT values (100%)
+        4 rows   1 papers loss 0.0000  name+value: source cell read, other name, other text
+          Wallon2024 4
+          e.g. Wallon2024: 'Aloconota sulcifrons' 'Color of beetle cuticle' = 'Blackish' | run: '(no name, column 15)' = 'ReddishBrown'
+
+PAPERS (loss to the mean, F1, missed rows by stage letter)
+
+  Brant2021              loss 0.0125 F1 0.000 FN    480 FP     0  I480
+  Cao2024                loss 0.0125 F1 0.000 FN    421 FP     0  F421
+  Chichorro2022          loss 0.0125 F1 0.000 FN    620 FP     0  D620
+  Luo2023                loss 0.0125 F1 0.000 FN    979 FP     0  F978 B1
+  Mirzaee2023            loss 0.0125 F1 0.000 FN     40 FP     0  I29 F11
+  Renoz2020              loss 0.0125 F1 0.000 FN    125 FP     0  F125
+  Tran2022               loss 0.0125 F1 0.000 FN     32 FP     0  E16 I16
+  Ustjuzhanin2024        loss 0.0125 F1 0.000 FN    243 FP     0  A243
+  Viza2023               loss 0.0125 F1 0.000 FN   1695 FP   672  C1023 J582 K65 M25
+  Xia2022                loss 0.0125 F1 0.000 FN    399 FP     0  A399
+  Xu2024                 loss 0.0125 F1 0.000 FN    684 FP     0  G458 A226
+  Kovacs2008             loss 0.0114 F1 0.085 FN     76 FP    32  L38 N29 B9
+  Guareschi2015          loss 0.0108 F1 0.139 FN   1606 FP    26  C1525 E81
+  MacDonald2021          loss 0.0107 F1 0.142 FN    412 FP     0  B290 C122
+  Taillefer2018          loss 0.0104 F1 0.166 FN   1583 FP   241  J349 A299 L296 F252 I191 G176 B20
+  Wallon2024             loss 0.0096 F1 0.228 FN   1044 FP   207  C514 L314 I142 B28 H22 G20 N4
+  Oliveira2022           loss 0.0087 F1 0.304 FN    270 FP   279  I200 B70
+  Keller1998             loss 0.0082 F1 0.343 FN    127 FP   137  L103 K12 N6 A4 J1 B1
+  Vidal2023              loss 0.0076 F1 0.388 FN    724 FP   158  J312 K137 F121 G74 I61 L19
+  Lichtenberg2017        loss 0.0076 F1 0.395 FN     32 FP    14  L14 B13 A5
+  Kratschmer2019         loss 0.0073 F1 0.416 FN    398 FP   263  J257 F134 N3 B3 I1
+  Schirmel2012           loss 0.0073 F1 0.416 FN     11 FP   506  L9 N2
+  Wijas2021              loss 0.0070 F1 0.442 FN    311 FP   133  L311
+  Uemori2022             loss 0.0068 F1 0.454 FN    236 FP   237  J171 K64 N1
+  McCravy2019            loss 0.0058 F1 0.534 FN    108 FP   108  B84 A20 D4
+  CamargoVanegas2024     loss 0.0057 F1 0.547 FN    907 FP   929  I557 M325 B17 G8
+  Tonelli2021            loss 0.0052 F1 0.582 FN    531 FP   295  J387 B116 K19 M5 A4
+  Tsai2020               loss 0.0050 F1 0.599 FN    469 FP   216  N244 I220 B5
+  McCune2023             loss 0.0042 F1 0.667 FN     48 FP     0  A48
+  Lizee2016              loss 0.0039 F1 0.686 FN     42 FP    54  I42
+  Eckert2023             loss 0.0035 F1 0.717 FN    355 FP   366  J198 N99 L58
+  AmbspergTraun1991      loss 0.0032 F1 0.742 FN     15 FP    17  J10 L5
+  Scalercio2020          loss 0.0032 F1 0.745 FN    428 FP    73  M241 J146 N41
+  Uemori2021             loss 0.0031 F1 0.750 FN    107 FP   107  L43 K40 J24
+  Derhe2016              loss 0.0030 F1 0.757 FN     34 FP    59  L33 K1
+  Araujo2021             loss 0.0030 F1 0.760 FN     59 FP    76  A38 N14 B7
+  Weber2023              loss 0.0029 F1 0.767 FN    115 FP     0  G115
+  Guariento2020          loss 0.0029 F1 0.767 FN   4139 FP   121  J2652 L798 I447 K242
+  Arnan2012              loss 0.0027 F1 0.788 FN     77 FP    76  J45 L32
+  Pessoa2017             loss 0.0026 F1 0.790 FN    177 FP     2  B173 M2 I2
+  Odanaka2019            loss 0.0025 F1 0.800 FN     11 FP     0  C9 B2
+  Ibarra2021             loss 0.0023 F1 0.814 FN     80 FP    52  L56 B24
+  Torok2022              loss 0.0023 F1 0.815 FN    146 FP    15  A86 G38 H10 N9 L2 J1
+  Forrest2015            loss 0.0020 F1 0.839 FN    120 FP   151  J89 L31
+  Eskilden2015           loss 0.0018 F1 0.854 FN     81 FP    81  J79 M2
+  Cerini2023             loss 0.0013 F1 0.896 FN    130 FP   172  J117 L9 N4
+  Leong2023              loss 0.0008 F1 0.932 FN     30 FP     0  F30
+  Cajaiba2023            loss 0.0008 F1 0.932 FN     14 FP    21  L14
+  Graf2021               loss 0.0007 F1 0.948 FN     51 FP    35  G35 K16
+  Khayati2024            loss 0.0006 F1 0.948 FN     45 FP     0  A45
+  Figueroa2021           loss 0.0006 F1 0.951 FN     22 FP     1  M15 G5 N2
+  Gossner2013            loss 0.0006 F1 0.952 FN    146 FP   141  L141 G5
+  Raine2018              loss 0.0006 F1 0.955 FN   3498 FP    87  I3382 B116
+  Ji2024                 loss 0.0005 F1 0.960 FN    432 FP     0  C330 B55 F47
+  Orr2024                loss 0.0005 F1 0.963 FN    919 FP     0  I919
+  Gathof2022             loss 0.0005 F1 0.963 FN     17 FP    31  L17
+  Teder2020              loss 0.0004 F1 0.968 FN    117 FP   117  L96 K20 J1
+  Hendriks2013           loss 0.0001 F1 0.989 FN      3 FP     3  J2 L1
+  Noriega2023            loss 0.0001 F1 0.994 FN    420 FP     0  N287 J122 M6 E5
+  Cecala2021             loss 0.0001 F1 0.996 FN      2 FP     2  K2
+  Fontanilla2019         loss 0.0000 F1 0.996 FN      5 FP     5  G5
+  GibbParr2013           loss 0.0000 F1 0.998 FN      1 FP     1  M1

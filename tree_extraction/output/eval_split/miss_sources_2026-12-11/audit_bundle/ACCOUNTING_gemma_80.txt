@@ -1,0 +1,42 @@
+Exact accounting of the loss to the mean F1, gemma end-to-end run (2026-12-11), tables only, 80 tuning papers without Harmon2013, Normandin2017, repeatable scorer.
+mean F1 0.6623; 1 - mean F1 = 0.3377; sum of the blocks below = 0.3377 (difference 3.2e-15).
+Each missed GT row has exactly one stage (the first that lost it), so the stages do not overlap.
+Moves by hand after reading the cases: Luo2023 F->G 978 rows; Weber2023 G->D 115 rows
+
+stage (exclusive)                                                     rows     loss  share
+A. not in the tables (text)                                            549   0.0101   3.0%
+A0. prose papers (prose step, not traced here)                       1,326   0.0375  11.1%
+B. GT value or name not printed as the GT has it                     1,034   0.0189   5.6%
+C. table shape the GT folds (category columns, species x category matrices)   3,523   0.0250   7.4%
+D. table layout (MinerU / head reader)                                 739   0.0155   4.6%
+E. decisions: kind / relevance / later layers dropped it               102   0.0068   2.0%
+F. decisions: column tags                                            1,141   0.0333   9.9%
+G. species step: rows without a species                              1,344   0.0153   4.5%
+H. species names differ (run vs GT)                                     32   0.0003   0.1%
+I. trait name differs, values right (naming / scorer pairing)        6,689   0.0401  11.9%
+J. decoding: codes left as codes                                     5,545   0.0235   7.0%
+K. decoding: wrong meaning                                             618   0.0039   1.2%
+L. same meaning, other form (wording, marks, lists)                  2,440   0.0247   7.3%
+M. other numbers                                                       622   0.0032   0.9%
+N. other values                                                        745   0.0065   1.9%
+spurious rows (in-scope FP), not split by stage                              0.0731  21.7%
+total                                                               26,449   0.3377
+
+THE REVIEWER'S FIVE KINDS (each stage in one kind; scope and FP apart)
+
+  0 scope: prose papers (prose step, not traced here)     0.0375  11.1%
+  0 scope: value or species only in the text              0.0101  3.0%
+  1 read / extract                                        0.0311  9.2%
+  2 role / relevance decision                             0.0401  11.9%
+  3 decoding / value transformation                       0.0371  11.0%
+  4 source vs GT representation                           0.0686  20.3%
+  5 trait identity / remapping (naming and scorer)        0.0401  11.9%
+  6 spurious rows (in-scope FP)                           0.0731  21.7%
+
+Notes on numbers given earlier:
+- 'column tags' = stage F (0.0333); 'decisions' = F + E, later layers dropping a tagged column (0.0401).
+  (Given earlier as 0.034 / 0.041, before Viza's Body Length moved from F to C.) 'decisions ~0.045' (chat) also
+  counted the yes-no layer (0.0020) and nimble's decoder choices (~0.0048): those rows are inside stage J here,
+  so that figure double-counted them.
+- 'decoding 0.027' = J + K. The yes-no layer is inside J; 'wording 0.010' of decoded entries is inside L.
+- 'other ~0.010' in FINDINGS.md = M + N (N includes 'fewer copies than the GT').

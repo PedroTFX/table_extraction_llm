@@ -1,0 +1,114 @@
+GT MASTER CHECK — the corrected GRITTesting folder (Drive download 2026-12-15) against what we asked Mariana to fix
+and against our own GT copies. Code only, no model; nothing in our GT was changed.
+
+Compared:
+  new    = Downloads/GRITTesting-20261215T122700Z-1-001/GRITTesting (151 files + 4 in Uploaded/)
+  oct    = data/GRITTesting (our copy of the masters, 2026-10-22)
+  ours   = data/un_processed_papers/<paper>/<paper>.xlsx (the GT we score against, fixed 2026-12-01)
+  asked  = data/GT_NUMERIC_CHECK_2026-11-30_revised_for_mariana.txt, plus the Tsai2020 / Pessoa2017 / Tonelli2021
+           notes sent on 2026-12-04; the cell-level log is output/gt_fix_rescore/GT_FIXES_2026-12-01.csv
+Scripts (scratch): gt_compare.py, gt_fixcheck.py (per logged fix, tolerant of renamed traits and author-less names),
+gt_detail.py, gt_spot.py.
+
+46 master files changed since October and 3 are new (Orr(2024), Pessoa2017_Mariana, Tonelli2021_Mariana). Araujo2021,
+Harmon2013, Kovacs2008 and Ambrozova2022 moved to Uploaded/. Normandin2017 is no longer in the folder.
+
+===============================================================================
+1. THE VALUE FIXES WE LOGGED: 1,291 can be checked in this folder
+===============================================================================
+  1,244 now hold the paper's value (same as our fixed copy)
+     26 still stored as Excel dates (they LOOK right in Excel, see section 4)
+      7 still wrong
+     14 no longer apply (the rows were removed from the master: Geraghty latitude, Uemori2022 elevational range,
+        one Taillefer species with an uncertain ID)
+
+  Not checkable here: Raine2018 (2,819 logged fixes) is not in the folder. Gomez2022 (Pheidole, 44 fixes) is not in the
+  folder either: V.Gomez2022.xlsx is a different paper (Gimenez Gomez et al. 2022, dung beetles).
+
+Fully done (every requested value right): Cerini2023 (incl. the 2 Amphiagrion saucium rows deleted), GarciaAtencia2024,
+GibbParr2013, Hill2024, Korosi2022, Leong2023, Mirzaee2023, Nelson2020, Nunes2016, Oliveira2022, Orr2024 (all 950),
+OsorioCanadas2018, Scalercio2020, Stemkovski2020, Sultaire2021, Taillefer2018, Torok2022, Uemori2021, Uemori2022,
+Ustjuzhanin2024, Vidal2023, Wallon2024, Wang2021 (B.Wang), Wang2021_1 (M.Wang), Borges2024/Borges2021 (sex ratio now
+under Aphis fabae; sample sizes 25:12 / 19:16 are text now), Tsai2020 (row 330 deleted, the two O7939 rows added:
+99 ovary-weight rows, as in the paper).
+
+===============================================================================
+2. ASKED FOR, STILL NOT FIXED
+===============================================================================
+Araujo2021 (Uploaded/)  none of the 3 changed: Auplopus sp1 and Priochilus sp2 Left mandibula 1.02 -> 1.2;
+                        Auplopus sp1 Left wing length 8.07 -> 8.7
+CamargoVanegas2024      Odontomachus bauri interocular distance SD still 0.398 (paper 0.308); the other 3 done
+Lichtenberg2017         Trigona corvina colony size still 13.625 (paper 13,625 = 13625); Scaptotrigona 4375 done
+Keller1998              Mastotermes darwiniensis keeps both '>7' and '>17' mean lifespan; the paper's footnote says
+                        "between 7-17 years" ('>17' is not printed). The other 21 values done.
+Khayati2024             Temnothorax curtulus worker size still '5.192' (the paper's sheet holds 5193, probably 5.193:
+                        our note said so; unresolved either way). Cataglyphis cubica: see section 4.
+Orr2024                 Mass is still in 'µg'; the paper gives mg (S1 'M (mg)'). All 12,838 values are right.
+Names                   Fontanilla2019 'Temnothorax cf. pisarski' (paper pisarskii); Oliveira2022 'Dorymyrex goeldii'
+                        (paper Dorymyrmex); Wilker2022 one sample still 'Pheidole jelski'; Fondjo2024 rows still
+                        'karschi zenkeri' without Pteropera. Done: Fontanilla 'Parapatrechina sauteri', Figueroa
+                        (5 names now as printed: pilosum, griseocolis, wilkelia, rubicundis, subiliata), Zhang2022
+                        author years.
+Tonelli2021             Tonelli2021.xlsx is unchanged (174 rows still under 'Number of teeth...'). The fix is in a
+                        separate file, Tonelli2021_Mariana.xlsx; see section 3.
+
+===============================================================================
+3. NEW PROBLEMS IN THE CORRECTED FILES
+===============================================================================
+Schirmel2012            Harpalus servus body size is now 7 (a number); the paper prints 7.70 (was 7.5)
+Tonelli2021_Mariana     the three blocks are right now (teeth 0, area ratio 0.119, filtering molar area 0.806 for
+                        Acanthobodilus immundus), but trait names were retyped with errors against the paper's S2:
+                        'Abomem Area' (paper: Abdomen length), 'Metamesoesternal Area' (Metamesosternal area),
+                        'Hind Tibia Length' (Hind tibiae length). Also: the Zigum 1/2/3 codes are gone (only
+                        'developed' etc. kept), Phenology split into one row per season (135 rows), the nesting
+                        text lost its '(i.e., Aphodius, ...)' part, and the 4 rows for the dung-beetle group
+                        (altitudinal range, climate, feeding habit, habitat) were dropped.
+Tsai2020                all 318 photoperiod rows are now 'reproductive photoperiod'; the paper says 'reproductive
+                        photoperiodism' (48 times). 'Bury or Not' still 1/0 (the 2026-12-08 inconsistency, not on
+                        the list).
+Two versions            Tonelli2021 and Pessoa2017 now each have a plain file and a _Mariana file. Which one is the
+                        GT needs to be settled with her.
+
+===============================================================================
+4. PROBLEMS ALREADY IN THE MASTERS (not on the list, because our own copies were right)
+===============================================================================
+Cells stored as Excel dates, with a date number format ('m.d', 'yyyy.m'), so Excel SHOWS the right number but any
+program (pandas, openpyxl, probably GRIT's upload) reads a date. Same in the October copy. 291 cells:
+  Fontanilla2019 182 (Relative Hindleg Length, Weber's Length...), Wiescher2012 40, Khayati2024 26, Orlofsk2014 22,
+  Wang2021_1 (M.Wang) 16, Leong2023 3, Wilker2022 1, Geraghty2007 1.
+  The 26 'still dates' in section 1 are among them (Orlofsk 22, Wiescher 3, Khayati Cataglyphis cubica 1).
+  Fix: store them as numbers or text, not by retyping in Excel (Excel turns 6.5 back into a date).
+Korosi2022              'Poliphagous' x17; the paper prints Polyphagous (ours has Polyphagous).
+
+===============================================================================
+5. OTHER CHANGES SINCE OCTOBER THAT WE DID NOT ASK FOR
+===============================================================================
+Pessoa2017_Mariana      a per-individual version: 9,290 rows (8,645 individual + 323 mean + 322 SD), 10 traits
+                        (Wing Area, Pronotum Length, Elytra Length, ...), 35 species. It has none of Generalism,
+                        Daily activity, Horizontal Displacement, Wing load or the two nest traits.
+Fiedler2021             'Associated ants' split into one ant per row: 870 -> 1,608 rows (identical duplicate rows
+                        11 -> 47)
+Ustjuzhanin2024         restructured: 189 -> 352 rows; traits like 'aedeagus' became 'aedeagus shape' / 'length' /
+                        'width'; species names lost their authors
+Vidal2023               code tags removed from values: 'Independent colony foundation (ICF)' -> 'Independent colony
+                        foundation', 'Strictly diurnal (SD)' -> 'Strictly diurnal' (121 rows)
+Ji2024                  'Total Length' -> 'Leg Total Length' (432 rows)
+McCravy2019             names now 'Andrena cressonii', 'Andrena robertsonii', 'Lasioglossum cressonii'. OUR copy has
+                        broken names there ('Andrenaii', 'Lasioglossumii'): a bug on our side.
+
+===============================================================================
+6. OUR GT AGAINST THE MASTERS: DIFFERENCES THAT PREDATE THIS CORRECTION (already so in October)
+===============================================================================
+- Place rows: the masters have no elevation / altitude / latitude / distribution / country rows where ours has
+  about 1,770: Xu2024 ~493, Ji2024 432, Viza2023 251, Geraghty2007 210, Uemori2022 123, Uemori2021 107,
+  Ustjuzhanin2024 54, OsorioCanadas2018 46, Araujo2021 39, Mirzaee2023 10, Tsai2020 5 (Wilker2022 also lacks our
+  21 'Distance' rows). Ties in with the open elevation question.
+- Trait names differ: Wang2021 'Length' (masters 'Body Length'), Nelson2020 'activity' ('activity time'), Taillefer
+  'Habitat pref' ('Habitat Preference'), Hill2024 'distribution' x17 ('Coloration' x15), Pessoa2017 'Nest' /
+  'Pear/Ball Nest' ('Nest building' / 'Nest Shape Pear/Ball'), Cecala2021 lower case.
+- Our copies hold 208 rows with an empty measurementType (locality text): Torok2022 91, Zhang2022 72, Khayati2024 45.
+- Keller1998: the masters have 19 more queen-number / colony-founding rows than ours.
+- Taillefer2018: our copy has 4 species with uncertain IDs ('?bispinata' etc., 27 rows) that the masters lack.
+
+So adopting the new masters wholesale would change more than the requested fixes; section 6 alone moves ~2,000 rows.
+One grit-only paper's master also changed; it was not inspected.

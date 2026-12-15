@@ -1,0 +1,111 @@
+Legend-list misses (owner split P6a) traced to the step that loses the entry — gemma end-to-end run (2026-12-11),
+tables only, 77 papers (prose papers and Harmon2013, Normandin2017 left out). Loss = misses only; each missed value also has a spurious twin of about the same loss (owner split: P6a 0.0202 misses + 0.0143 twins).
+
+step that loses it                                                                       rows  entries    loss
+0 the GT value is a number or empty: a value mismatch, not a legend entry                 122       62  0.0000
+1 not printed as a code-meaning pair: meaning empty                                        99        2  0.0007
+1 not printed as a code-meaning pair: meaning not printed as the GT words it               89       16  0.0008
+1 not printed as a code-meaning pair: meaning printed, no code next to it                 827       57  0.0060
+2 printed (list item), never cut into an inventory passage                                 88        9  0.0006
+2 printed (sentence), never cut into an inventory passage                                 846       20  0.0030
+2 printed (table cell), never cut into an inventory passage                               721       42  0.0068
+3 in a passage (u28), not offered to the column                                             1        1  0.0000
+3 in a passage (u29), not offered to the column                                             1        1  0.0000
+3 in a passage (u4, u14), not offered to the column                                        38        1  0.0003
+3 in a passage (u6), not offered to the column                                             17        1  0.0001
+3 in a passage (u6, u7), not offered to the column                                         11        1  0.0001
+4 passage offered, the reader wrote no entry for this code                                126       11  0.0016
+4 passage offered, the reader wrote this code with another meaning                         51        3  0.0001
+5 entry written and offered, not matched to the cell (code form / filter)                  66        4  0.0008
+total                                                                                   3,103      231  0.0210
+
+Where the printed pairs sit: table cell 51, sentence 32, list item 11
+
+PAPERS AND EXAMPLES (paper: code = GT meaning (trait) | the printed text around it)
+== 0 the GT value is a number or empty: a value mismatch, not a legend entry
+   Noriega2023 122
+   e.g. Noriega2023: '0.001' = '-' (Biomass)
+   e.g. Noriega2023: '0.0007' = '-' (Biomass)
+   e.g. Noriega2023: '0.009' = '-' (Biomass)
+   e.g. Noriega2023: '0.002' = '-' (Biomass)
+   e.g. Noriega2023: '0.013' = '-' (Biomass)
+   e.g. Noriega2023: '0.8' = '0,85' (Metatiba length)
+== 1 not printed as a code-meaning pair: meaning empty
+   Viza2023 54, Vidal2023 45
+   e.g. Vidal2023: '0.0' = 'No' (Seeds in diet)
+   e.g. Viza2023: '0.0' = 'No' (Diapause)
+== 1 not printed as a code-meaning pair: meaning not printed as the GT words it
+   Scalercio2020 64, Uemori2021 25
+   e.g. Scalercio2020: '-283.7444625' = 'April- October' (Month when adults fly)
+   e.g. Scalercio2020: '-278.007014' = 'March- October' (Month when adults fly)
+   e.g. Scalercio2020: '-309.270473' = 'April-August' (Month when adults fly)
+   e.g. Scalercio2020: '-253.3635896' = 'February- December' (Month when adults fly)
+   e.g. Scalercio2020: '-296.073487' = 'April-September' (Month when adults fly)
+   e.g. Scalercio2020: '-313.4627403' = 'April-July' (Month when adults fly)
+== 1 not printed as a code-meaning pair: meaning printed, no code next to it
+   Viza2023 450, Uemori2022 101, Forrest2015 89, Scalercio2020 82, Taillefer2018 44, Guariento2020 31, Graf2021 16, Keller1998 12
+   e.g. Forrest2015: 'poly' = 'Polylectic' (Lecty)
+   e.g. Graf2021: 'A_E' = 'highly eussocial' (Social Behaviour)
+   e.g. Guariento2020: '0.5' = 'oviposition and larval feeding predomina' (Oviposition and larval feedi)
+   e.g. Keller1998: 'I, D' = 'found new colonies independently and dep' (colony founding)
+   e.g. Keller1998: 'M, P' = 'commonly have both monogyne and polygyne' (queen number)
+   e.g. Kratschmer2019: 'ol?' = 'oligolectic' (Lecty)
+== 2 printed (list item), never cut into an inventory passage
+   Tonelli2021 78, Kratschmer2019 10
+   e.g. Kratschmer2019: 'A' = 'Above-ground nesting' (Nesting type) | '. (2016). Landscape simplification constrains adult size in a native\n\n- ground‐nesting bee. PLoS ONE, 11(3), 1–11. [https://doi.org/10.1371/journal.po'
+   e.g. Tonelli2021: '11' = 'No-nest building: eggs are laid within d' (Nesting Patterns) | ' lato, Onthophagus sensu lato, Caccobius sensu lato, etc.);\n11. No-nest building: eggs are laid within dung pat without brood ball construction (i.e.,'
+   e.g. Tonelli2021: '10' = 'Cleptocoprid: use of brood masses/balls ' (Nesting Patterns) | ', etc.);\n\n \n\nLife 2021, 11, 873\n\n6 of 9\n\n10. Cleptocoprid: use of brood masses/balls of other species (i.e., Aphodius sensu lato, Onthophagus sensu la'
+   e.g. Tonelli2021: '1' = 'Nest composed of a single brood mass loc' (Nesting Type) | '). The following categories were identified:\n\n0. No-nester\n\n1. Nest composed of a single brood mass located within the excrement;\n2. Nest composed of '
+   e.g. Tonelli2021: '5' = 'Nest composed of several isolated brood ' (Nesting Type) | ' several brood masses located underground in a simple nest;\n5. Nest composed of several isolated brood masses located underground in a compound nest;\n'
+   e.g. Tonelli2021: '9' = 'Nest composed of several brood balls per' (Nesting Type) | ' isolated brood balls located underground in a simple nest;\n9. Nest composed of several brood balls per chamber located underground in a simple nest;\n'
+== 2 printed (sentence), never cut into an inventory passage
+   Guariento2020 444, Taillefer2018 191, Tonelli2021 166, Vidal2023 23, Uemori2022 17, Viza2023 4, Torok2022 1
+   e.g. Guariento2020: '1' = 'oviposition and larval feeding predomina' (Oviposition and larval feedi) | 'cur in the herb layer ( 100cm), thus hardly threatened by flood events.\n\nLarval\\_host-plan'
+   e.g. Guariento2020: '0' = 'oviposition and larval feeding predomina' (Oviposition and larval feedi) | '30 cm), thus prone to flood events.\n\nEgg\\_larvae\\_arboreal: 0 – oviposition and larval feeding predominately occur in the herb layer (<50 cm), thus pr'
+   e.g. Taillefer2018: 'P' = 'Pupae' (Overwintering stage) | '.\n\nOverwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults.\n\nSpecializ: Specialization – O: obligate (specialist found exclusivel'
+   e.g. Taillefer2018: 'A' = 'Adults' (Overwintering stage) | ' stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults.\n\nSpecializ: Specialization – O: obligate (specialist found exclusively in wetla'
+   e.g. Taillefer2018: 'L' = 'Larvae' (Overwintering stage) | 'ultivoltine.\n\nOverwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults.\n\nSpecializ: Specialization – O: obligate (specialist found'
+   e.g. Taillefer2018: 'E' = 'Eggs' (Overwintering stage) | 'oltine/ multivoltine.\n\nOverwin stage: Overwintering stage – E: eggs, L: larvae, P: pupae, A: adults.\n\nSpecializ: Specialization – O: obligate (special'
+== 2 printed (table cell), never cut into an inventory passage
+   Vidal2023 343, Kratschmer2019 246, Tonelli2021 118, Viza2023 13, Hendriks2013 1
+   e.g. Hendriks2013: 'wide' = 'specialist' (Habitat
+specifity) | 'd>   *Chorthippus biguttulus*  One  wide  high  yes  specialist  soil    *Chorthippus brunneus*  One  wide  high '
+   e.g. Kratschmer2019: 'pl' = 'polylectic' (Lecty) | ' Variety of plants foraged for pollen  \n      pl= polylectic  \n      ol= oligolectic  \n        \n        \n        \n   \n   \n    '
+   e.g. Kratschmer2019: 'G' = 'Ground-nesting' (Nesting type) | '> Nesting habit of respective species  \n      G= Ground-nesting  \n      A= Above-ground nesting  \n      P= Parasitic  \n        \n       <'
+   e.g. Tonelli2021: '0' = 'No-nester' (Nesting Type) | '/td>   Ethological  Nest type 0 (non-nester)    X            Nest type 3 (Nest composed of a single brood mass loca'
+   e.g. Tonelli2021: '3' = 'Nest composed of a single brood mass loc' (Nesting Type) | '>           Nest type 3 (Nest composed of a single brood mass located underground in a simple nest)  X           </tr'
+   e.g. Tonelli2021: '7' = ' Nest composed of a single brood ball lo' (Nesting Type) | '>           Nest type 7 (Nest composed of a single brood ball located underground in a simple nest)  X           </tr'
+== 3 in a passage (u28), not offered to the column
+   Cecala2021 1
+   e.g. Cecala2021: 'solitary[2]' = 'eusocial' (social organization) | '0 . 0 2 1 )$ . In terms of individuals, proportionally more solitary and fewer eusocial bees were sweep netted in spring than in either summer or autu'
+== 3 in a passage (u29), not offered to the column
+   Cecala2021 1
+   e.g. Cecala2021: 'cavity[2]' = 'below ground' (nesting location) | 'species were categorised as above-ground nesters (including cavity-renting and -excavating species nesting in stems or wood), below-ground nesters (so'
+== 3 in a passage (u4, u14), not offered to the column
+   Vidal2023 38
+   e.g. Vidal2023: '1.0' = 'Low' (Degree of worker polymorphis) | ' nearby unburned area. We tested the following hypotheses: (1) since fire reduces canopy and vegetation cover, and thus reduces vegetation structural '
+== 3 in a passage (u6), not offered to the column
+   Viza2023 17
+   e.g. Viza2023: '0.0' = 'More than 1' (Voltinism) | 'rid cells), the BRT models (learning $\\mathsf { r a t e } = 0 . 0 0 1$ , bag fraction = 0.75) performed better than GLM, as previously suggested (Kono'
+== 3 in a passage (u6, u7), not offered to the column
+   Viza2023 11
+   e.g. Viza2023: '0.0' = '1 or more' (Voltinism) | 'opteryx exul  \n      Ca-Cex  \n      0.0  \n      1.0  \n      0.0  \n      0.0  \n      0.0  \n      1.0  \n     <p'
+== 4 passage offered, the reader wrote no entry for this code
+   Uemori2022 50, Uemori2021 39, Tonelli2021 23, Viza2023 14
+   e.g. Tonelli2021: '8' = 'Paracoprid 4: small body size species bu' (Nesting Patterns) | 'td>         Nesting patterns 8 (Paracoprid with small body size burying dung slowly and at shallow depth without well-developed brood mass)  X    </t'
+   e.g. Tonelli2021: '5' = 'Paracoprid 1: large body size species bu' (Nesting Patterns) | ' molding (i.e., Bolbites, Chalcocopris, Trypocopris, etc.);\n5. Paracoprid 1: large body size species burying dung rapidly and at great depth (≥ 50 cm)'
+   e.g. Tonelli2021: '7' = 'Paracoprid 3: small body size species bu' (Nesting Patterns) | 'g slowly and at great depth (≥ 50 cm) (i.e., Onitis, etc.);\n7. Paracoprid 3: small body size species burying dung slowly and at shallow depth (≤ 30 cm'
+   e.g. Uemori2021: '3.0' = 'hyper predator' (Trophic level) | 'm>Crossocerus styrius  (Kohl, 1892)  \n      3.0  \n      2.0  \n      6.25  \n      161.0  \n      Predator  \n      3.0  \n  '
+   e.g. Uemori2022: '4' = 'north of Hokkaido, east Honshu' (Distribution index) | 'rea: (1) North of Hokkaido, (2) Hokkaido, (3) East Honshu, (4) West Honshu and Shikoku, (5) Kyushu (including Osumi islands), (6) Amami islands and Ok'
+   e.g. Uemori2022: '3' = 'north of Hokkaido, Hokkaido' (Distribution index) | ' from the north area: (1) North of Hokkaido, (2) Hokkaido, (3) East Honshu, (4) West Honshu and Shikoku, (5) Kyushu (including Osumi islands), (6) Ama'
+== 4 passage offered, the reader wrote this code with another meaning
+   Guariento2020 49, Wallon2024 2
+   e.g. Guariento2020: '0.5' = '1 genus' (Number of host plant familie) | '0  0  0  0  0  0  0.5  1  0  0  0  0  1  0  0  0  0  0  0    Ab'
+   e.g. Wallon2024: 'Black' = 'Reddish Brown' (Color of beetle cuticle) | 'ion  Color of beetle cuticle  Nominal  Black (Color_Black); blackish (Color_Blackish); reddish-brown (Color_ReddishBrown)  Refers to the main nuance o'
+   e.g. Wallon2024: 'Blackish' = 'Reddish Brown' (Color of beetle cuticle) | 'beetle cuticle  Nominal  Black (Color_Black); blackish (Color_Blackish); reddish-brown (Color_ReddishBrown)  Refers to the main nuance observed on the'
+== 5 entry written and offered, not matched to the cell (code form / filter)
+   Uemori2022 45, Tonelli2021 20, Keller1998 1
+   e.g. Keller1998: 'Pa^k' = 'parasitize colonies of other ant species' (colony founding) | 'D : species that generally use a dependent colony founding; Pa: species that parasitize colonies of other ant species. Species that commonly have both'
+   e.g. Tonelli2021: '3' = 'great depth' (Nest Depth) | '/td>       Horizontal nest distance 3 (a great distance out from the food source)  X              Nesting patterns 2 (Tel'
+   e.g. Tonelli2021: '2' = 'little depth' (Nest Depth) | 'td>         Nesting patterns 2 (Telecoprid medium-little sized)  X              Nesting patterns 5 (Paracoprid wit'
+   e.g. Uemori2022: '1' = 'below ground' (Nesting position) | 'ground nesting (including parasitoids of soil insects; rank 1) and above-ground nesting (e.g. stems and wood; rank 2). The increase in belowground nes'

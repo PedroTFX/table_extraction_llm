@@ -1,0 +1,65 @@
+Decoder records behind the traced value misses (gemma end-to-end run, tables only, 2026-12-11).
+J = code left undecoded, J-yesno = 0/1 written Yes / No, K = decoded to another meaning, L = decoded, other words.
+
+== J: 4,487 rows
+    1,516 (34%) loss 0.0018  nimble kept the code over the entries offered (the right one among them)
+            Guariento2020 1463, Arnan2012 30, Uemori2022 22, Tonelli2021 1
+            e.g. Arnan2012: 'Colony population' GT 'tens of thousands' | cell '3' -> '3'
+            e.g. Arnan2012: 'Colony population' GT 'tens of thousands' | cell '3' -> '3'
+            e.g. Arnan2012: 'Colony population' GT 'thousands' | cell '2' -> '2'
+    1,418 (32%) loss 0.0106  the decoder has no record of this cell (not among the cells sent)
+            Viza2023 352, Vidal2023 248, Tonelli2021 235, Kratschmer2019 226, Cerini2023 117, Forrest2015 89
+            e.g. Cerini2023: 'flight season' GT '26/9-22/6' | cell '26/9' -> '26/9'
+            e.g. Cerini2023: 'flight season' GT '10/3-7/8' | cell '10/3' -> '10/3'
+            e.g. Cerini2023: 'flight season' GT '20/9-7/3' | cell '20/9' -> '20/9'
+      765 (17%) loss 0.0044  nimble kept the code over the entries offered (the right one not among them)
+            Guariento2020 233, Taillefer2018 152, Viza2023 132, Uemori2022 83, Tonelli2021 67, Vidal2023 64
+            e.g. Guariento2020: 'Oviposition and larval feeding loc' GT 'oviposition and larval feeding predomina' | cell '1' -> '1'
+            e.g. Guariento2020: 'Oviposition and larval feeding loc' GT 'oviposition and larval feeding predomina' | cell '1' -> '1'
+            e.g. Guariento2020: 'Oviposition and larval feeding loc' GT 'oviposition and larval feeding predomina' | cell '1' -> '1'
+      350 (8%) loss 0.0029  nimble QK answered 'a word, not a code' (an entry was offered, the right one)
+            Eckert2023 198, Taillefer2018 114, Arnan2012 15, Guariento2020 13, AmbspergTraun1991 10
+            e.g. AmbspergTraun1991: 'Feeding group' GT 'Wood' | cell 'W' -> 'W'
+            e.g. AmbspergTraun1991: 'Feeding group' GT 'Wood' | cell 'W' -> 'W'
+            e.g. AmbspergTraun1991: 'Feeding group' GT 'Wood' | cell 'W' -> 'W'
+      291 (6%) loss 0.0012  no legend passage reached the decoder (legend list / selector)
+            Scalercio2020 146, Noriega2023 122, Kratschmer2019 21, Hendriks2013 1, Torok2022 1
+            e.g. Hendriks2013: 'Habitat\nspecifity' GT 'specialist' | cell 'wide' -> 'wide'
+            e.g. Kratschmer2019: 'Lecty' GT 'polylectic' | cell 'pl' -> 'pl'
+            e.g. Kratschmer2019: 'Lecty' GT 'polylectic' | cell 'pl' -> 'pl'
+      147 (3%) loss 0.0006  nimble QK answered 'a word, not a code' (an entry was offered, not the right one)
+            Tonelli2021 84, Guariento2020 49, Viza2023 14
+            e.g. Guariento2020: 'Number of host plant families reco' GT '1 genus' | cell '0.5' -> '0.5'
+            e.g. Guariento2020: 'Number of host plant families reco' GT '1 genus' | cell '0.5' -> '0.5'
+            e.g. Guariento2020: 'Number of host plant families reco' GT '1 genus' | cell '0.5' -> '0.5'
+
+== J-yesno: 1,058 rows
+    1,058 (100%) loss 0.0020  the yes-no layer (v18, nimble) called it a has-property column and wrote Yes / No
+            Guariento2020 894, Viza2023 84, Eskilden2015 79, Hendriks2013 1
+            e.g. Eskilden2015: 'Migratory behaviour' GT 'non-migratory' | cell 'No' -> 'No'
+            e.g. Eskilden2015: 'Migratory behaviour' GT 'non-migratory' | cell 'No' -> 'No'
+            e.g. Eskilden2015: 'Migratory behaviour' GT 'non-migratory' | cell 'No' -> 'No'
+
+== K: 618 rows
+      595 (96%) loss 0.0038  the right meaning was not among the entries offered (another key / passage)
+            Guariento2020 242, Vidal2023 137, Viza2023 65, Uemori2022 64, Uemori2021 40, Tonelli2021 19
+            e.g. Graf2021: 'Social Behaviour' GT 'highly eussocial' | cell 'A_E' -> 'highly eusocial'
+            e.g. Graf2021: 'Social Behaviour' GT 'highly eussocial' | cell 'A_E' -> 'highly eusocial'
+            e.g. Graf2021: 'Social Behaviour' GT 'highly eussocial' | cell 'A_E' -> 'highly eusocial'
+       21 (3%) loss 0.0001  the right meaning was offered, nimble chose another
+            Teder2020 20, Derhe2016 1
+            e.g. Derhe2016: 'Habitat preference' GT 'mid-age restold restorationation rainfor' | cell 'MR; RF' -> 'rain forest'
+            e.g. Teder2020: 'Host type' GT 'lichens' | cell 'L' -> 'larva'
+            e.g. Teder2020: 'Host type' GT 'lichens' | cell 'L' -> 'larva'
+        2 (0%) loss 0.0000  no legend passage reached the decoder (legend list / selector)
+            Cecala2021 2
+            e.g. Cecala2021: 'nesting location' GT 'below ground' | cell 'cavity[2]' -> 'cavity'
+            e.g. Cecala2021: 'social organization' GT 'eusocial' | cell 'solitary[2]' -> 'solitary'
+
+== L: 1,633 rows
+    1,633 (100%) loss 0.0101  the entry offered words it differently from the GT
+            Guariento2020 798, Wallon2024 287, Taillefer2018 272, Keller1998 89, Teder2020 57, Uemori2021 43
+            e.g. AmbspergTraun1991: 'Nesting group' GT 'Found in mounds of other termites' | cell 'M(O)' -> 'mounds of other termites'
+            e.g. AmbspergTraun1991: 'Nesting group' GT 'Found in mounds of other termites' | cell 'M(O)' -> 'mounds of other termites'
+            e.g. AmbspergTraun1991: 'Nesting group' GT 'Found in mounds of other termites' | cell 'M(O)' -> 'mounds of other termites'
+

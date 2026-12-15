@@ -1,0 +1,56 @@
+cell_breaks_check (2026-12-11); no model. meaning.CELL_BREAKS (table tags as clause breaks in the text the definition finders read) against the text as given. Run root: /home/ptrindade/model_tests/e2e_pc3/root_gemma. 189s.
+
+  papers                                                82
+  tokens                                              4917
+  trait-column tokens                                 1493
+  old candidates                                       731
+  new candidates                                       729
+  old candidates with a tag word                        15
+  new candidates with a tag word                         1
+  tokens changed                                        15
+  tokens changed, trait column                           5
+  stored names that used a candidate that goes           1
+
+CHANGES (trait columns first; 'stored' = the name the run root wrote; '=> NAME CHANGES' when it used a candidate that goes)
+
+Wallon2024 t24 | 'ActDay' | token 'ActDay' | trait column | stored 'activity td td Multi-choice nominal td td Day'  => NAME CHANGES
+      - 'activity td td Multi-choice nominal td td Day'
+      + 'activities with Day'
+Teder2020 t3 | 'OW: adult' | token 'OW' | trait column | stored 'overwintering stage: adult'
+      - 'egg</td><td>~29</td><td>~35'
+      + 'adult'
+Teder2020 t3 | 'OW: egg' | token 'OW' | trait column | stored 'overwintering stage: egg'
+      - 'egg</td><td>~29</td><td>~35'
+      + 'adult'
+Teder2020 t3 | 'OW: larva' | token 'OW' | trait column | stored 'overwintering stage: larva'
+      - 'egg</td><td>~29</td><td>~35'
+      + 'adult'
+Teder2020 t3 | 'OW: pupa' | token 'OW' | trait column | stored 'overwintering stage: pupa'
+      - 'egg</td><td>~29</td><td>~35'
+      + 'adult'
+Guariento2020 t6 | 'Name in BOLD' | token 'BOLD' | not a trait column
+      + 'ABY7773'
+Kratschmer2019 t0 | 'AT' | token 'AT' | not a trait column
+      - 'Austria p td'
+Vidal2023 t0 | 'Log(A) F' | token 'A' | not a trait column
+      - 'Ants td td td td colspan Log'
+Vidal2023 t0 | 'Log(A) P' | token 'A' | not a trait column
+      - 'Ants td td td td colspan Log'
+Wallon2024 t2 | 'Treatment::OTC (Q1~Median ~Q3)' | token 'OTC' | not a trait column
+      - 'MID OTC</td></tr><tr><td>LOW OTC-HIGH OTC</td><td>0'
+      + 'MID OTC'
+Wang2021 t2 | 'Low VP' | token 'VP' | not a trait column
+      - 'Canopy cover</td><td>0'
+      + 'Canopy cover'
+Wang2021 t2 | 'Medium-low VP' | token 'VP' | not a trait column
+      - 'Canopy cover</td><td>0'
+      + 'Canopy cover'
+Wang2021 t2 | 'Medium VP' | token 'VP' | not a trait column
+      - 'Canopy cover</td><td>0'
+      + 'Canopy cover'
+Wang2021 t2 | 'Medium-high VP' | token 'VP' | not a trait column
+      - 'Canopy cover</td><td>0'
+      + 'Canopy cover'
+Wang2021 t2 | 'High VP' | token 'VP' | not a trait column
+      - 'Canopy cover</td><td>0'
+      + 'Canopy cover'

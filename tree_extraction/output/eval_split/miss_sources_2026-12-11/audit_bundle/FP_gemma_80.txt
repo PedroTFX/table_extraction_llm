@@ -1,0 +1,150 @@
+Spurious rows in scope (FP) of the gemma end-to-end run (2026-12-11), tables only, 80 tuning papers without Harmon2013, Normandin2017; repeatable scorer.
+FP loss to the mean: 0.0731 (accounting.py: 0.0731). renamed = the scorer renamed the run's trait onto the GT trait (the rename put the row in scope).
+
+cause                                                                                           rows    loss  renamed
+value: the spurious twin of a missed GT row -> J. decoding: codes left as codes                2,031  0.0165    1,100
+value: the spurious twin of a missed GT row -> L. same meaning, other form (wording, marks, lists)     872  0.0155      496
+gt_species: a taxon the GT never lists                                                           855  0.0119      492
+extra_val: the GT has this species + trait, all matched; the run wrote more values               175  0.0085       52
+copies: the GT has this value for this species + trait fewer times                             1,155  0.0068    1,087
+value: the spurious twin of a missed GT row -> C. table shape the GT folds (category columns, species x category matrices)     465  0.0029      465
+value: the spurious twin of a missed GT row -> K. decoding: wrong meaning                        218  0.0028       78
+value: the spurious twin of a missed GT row -> I. trait name differs, values right (naming / scorer pairing)     104  0.0022       80
+value: the spurious twin of a missed GT row -> N. other values                                   134  0.0021       17
+gt_species: a species the GT lists, not for this trait                                           178  0.0016       84
+not_taxon: a name the GT never lists that is no taxon (site, number, header, fragment)            72  0.0012       27
+value: the spurious twin of a missed GT row -> G. species step: rows without a species           112  0.0007       37
+value: the spurious twin of a missed GT row -> M. other numbers                                   36  0.0002       32
+
+BY FAMILY: value 0.0431, gt_species 0.0135, extra_val 0.0085, copies 0.0068, not_taxon 0.0012
+renamed by the scorer in all: 4,047 rows, loss 0.0436
+
+TOP PAPERS AND EXAMPLES (paper: run species | run's own trait name -> after the scorer's rename = value [raw cell] | GT values for this species + trait)
+== value: the spurious twin of a missed GT row -> J. decoding: codes left as codes
+   Viza2023 375, Tonelli2021 276, Kratschmer2019 257, Eckert2023 198, Uemori2022 171, Taillefer2018 145, Cerini2023 117, Vidal2023 105
+   e.g. AmbspergTraun1991: 'Mastotermes darwiniensis Frogg' | 'Feeding group†' -> 'Feeding group' = 'W' [W] | GT ['Wood']
+   e.g. AmbspergTraun1991: 'Mastotermes darwiniensis Frogg' | 'Nesting group‡' -> 'Nesting group' = 'W' [W] | GT ['Wood']
+   e.g. Arnan2012: 'Linepithema humile' | 'Polymorphism' -> 'Polymorphism' = '1' [1] | GT ['monomorphism']
+   e.g. Arnan2012: 'Linepithema humile' | 'Colony population' -> 'Colony population' = '3' [3] | GT ['tens of thousands']
+   e.g. Cerini2023: 'Aeshna clepsydra' | 'Flight season end' -> 'flight season' = '26/9' [26/9] | GT ['26/9-22/6']
+   e.g. Cerini2023: 'Aeshna constricta' | 'Flight season end' -> 'flight season' = '10/3' [10/3] | GT ['10/3-7/8']
+   e.g. Eckert2023: 'Aenictus sp. 1' | 'Habitat position' -> 'Habitat position' = 'Soil' [Soil] | GT ['Soil-dweller']
+   e.g. Eckert2023: 'Aenictus sp. 2' | 'Habitat position' -> 'Habitat position' = 'Soil' [Soil] | GT ['Soil-dweller']
+   e.g. Eskilden2015: 'Erynnis tages' | 'Migratory behaviour' -> 'Migratory behaviour' = 'No' [No] | GT ['non-migratory']
+   e.g. Eskilden2015: 'Pyrgus malvae' | 'Migratory behaviour' -> 'Migratory behaviour' = 'No' [No] | GT ['non-migratory']
+== value: the spurious twin of a missed GT row -> L. same meaning, other form (wording, marks, lists)
+   Gossner2013 141, Wijas2021 133, Keller1998 104, Teder2020 96, Guariento2020 59, Eckert2023 58, Derhe2016 56, Uemori2021 43
+   e.g. AmbspergTraun1991: 'Amitermes perelegans (Hill)' | 'Nesting group‡' -> 'Nesting group' = 'mounds of other termites' [M(O)] | GT ['Found in mounds of other']
+   e.g. AmbspergTraun1991: 'Ephelotermes taylori (Hill)' | 'Nesting group‡' -> 'Nesting group' = 'mounds of other termites' [H, M(O)] | GT ['Hypogeal', 'Found in mounds of other']
+   e.g. Arnan2012: 'Pheidole pallidula' | 'Mean Worker length' -> 'Body Length' = '1.9*/4.1**' [1.9*/4.1**] | GT ['4.1', '1.9']
+   e.g. Arnan2012: 'Linepithema humile' | 'Defense of resources' -> 'Defense of resources' = 'defence of food or territory (foragi' [2] | GT ['food and/or territory']
+   e.g. Cajaiba2023: 'Cyphomyrmex laevigatus' | 'Trophic type' -> 'Trophic type' = 'Non Leaf-cutting Attini' [Non Leaf-cutting Att] | GT ['Non-leaf-cutting Attini']
+   e.g. Cajaiba2023: 'Cyphomyrmex major' | 'Trophic type' -> 'Trophic type' = 'Non Leaf-cutting Attini' [Non Leaf-cutting Att] | GT ['Non-leaf-cutting Attini']
+   e.g. Cerini2023: 'Aeshna canadensis' | 'Flight season end' -> 'flight season' = '20/10' [20/10] | GT ['20/10-6/5']
+   e.g. Cerini2023: 'Aeshna umbrosa' | 'Flight season end' -> 'flight season' = '27/10' [27/10] | GT ['27/10-7/11']
+   e.g. Derhe2016: 'Amphistomus complanatus' | 'Habitat preference' -> 'Habitat preference' = 'young restoration' [YR; MR; OR; RF] | GT ['young restold restoratio']
+   e.g. Derhe2016: 'Amphistomus complanatus' | 'Habitat preference' -> 'Habitat preference' = 'mid -age restoration' [YR; MR; OR; RF] | GT ['young restold restoratio']
+== gt_species: a taxon the GT never lists
+   Schirmel2012 495, McCravy2019 88, CamargoVanegas2024 86, Oliveira2022 80, Cerini2023 38, Cappellari2022 30, Ibarra2021 24, Fontanilla2019 5
+   e.g. CamargoVanegas2024: 'Apterostigma pariiense' | 'head length Mean' -> 'Head length' = '1.174' [1.174]
+   e.g. CamargoVanegas2024: 'Apterostigma pariiense' | 'head width Mean' -> 'Head width' = '0.87' [0.87]
+   e.g. Cappellari2022: 'Andrenidae' | 'Proboscis' -> 'Proboscis length' = '1.73 (0.67)' [1.73 (0.67)]
+   e.g. Cappellari2022: 'Andrenidae' | 'body size category' -> 'Body size' = '9.33 (2.17)' [9.33 (2.17)]
+   e.g. Cerini2023: 'Cordulegaster.maculata' | 'Flight season end' -> 'flight season' = '31/7' [31/7]
+   e.g. Cerini2023: 'Cordulegaster.maculata' | 'body colors' -> 'body colors' = 'black' [black]
+   e.g. Fontanilla2019: 'Parapatrechina sauteri' | 'Weber s length' -> "Weber's Length" = '0.48' [0.48]
+   e.g. Fontanilla2019: 'Parapatrechina sauteri' | 'Relative eye length' -> 'Relative Eye Length' = '0.22' [0.22]
+   e.g. Graf2021: 'Eucerini' | 'Nesting site' -> 'Nesting site' = 'ground' [G]
+== extra_val: the GT has this species + trait, all matched; the run wrote more values
+   Oliveira2022 119, Raine2018 29, Kovacs2010 20, Lizee2016 4, AmbspergTraun1991 2, CamargoVanegas2024 1
+   e.g. AmbspergTraun1991: 'Ephelotermes taylori (Hill)' | 'Microhabitat found§' -> 'Microhabitat found' = 'lying dead wood' [LDW, SDW, M] | GT ['Mound']
+   e.g. AmbspergTraun1991: 'Ephelotermes taylori (Hill)' | 'Microhabitat found§' -> 'Microhabitat found' = 'standing dead wood' [LDW, SDW, M] | GT ['Mound']
+   e.g. CamargoVanegas2024: 'Azteca sp. 1' | 'Weber length Mean' -> 'Weber length' = '0.527' [0.527] | GT ['0.89']
+   e.g. Kovacs2010: 'Vespula maculifrons' | 'Thorax width' -> 'Thorax width ' = '0.10' [0.10] | GT ['2.31 ± 0.24 ', '3.61 ± 0.18 ']
+   e.g. Kovacs2010: 'Vespula maculifrons' | 'Thorax width' -> 'Thorax width ' = '0.05' [0.05] | GT ['2.31 ± 0.24 ', '3.61 ± 0.18 ']
+   e.g. Lizee2016: 'Coenonympha dorus' | 'Larval diet' -> 'Larval diet' = '* oligophagous' [* oligophagous] | GT ['oligophagous']
+   e.g. Lizee2016: 'Pyronia bathseba' | 'Larval diet' -> 'Larval diet' = '* oligophagous' [* oligophagous] | GT ['oligophagous']
+   e.g. Oliveira2022: 'Dinoponera quadriceps' | 'Mandible length ratio' -> 'Mandible length ratio' = '0.00003' [0.00003] | GT ['0.541', '0.562', '0.562']
+   e.g. Oliveira2022: 'Dinoponera quadriceps' | 'Leg length ratio' -> 'Leg length ratio' = '0.00109' [0.00109] | GT ['1.739', '1.742', '1.758']
+== copies: the GT has this value for this species + trait fewer times
+   CamargoVanegas2024 841, Tsai2020 216, Araujo2021 70, Lizee2016 26, Wallon2024 2
+   e.g. Araujo2021: 'Andrena vilhenae' | 'Left wing length' -> 'Left wing length' = '7.32' [7.32] | GT ['7.32']
+   e.g. Araujo2021: 'Andrena vilhenae' | 'ITS' -> 'Body Size' = '3.03' [3.03] | GT ['3.03']
+   e.g. CamargoVanegas2024: 'Acromyrmex santschii' | 'head length Mean' -> 'Head length' = '1.237' [1.237] | GT ['1.237', '0.356']
+   e.g. CamargoVanegas2024: 'Acromyrmex santschii' | 'head width Mean' -> 'Head width' = '1.369' [1.369] | GT ['1.369', '0.471']
+== value: the spurious twin of a missed GT row -> C. table shape the GT folds (category columns, species x category matrices)
+   Viza2023 252, Wallon2024 187, Guareschi2015 26
+   e.g. Guareschi2015: 'Orectochilus' | 'F 3' -> 'Dispersal' = '0' [0] | GT ['Aquatic passive', 'Aquatic active']
+   e.g. Guareschi2015: 'Haliplus' | 'F 3' -> 'Dispersal' = '2' [2] | GT ['Aquatic active', 'Aerial active']
+   e.g. Viza2023: 'Calopteryx exul' | 'Flight Season FSA' -> 'Flight Season' = '0.0' [0.0] | GT ['Spring', 'Summer']
+   e.g. Viza2023: 'Calopteryx exul' | 'Dispersion behaviour DBD' -> 'Dispersion Behaviour' = '1.0' [1.0] | GT ['Dispersal']
+   e.g. Wallon2024: 'Agyneta fuscipalpa' | 'Type of food ingested' -> 'Type of Food' = 'absence' [0] | GT ['Animals']
+   e.g. Wallon2024: 'Cryptachaea blattea' | 'Type of food ingested' -> 'Type of Food' = 'absence' [0] | GT ['Animals']
+== value: the spurious twin of a missed GT row -> K. decoding: wrong meaning
+   Uemori2022 64, Uemori2021 40, Keller1998 24, Teder2020 20, Viza2023 20, Graf2021 16, Vidal2023 16, Tonelli2021 14
+   e.g. Cecala2021: 'Ceratina arizonensis' | 'Functional traits nesting location' -> 'nesting location' = 'cavity' [cavity[2]] | GT ['below ground']
+   e.g. Cecala2021: 'Ceratina arizonensis' | 'Functional traits social organizat' -> 'social organization' = 'solitary' [solitary[2]] | GT ['eusocial']
+   e.g. Derhe2016: 'Onthophagus gulmarri' | 'Habitat preference' -> 'Habitat preference' = 'mid -age restoration' [MR; RF] | GT ['mid-age restold restorat']
+   e.g. Derhe2016: 'Onthophagus gulmarri' | 'Habitat preference' -> 'Habitat preference' = 'rain forest' [MR; RF] | GT ['mid-age restold restorat']
+   e.g. Graf2021: 'Lestrimelitta sulina Marchi & ' | 'Behavior' -> 'Social Behaviour' = 'highly eusocial' [A_E] | GT ['highly eussocial']
+   e.g. Graf2021: 'Melipona (Eomelipona) bicolor ' | 'Behavior' -> 'Social Behaviour' = 'highly eusocial' [A_E] | GT ['highly eussocial']
+   e.g. Keller1998: 'Formica sanguinea' | 'Queen number' -> 'queen number' = 'species that are primarily monogynou' [M, P] | GT ['commonly have both monog']
+   e.g. Keller1998: 'Formica sanguinea' | 'Queen number' -> 'queen number' = 'species that are primarily polygynou' [M, P] | GT ['commonly have both monog']
+   e.g. Teder2020: 'Alcis Curtis, 1826 jubatus (Th' | 'Host type' -> 'Host type' = 'larva' [L] | GT ['lichens']
+   e.g. Teder2020: 'Cleorodes Warren, 1894 lichena' | 'Host type' -> 'Host type' = 'larva' [L] | GT ['lichens']
+== value: the spurious twin of a missed GT row -> I. trait name differs, values right (naming / scorer pairing)
+   Oliveira2022 80, Lizee2016 24
+   e.g. Lizee2016: 'Celastrina argiolus' | 'Voltinism' -> 'Voltinism' = 'uni- or bivoltine' [uni- or bivoltine] | GT ['univoltine', 'bivoltine']
+   e.g. Lizee2016: 'Vanessa atalanta' | 'Voltinism' -> 'Voltinism' = 'uni- or bivoltine' [uni- or bivoltine] | GT ['univoltine', 'bivoltine']
+   e.g. Oliveira2022: 'Dinoponera quadriceps' | 'ratio of inter-ocular width to mes' -> 'Mesosoma length' = '0.433' [0.433] | GT ['8.933', '8.833', '8.667']
+   e.g. Oliveira2022: 'Dinoponera quadriceps' | 'ratio of inter-ocular width to mes' -> 'Mesosoma length' = '0.00014' [0.00014] | GT ['8.933', '8.833', '8.667']
+== value: the spurious twin of a missed GT row -> N. other values
+   Eckert2023 99, Kovacs2008 12, Torok2022 9, Cerini2023 4, Keller1998 4, Kratschmer2019 2, Schirmel2012 2, Figueroa2021 1
+   e.g. Cerini2023: 'Lestes dryas' | 'body colortypes' -> 'body colortypes' = 'pruinescence' [pruinescence] | GT ['pigment']
+   e.g. Cerini2023: 'Lestes dryas' | 'aquatic habitats' -> 'aquatic habitats' = 'ephemeral' [ephemeral] | GT ['lake']
+   e.g. Eckert2023: 'Tapinoma sp. 1' | 'Forage strategy' -> 'Forage strategy' = 'GenForager' [GenForager] | GT ['Generalist forager']
+   e.g. Eckert2023: 'Tapinoma sp. 2' | 'Forage strategy' -> 'Forage strategy' = 'GenForager' [GenForager] | GT ['Generalist forager']
+   e.g. Figueroa2021: 'Xylocopa virginica' | 'Nesting location' -> 'Nesting location' = 'Above-ground' [Above-ground] | GT ['Below-ground']
+   e.g. Keller1998: 'Formica sanguinea' | 'Colony founding' -> 'colony founding' = 'I, D, Pa^g' [I, D, Pa^g] | GT ['found new colonies indep']
+   e.g. Keller1998: 'Myrmecia lobicornis' | 'Colony founding' -> 'colony founding' = 'I, D^b' [I, D^b] | GT ['found new colonies indep']
+   e.g. Kovacs2008: 'Vespula maculifrons' | 'Thorax length (TL)*' -> 'Thorax length ' = '3.40^2 ± 0.09' [3.40^2 ± 0.09] | GT ['5.32 ± 0.08 ', '4.91 ± 0.13 ', '5.16 ± 0.10 ']
+   e.g. Kovacs2008: 'Vespula maculifrons' | 'Thorax length (TL)*' -> 'Thorax length ' = '3.76^1 ± 0.07' [3.76^1 ± 0.07] | GT ['5.32 ± 0.08 ', '4.91 ± 0.13 ', '5.16 ± 0.10 ']
+== gt_species: a species the GT lists, not for this trait
+   Raine2018 58, Forrest2015 31, Gathof2022 23, Taillefer2018 18, Barber2017 12, Nelson2020 9, Cajaiba2022 7, Cajaiba2023 7
+   e.g. Barber2017: 'Acupalpus partiarius' | 'Breeding season' -> 'Breeding season' = 'unknown' [unknown]
+   e.g. Barber2017: 'Amara aenea.convexa' | 'Activity time' -> 'Activity time' = 'unknown' [unknown]
+   e.g. Cajaiba2022: 'Paraponera clavata' | 'Trophic type' -> 'Trophic type' = 'Unclassified' [Unclassified]
+   e.g. Cajaiba2022: 'Paraponera sp' | 'Trophic type' -> 'Trophic type' = 'Unclassified' [Unclassified]
+   e.g. Cajaiba2023: 'Paraponera clavata' | 'Trophic type' -> 'Trophic type' = 'Unclassified' [Unclassified]
+   e.g. Cajaiba2023: 'Paraponera sp' | 'Trophic type' -> 'Trophic type' = 'Unclassified' [Unclassified]
+   e.g. Cerini2023: 'Boyeria vinosa' | 'body colors' -> 'body colors' = 'brown' [brown]
+   e.g. Cerini2023: 'Boyeria vinosa' | 'body colortypes' -> 'body colortypes' = 'pigment' [pigment]
+   e.g. Derhe2016: 'Temnoplectron aeneopiceum' | 'Diet preference' -> 'Diet preference' = 'Unknown' [Unknown]
+== not_taxon: a name the GT never lists that is no taxon (site, number, header, fragment)
+   McCravy2019 20, Graf2021 18, Eckert2023 11, Russo2017 10, Wallon2024 7, Araujo2021 6
+   e.g. Araujo2021: 'P. guadulpensis' | 'Left wing length' -> 'Left wing length' = '8.11' [8.11]
+   e.g. Araujo2021: 'P. guadulpensis' | 'ITS' -> 'Body Size' = '2.53' [2.53]
+   e.g. Eckert2023: 'Genus' | 'Forage strategy' -> 'Forage strategy' = 'Forage strategy' [Forage strategy]
+   e.g. Eckert2023: 'Genus' | 'Habitat position' -> 'Habitat position' = 'Habitat position' [Habitat position]
+   e.g. Graf2021: 'Bee species' | 'Behavior' -> 'Social Behaviour' = 'Behavior' [Behavior]
+   e.g. Graf2021: 'Bee species' | 'Nesting site' -> 'Nesting site' = 'Nesting site' [Nesting site]
+   e.g. McCravy2019: 'subviridatum (Cockerell)' | 'Body length' -> 'Body length' = '5.28' [5.28]
+   e.g. McCravy2019: 'subviridatum (Cockerell)' | 'Sociality' -> 'Sociality' = 'Social' [Social]
+   e.g. Russo2017: 'Species' | 'Length' -> 'Body size' = 'Length (mm)' [Length (mm)]
+   e.g. Russo2017: 'Species' | 'ITD' -> 'Intertegular Distance' = 'ITD' [ITD]
+== value: the spurious twin of a missed GT row -> G. species step: rows without a species
+   Taillefer2018 75, Vidal2023 37
+   e.g. Taillefer2018: 'Rainieria antennaepes (Say)' | 'Feeding' -> 'Feeding' = 'saprophage' [SA] | GT ['Generalist']
+   e.g. Taillefer2018: 'Euaresta bella (Loew)' | 'Feeding' -> 'Feeding' = 'phytophages' [PH] | GT ['Specialist']
+   e.g. Vidal2023: 'Amegilla quadrifasciata' | 'body size' -> 'Body size' = '2.0' [2.0] | GT ['Medium']
+   e.g. Vidal2023: 'Andrena hispania' | 'body size' -> 'Body size' = '2.0' [2.0] | GT ['Medium']
+== value: the spurious twin of a missed GT row -> M. other numbers
+   Viza2023 25, Tonelli2021 5, Eskilden2015 2, Pessoa2017 2, CamargoVanegas2024 1, GibbParr2013 1
+   e.g. CamargoVanegas2024: 'Apterostygma pariense' | 'Weber length Mean' -> 'Weber length' = '1.957' [1.957] | GT ['1.913']
+   e.g. Eskilden2015: 'Heteropterus morpheus' | 'Bodysize' -> 'Forewing Length' = '15.25' [15.25] | GT ['15.3']
+   e.g. Eskilden2015: 'Polyommatus amandus' | 'Bodysize' -> 'Forewing Length' = '15.833333333333334' [15.833333333333334] | GT ['15.8']
+   e.g. GibbParr2013: 'Monomorium sp. A' | 'Morphological trait eye position' -> 'Eye position ' = '0.111<' [0.111<] | GT ['0.11', '0.09']
+   e.g. Pessoa2017: 'Canthidium aff. viride' | 'Generalism' -> 'Generalism' = '120.9961299' [120.9961299] | GT ['121.00']
+   e.g. Pessoa2017: 'Malagoniella astyanax' | 'Generalism' -> 'Generalism' = '11676.00309' [11676.00309] | GT ['11676.00']
+   e.g. Tonelli2021: 'Chilothorax lineolatus' | 'Head area/Area total' -> 'Head Area/Total Area ' = '0.1004972598728259' [0.1004972598728259] | GT ['0.1']
+   e.g. Tonelli2021: 'Coprimorphus scrutator' | 'Sphericity' -> 'Sphericity' = '0.6003641331948072' [0.6003641331948072] | GT ['0.6']

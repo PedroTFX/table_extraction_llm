@@ -1,0 +1,37 @@
+Joint exclusive accounting, gemma end-to-end run (2026-12-11), tables only, 80 papers without Harmon2013, Normandin2017: misses and spurious rows together.
+1 - mean F1 = 0.3377; sum below = 0.3377.
+
+stage                                                               misses  spurious   total  share
+A. value or species only in the text                                0.0101    0.0000  0.0101   3.0%
+A0. prose papers (prose step, not traced here)                      0.0375    0.0000  0.0375  11.1%
+B. GT value or name not printed as the GT has it                    0.0189    0.0000  0.0189   5.6%
+C. table shape the GT folds (category columns, matrices)            0.0250    0.0029  0.0280   8.3%
+D. table layout (MinerU / head reader)                              0.0155    0.0000  0.0155   4.6%
+E. decisions: kind / relevance / later layers                       0.0068    0.0000  0.0068   2.0%
+F. decisions: column tags                                           0.0333    0.0000  0.0333   9.9%
+G. species step: rows without a species                             0.0153    0.0007  0.0160   4.7%
+H. species names differ                                             0.0003    0.0000  0.0003   0.1%
+I. trait name differs, values right (naming / scorer pairing)       0.0401    0.0022  0.0423  12.5%
+J. decoding: codes left as codes                                    0.0235    0.0165  0.0401  11.9%
+K. decoding: wrong meaning                                          0.0039    0.0028  0.0067   2.0%
+L. same meaning, other form (wording, marks, lists)                 0.0247    0.0155  0.0401  11.9%
+M. other numbers                                                    0.0032    0.0002  0.0034   1.0%
+N. other values                                                     0.0065    0.0021  0.0086   2.5%
+FP-only: species the GT does not have for the trait (GT coverage, higher-taxon rows, name variants)            0.0135  0.0135   4.0%
+FP-only: more values than the GT for a species + trait (SD / ratio rows, list parts, marks)            0.0085  0.0085   2.5%
+FP-only: more copies of a value than the GT                                   0.0068  0.0068   2.0%
+FP-only: rows read as species that are no taxon                               0.0012  0.0012   0.4%
+total                                                               0.2646    0.0731  0.3377
+
+THE REVIEWER'S KINDS, misses and their spurious twins together
+
+  0 scope: prose papers (prose step, not traced here)     0.0375  11.1%
+  0 scope: value or species only in the text              0.0101  3.0%
+  1 read / extract                                        0.0319  9.4%
+  2 role / relevance decision                             0.0401  11.9%
+  3 decoding / value transformation                       0.0588  17.4%
+  4 source vs GT representation                           0.0870  25.8%
+  5 trait identity / remapping (naming and scorer)        0.0423  12.5%
+  6 spurious rows with no missed GT row behind them       0.0300  8.9%
+
+Spurious rows put in scope by the scorer's trait renames: loss 0.0436 (the rename turns a run row outside the GT's traits into an in-scope spurious row; many renames are right, the value then is not).

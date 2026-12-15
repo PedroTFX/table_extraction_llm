@@ -1,0 +1,51 @@
+Column-role bench, frozen tree wording, model swapped. Key: column_role_bench.derive_labels; tuning papers.
+'used' = columns the GT draws on (the reliable key); 'none' = columns it does not use (many are real traits
+the GT lacks, so a weak key). A trait / value tag counts right for either.
+
+== nimble
+  dev     used    535 columns  right   514   96.1%
+  dev     none    445 columns  right   125   28.1%
+  held_a  used    204 columns  right   196   96.1%
+  held_a  none    375 columns  right   137   36.5%
+  all     used    739 columns  right   710   96.1%
+  all     none    820 columns  right   262   32.0%
+
+== d3mini
+  dev     used    535 columns  right   508   95.0%
+  dev     none    445 columns  right   147   33.0%
+  held_a  used    204 columns  right   196   96.1%
+  held_a  none    375 columns  right   209   55.7%
+  all     used    739 columns  right   704   95.3%
+  all     none    820 columns  right   356   43.4%
+
+agreement nimble vs d3mini: 1302/1559 columns (83.5%)
+  used : only nimble right 16, only d3mini right 10
+  none : only nimble right 27, only d3mini right 121
+
+Used columns where they differ (tag nimble / d3mini, GT):
+  CamargoVanegas2024#20        'N': sampleSizeValue / none  (GT sampleSizeValue)
+  Cao2024#7                    'Locomotion': verbatimIdentification / measurementType  (GT measurementType)
+  Cao2024#7                    'Species': measurementType / verbatimIdentification  (GT verbatimIdentification)
+  Dejean2019#1                 'Occurrences': sampleSizeValue / none  (GT sampleSizeValue)
+  Gossner2013#6                'Canopy cover': measurementType / none  (GT measurementType)
+  Ji2024#5                     'Elevation': none / measurementType  (GT measurementType)
+  Khayati2024#6                'Insects': measurementType / none  (GT measurementType)
+  Lizee2016#7                  'Functional group #2': measurementType / none  (GT measurementType)
+  Lizee2016#7                  'Voltinism #2': measurementRemarks / measurementType  (GT measurementType)
+  Mirzaee2023#0                'Country': verbatimLocality / measurementType  (GT measurementType)
+  Mirzaee2023#1                'n hatched nymphs': none / measurementType  (GT measurementType)
+  Normandin2017#12             'ITD': measurementType / none  (GT measurementType)
+  Normandin2017#12             'Social': verbatimIdentification / measurementType  (GT measurementType)
+  Odanaka2019#7                'High management intensity': measurementType / none  (GT measurementType)
+  Odanaka2019#7                'Low management intensity': measurementType / none  (GT measurementType)
+  Odanaka2019#7                'Moderate management intensity': measurementType / none  (GT measurementType)
+  Orr2024#0                    'Trait': none / measurementType  (GT measurementType)
+  Russo2017#3                  'ITD': measurementType / none  (GT measurementType)
+  Russo2017#3                  'ITD #2': measurementType / none  (GT measurementType)
+  Tonelli2021#7                'Trophic diversity': measurementType / none  (GT measurementType)
+  Torok2022#8                  '(no name, column 1)': verbatimIdentification / measurementType  (GT measurementType)
+  Torok2022#8                  '(no name, column 3)': measurementType / verbatimIdentification  (GT measurementType)
+  Torok2022#8                  '(no name, column 5)': measurementType / none  (GT measurementType)
+  Tsai2020#5                   'photoperiod': none / measurementType  (GT measurementType)
+  Uemori2022#3                 'Distribution index': measurementType / none  (GT measurementType)
+  Vidal2023#11                 'dom': measurementType / caste  (GT measurementType)

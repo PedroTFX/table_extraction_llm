@@ -1,0 +1,186 @@
+END-TO-END: property_check (wording run3) on the 82 tuning papers, from scratch, 2026-12-11 (remote, scratch; nothing in src)
+Runs: ~/model_tests/e2e_pc3 (run_e2e.sh; roots root_gemma, root_bonsai). two_step as production: v24 tables, then t2 prose.
+  gemma run  nimble + gemma4:e4b-it-qat   tables 4 h 03, prose 43 min
+  bonsai run nimble + bonsai2.5:27b-q2    tables 5 h 18, prose 1 h 28
+Scored with the repeatable scorer (no model), today's GT; frozen v24 (output_frozen_109) scored the same way alongside.
+
+READ WITH
+- Frozen v24 was made 2026-11-21, before the remote's Ollama reinstall (0.40.19, service file 2026-12-03). Same questions
+  now get different answers on ~4.7% of column tags and in gemma's legend inventory, so frozen -> new mixes the new
+  question with that drift. Only a from-scratch baseline under today's install isolates the question.
+- Both runs made byte-identical column tags (82 of 82 tag files): every gemma -> Bonsai difference is the text reader.
+  Papers that drop with gemma but not with Bonsai (Wallon, Vidal, Derhe, AmbspergTraun, Arnan) lost in text-reader stages,
+  not to the new question.
+- Bonsai's two big losses: Noriega2023 (-5,503 TP: trait names spelled out correctly, EL -> Elytra length (mm) etc., but
+  measurementStatistic 'mode' written on every row where the GT says 'individual', and Biomass renamed to its long legend
+  definition) and Tsai2020 (-314 TP: 'Bury or Not' 1/0 decoded to burial / non-burial; the GT keeps the printed 1/0).
+- Correction (later the same day, miss_sources_2026-12-11/audit_bundle case 7): Noriega's Bonsai loss is the trait
+  names, not the statistic (the statistic is not in the scorer's key). Bonsai writes the specimen columns out ("Dry
+  weight (grams) ...", "Head width (mm)"); the scorer's one-to-one name pass then gives them the GT's species-mean names
+  ("Biomass", "Head Width"), and the species-mean columns are left unpaired. Values and columns are the same as gemma's.
+- Frozen's two_step folder has no prose rows for the 3 prose papers: compare frozen only under TABLES ONLY.
+- Every missed GT row of the three runs, lined up row by row: E2E_MISSES_REVIEW_2026-12-11.html (review page) and
+  E2E_MISSES_2026-12-11.csv. Cao2024's 78 lost TP are t7 Functional feeding guild: t7's 'Species' column is tagged
+  measurementType (not verbatimIdentification) in both new runs, so t7 has no species.
+
+=== start Fri 11 Dec 01:25:58 WET 2026, 82 papers, code bdac82ac column_reader: prompt e and --context for the wrong
+=== gemma tables 01:25:58
+=== gemma prose 05:29:26
+=== gemma hook lines:      39 [e2e] property_check run3 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v18/column_tree.py;      1 [e2e] property_check run3 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/column_tree.py;
+=== gemma score 06:12:29
+=== gemma done 06:14:28
+=== bonsai tables 06:14:28
+=== bonsai prose 11:32:40
+=== bonsai hook lines:      39 [e2e] property_check run3 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v18/column_tree.py;      1 [e2e] property_check run3 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/column_tree.py;     39 [e2e] text reader bonsai2.5:27b-q2 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v18/decoder.py;      1 [e2e] text reader bonsai2.5:27b-q2 in /home/ptrindade/table_extraction_llm/tree_extraction/src/v24/decoder.py;
+=== bonsai score 13:00:57
+=== bonsai done 13:02:56
+=== frozen score 13:02:56
+===== TABLES + PROSE (two_step, as production)
+===== TABLES ONLY (full_run_v24)
+=== all done Fri 11 Dec 13:02:56 WET 2026
+===== TABLES + PROSE (two_step, as production)
+  NOTE: frozen v24's two_step folder holds table rows only (Xu2024, Xia2022, Ustjuzhanin2024 have no prose rows
+  there), so frozen vs the new runs is fair only under TABLES ONLY; gemma vs Bonsai is fair in both.
+frozen v24 (output_frozen_109)
+  tuning 82                           82 papers  mean F1 0.6730  micro 0.8859  TP 125,512  FN 26,083  FP  6,256  rows on traits the GT lacks 107,287
+  tuning 80                           80 papers  mean F1 0.6783  micro 0.8861  TP 124,321  FN 25,801  FP  6,172  rows on traits the GT lacks 106,808
+property_check run3, nimble + gemma e4b
+  tuning 82                           82 papers  mean F1 0.6736  micro 0.8833  TP 125,560  FN 26,035  FP  7,132  rows on traits the GT lacks  97,786
+  tuning 80                           80 papers  mean F1 0.6789  micro 0.8835  TP 124,369  FN 25,753  FP  7,048  rows on traits the GT lacks  97,386
+property_check run3, nimble + Bonsai 27B
+  tuning 82                           82 papers  mean F1 0.6743  micro 0.8626  TP 120,564  FN 31,031  FP  7,377  rows on traits the GT lacks 102,491
+  tuning 80                           80 papers  mean F1 0.6796  micro 0.8626  TP 119,373  FN 30,749  FP  7,293  rows on traits the GT lacks 102,091
+
+  frozen -> gemma: up 9, down 14, same 59
+    Xu2024                   0.000 -> 0.777  TP      0 -> 539    FP     0 -> 164   off-GT rows     11 -> 363
+    Ustjuzhanin2024          0.000 -> 0.386  TP      0 -> 90     FP     0 -> 133   off-GT rows      0 -> 128
+    Xia2022                  0.000 -> 0.165  TP      0 -> 67     FP     0 -> 344   off-GT rows      0 -> 228
+    McCravy2019              0.379 -> 0.534  TP     88 -> 124    FP   144 -> 108   off-GT rows      0 -> 0
+    Weber2023                0.730 -> 0.767  TP    180 -> 189    FP     9 -> 0     off-GT rows      0 -> 0
+    Uemori2022               0.420 -> 0.454  TP    182 -> 197    FP   252 -> 237   off-GT rows     62 -> 62
+    Gossner2013              0.933 -> 0.952  TP   2804 -> 2862   FP   199 -> 141   off-GT rows      0 -> 0
+    Figueroa2021             0.947 -> 0.951  TP    223 -> 224    FP     2 -> 1     off-GT rows     21 -> 21
+    Guariento2020            0.767 -> 0.767  TP   7023 -> 7031   FP   129 -> 121   off-GT rows  13413 -> 8943
+    Cao2024                  0.269 -> 0.000  TP     78 -> 0      FP    80 -> 0     off-GT rows     79 -> 0
+    AmbspergTraun1991        0.984 -> 0.742  TP     61 -> 46     FP     2 -> 17    off-GT rows      0 -> 0
+    Oliveira2022             0.485 -> 0.304  TP    240 -> 120    FP   359 -> 279   off-GT rows    200 -> 450
+    Kratschmer2019           0.589 -> 0.416  TP    374 -> 235    FP   263 -> 263   off-GT rows   2183 -> 1607
+    Wallon2024               0.370 -> 0.228  TP    331 -> 185    FP   229 -> 207   off-GT rows   2000 -> 2168
+    Derhe2016                0.856 -> 0.757  TP    164 -> 145    FP    40 -> 59    off-GT rows     33 -> 33
+    Tsai2020                 0.685 -> 0.599  TP    511 -> 511    FP     1 -> 216   off-GT rows    244 -> 388
+    Vidal2023                0.473 -> 0.388  TP    341 -> 280    FP    97 -> 158   off-GT rows    498 -> 438
+    Eckert2023               0.795 -> 0.717  TP   1013 -> 914    FP   267 -> 366   off-GT rows    526 -> 526
+    Leong2023                1.000 -> 0.932  TP    236 -> 206    FP     0 -> 0     off-GT rows     90 -> 90
+    Eskilden2015             0.919 -> 0.854  TP    472 -> 472    FP     2 -> 81    off-GT rows    237 -> 79
+    Arnan2012                0.813 -> 0.788  TP    293 -> 284    FP    67 -> 76    off-GT rows     30 -> 30
+
+  frozen -> bonsai: up 12, down 9, same 61
+    Xu2024                   0.000 -> 0.845  TP      0 -> 584    FP     0 -> 114   off-GT rows     11 -> 391
+    Ustjuzhanin2024          0.000 -> 0.389  TP      0 -> 93     FP     0 -> 142   off-GT rows      0 -> 117
+    Xia2022                  0.000 -> 0.165  TP      0 -> 67     FP     0 -> 344   off-GT rows      0 -> 227
+    McCravy2019              0.379 -> 0.534  TP     88 -> 124    FP   144 -> 108   off-GT rows      0 -> 0
+    Guariento2020            0.767 -> 0.797  TP   7023 -> 7478   FP   129 -> 121   off-GT rows  13413 -> 8496
+    Gossner2013              0.933 -> 0.953  TP   2804 -> 2863   FP   199 -> 140   off-GT rows      0 -> 0
+    Tonelli2021              0.582 -> 0.599  TP    575 -> 592    FP   295 -> 278   off-GT rows    178 -> 174
+    Teder2020                0.984 -> 0.994  TP   3595 -> 3634   FP    60 -> 21    off-GT rows     12 -> 0
+    Wallon2024               0.370 -> 0.378  TP    331 -> 338    FP   229 -> 222   off-GT rows   2000 -> 2000
+    Uemori2022               0.420 -> 0.427  TP    182 -> 185    FP   252 -> 249   off-GT rows     62 -> 62
+    Guareschi2015            0.141 -> 0.148  TP    134 -> 140    FP    24 -> 18    off-GT rows   1580 -> 1738
+    Figueroa2021             0.947 -> 0.951  TP    223 -> 224    FP     2 -> 1     off-GT rows     21 -> 21
+    Tsai2020                 0.685 -> 0.231  TP    511 -> 197    FP     1 -> 530   off-GT rows    244 -> 388
+    Cao2024                  0.269 -> 0.000  TP     78 -> 0      FP    80 -> 0     off-GT rows     79 -> 0
+    Oliveira2022             0.485 -> 0.304  TP    240 -> 120    FP   359 -> 279   off-GT rows    200 -> 450
+    Kratschmer2019           0.589 -> 0.421  TP    374 -> 238    FP   263 -> 260   off-GT rows   2183 -> 1607
+    AmbspergTraun1991        0.984 -> 0.823  TP     61 -> 51     FP     2 -> 12    off-GT rows      0 -> 0
+    Eckert2023               0.795 -> 0.698  TP   1013 -> 889    FP   267 -> 391   off-GT rows    526 -> 526
+    Noriega2023              0.994 -> 0.906  TP  34617 -> 29114  FP     0 -> 130   off-GT rows  32300 -> 37673
+    Leong2023                1.000 -> 0.932  TP    236 -> 206    FP     0 -> 0     off-GT rows     90 -> 90
+    Eskilden2015             0.919 -> 0.854  TP    472 -> 472    FP     2 -> 81    off-GT rows    237 -> 79
+
+  gemma -> bonsai: up 12, down 5, same 65
+    Wallon2024               0.228 -> 0.378  TP    185 -> 338    FP   207 -> 222   off-GT rows   2168 -> 2000
+    Derhe2016                0.757 -> 0.856  TP    145 -> 164    FP    59 -> 40    off-GT rows     33 -> 33
+    Vidal2023                0.388 -> 0.473  TP    280 -> 341    FP   158 -> 97    off-GT rows    438 -> 438
+    AmbspergTraun1991        0.742 -> 0.823  TP     46 -> 51     FP    17 -> 12    off-GT rows      0 -> 0
+    Xu2024                   0.777 -> 0.845  TP    539 -> 584    FP   164 -> 114   off-GT rows    363 -> 391
+    Guariento2020            0.767 -> 0.797  TP   7031 -> 7478   FP   121 -> 121   off-GT rows   8943 -> 8496
+    Teder2020                0.968 -> 0.994  TP   3538 -> 3634   FP   117 -> 21    off-GT rows      0 -> 0
+    Arnan2012                0.788 -> 0.813  TP    284 -> 293    FP    76 -> 67    off-GT rows     30 -> 30
+    Tonelli2021              0.582 -> 0.599  TP    575 -> 592    FP   295 -> 278   off-GT rows    174 -> 174
+    Guareschi2015            0.139 -> 0.148  TP    132 -> 140    FP    26 -> 18    off-GT rows   1738 -> 1738
+    Kratschmer2019           0.416 -> 0.421  TP    235 -> 238    FP   263 -> 260   off-GT rows   1607 -> 1607
+    Ustjuzhanin2024          0.386 -> 0.389  TP     90 -> 93     FP   133 -> 142   off-GT rows    128 -> 117
+    Tsai2020                 0.599 -> 0.231  TP    511 -> 197    FP   216 -> 530   off-GT rows    388 -> 388
+    Noriega2023              0.994 -> 0.906  TP  34617 -> 29114  FP     0 -> 130   off-GT rows  32300 -> 37673
+    Weber2023                0.767 -> 0.730  TP    189 -> 180    FP     0 -> 9     off-GT rows      0 -> 0
+    Uemori2022               0.454 -> 0.427  TP    197 -> 185    FP   237 -> 249   off-GT rows     62 -> 62
+    Eckert2023               0.717 -> 0.698  TP    914 -> 889    FP   366 -> 391   off-GT rows    526 -> 526
+
+===== TABLES ONLY (full_run_v24)
+frozen v24 (output_frozen_109)
+  tuning 82                           82 papers  mean F1 0.6730  micro 0.8859  TP 125,512  FN 26,083  FP  6,256  rows on traits the GT lacks 107,287
+  tuning 80                           80 papers  mean F1 0.6783  micro 0.8861  TP 124,321  FN 25,801  FP  6,172  rows on traits the GT lacks 106,808
+property_check run3, nimble + gemma e4b
+  tuning 82                           82 papers  mean F1 0.6574  micro 0.8826  TP 124,864  FN 26,731  FP  6,491  rows on traits the GT lacks  97,067
+  tuning 80                           80 papers  mean F1 0.6623  micro 0.8827  TP 123,673  FN 26,449  FP  6,407  rows on traits the GT lacks  96,667
+property_check run3, nimble + Bonsai 27B
+  tuning 82                           82 papers  mean F1 0.6572  micro 0.8614  TP 119,820  FN 31,775  FP  6,777  rows on traits the GT lacks 101,756
+  tuning 80                           80 papers  mean F1 0.6621  micro 0.8614  TP 118,629  FN 31,493  FP  6,693  rows on traits the GT lacks 101,356
+
+  frozen -> gemma: up 6, down 14, same 62
+    McCravy2019              0.379 -> 0.534  TP     88 -> 124    FP   144 -> 108   off-GT rows      0 -> 0
+    Weber2023                0.730 -> 0.767  TP    180 -> 189    FP     9 -> 0     off-GT rows      0 -> 0
+    Uemori2022               0.420 -> 0.454  TP    182 -> 197    FP   252 -> 237   off-GT rows     62 -> 62
+    Gossner2013              0.933 -> 0.952  TP   2804 -> 2862   FP   199 -> 141   off-GT rows      0 -> 0
+    Figueroa2021             0.947 -> 0.951  TP    223 -> 224    FP     2 -> 1     off-GT rows     21 -> 21
+    Guariento2020            0.767 -> 0.767  TP   7023 -> 7031   FP   129 -> 121   off-GT rows  13413 -> 8943
+    Cao2024                  0.269 -> 0.000  TP     78 -> 0      FP    80 -> 0     off-GT rows     79 -> 0
+    AmbspergTraun1991        0.984 -> 0.742  TP     61 -> 46     FP     2 -> 17    off-GT rows      0 -> 0
+    Oliveira2022             0.485 -> 0.304  TP    240 -> 120    FP   359 -> 279   off-GT rows    200 -> 450
+    Kratschmer2019           0.589 -> 0.416  TP    374 -> 235    FP   263 -> 263   off-GT rows   2183 -> 1607
+    Wallon2024               0.370 -> 0.228  TP    331 -> 185    FP   229 -> 207   off-GT rows   2000 -> 2168
+    Derhe2016                0.856 -> 0.757  TP    164 -> 145    FP    40 -> 59    off-GT rows     33 -> 33
+    Tsai2020                 0.685 -> 0.599  TP    511 -> 511    FP     1 -> 216   off-GT rows    244 -> 388
+    Vidal2023                0.473 -> 0.388  TP    341 -> 280    FP    97 -> 158   off-GT rows    498 -> 438
+    Eckert2023               0.795 -> 0.717  TP   1013 -> 914    FP   267 -> 366   off-GT rows    526 -> 526
+    Leong2023                1.000 -> 0.932  TP    236 -> 206    FP     0 -> 0     off-GT rows     90 -> 90
+    Eskilden2015             0.919 -> 0.854  TP    472 -> 472    FP     2 -> 81    off-GT rows    237 -> 79
+    Arnan2012                0.813 -> 0.788  TP    293 -> 284    FP    67 -> 76    off-GT rows     30 -> 30
+
+  frozen -> bonsai: up 9, down 9, same 64
+    McCravy2019              0.379 -> 0.534  TP     88 -> 124    FP   144 -> 108   off-GT rows      0 -> 0
+    Guariento2020            0.767 -> 0.797  TP   7023 -> 7478   FP   129 -> 121   off-GT rows  13413 -> 8496
+    Gossner2013              0.933 -> 0.953  TP   2804 -> 2863   FP   199 -> 140   off-GT rows      0 -> 0
+    Tonelli2021              0.582 -> 0.599  TP    575 -> 592    FP   295 -> 278   off-GT rows    178 -> 174
+    Teder2020                0.984 -> 0.994  TP   3595 -> 3634   FP    60 -> 21    off-GT rows     12 -> 0
+    Wallon2024               0.370 -> 0.378  TP    331 -> 338    FP   229 -> 222   off-GT rows   2000 -> 2000
+    Uemori2022               0.420 -> 0.427  TP    182 -> 185    FP   252 -> 249   off-GT rows     62 -> 62
+    Guareschi2015            0.141 -> 0.148  TP    134 -> 140    FP    24 -> 18    off-GT rows   1580 -> 1738
+    Figueroa2021             0.947 -> 0.951  TP    223 -> 224    FP     2 -> 1     off-GT rows     21 -> 21
+    Tsai2020                 0.685 -> 0.231  TP    511 -> 197    FP     1 -> 530   off-GT rows    244 -> 388
+    Cao2024                  0.269 -> 0.000  TP     78 -> 0      FP    80 -> 0     off-GT rows     79 -> 0
+    Oliveira2022             0.485 -> 0.304  TP    240 -> 120    FP   359 -> 279   off-GT rows    200 -> 450
+    Kratschmer2019           0.589 -> 0.421  TP    374 -> 238    FP   263 -> 260   off-GT rows   2183 -> 1607
+    AmbspergTraun1991        0.984 -> 0.823  TP     61 -> 51     FP     2 -> 12    off-GT rows      0 -> 0
+    Eckert2023               0.795 -> 0.698  TP   1013 -> 889    FP   267 -> 391   off-GT rows    526 -> 526
+    Noriega2023              0.994 -> 0.906  TP  34617 -> 29114  FP     0 -> 130   off-GT rows  32300 -> 37673
+    Leong2023                1.000 -> 0.932  TP    236 -> 206    FP     0 -> 0     off-GT rows     90 -> 90
+    Eskilden2015             0.919 -> 0.854  TP    472 -> 472    FP     2 -> 81    off-GT rows    237 -> 79
+
+  gemma -> bonsai: up 10, down 5, same 67
+    Wallon2024               0.228 -> 0.378  TP    185 -> 338    FP   207 -> 222   off-GT rows   2168 -> 2000
+    Derhe2016                0.757 -> 0.856  TP    145 -> 164    FP    59 -> 40    off-GT rows     33 -> 33
+    Vidal2023                0.388 -> 0.473  TP    280 -> 341    FP   158 -> 97    off-GT rows    438 -> 438
+    AmbspergTraun1991        0.742 -> 0.823  TP     46 -> 51     FP    17 -> 12    off-GT rows      0 -> 0
+    Guariento2020            0.767 -> 0.797  TP   7031 -> 7478   FP   121 -> 121   off-GT rows   8943 -> 8496
+    Teder2020                0.968 -> 0.994  TP   3538 -> 3634   FP   117 -> 21    off-GT rows      0 -> 0
+    Arnan2012                0.788 -> 0.813  TP    284 -> 293    FP    76 -> 67    off-GT rows     30 -> 30
+    Tonelli2021              0.582 -> 0.599  TP    575 -> 592    FP   295 -> 278   off-GT rows    174 -> 174
+    Guareschi2015            0.139 -> 0.148  TP    132 -> 140    FP    26 -> 18    off-GT rows   1738 -> 1738
+    Kratschmer2019           0.416 -> 0.421  TP    235 -> 238    FP   263 -> 260   off-GT rows   1607 -> 1607
+    Tsai2020                 0.599 -> 0.231  TP    511 -> 197    FP   216 -> 530   off-GT rows    388 -> 388
+    Noriega2023              0.994 -> 0.906  TP  34617 -> 29114  FP     0 -> 130   off-GT rows  32300 -> 37673
+    Weber2023                0.767 -> 0.730  TP    189 -> 180    FP     0 -> 9     off-GT rows      0 -> 0
+    Uemori2022               0.454 -> 0.427  TP    197 -> 185    FP   237 -> 249   off-GT rows     62 -> 62
+    Eckert2023               0.717 -> 0.698  TP    914 -> 889    FP   366 -> 391   off-GT rows    526 -> 526
+

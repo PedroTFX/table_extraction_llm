@@ -1,0 +1,37 @@
+Codebook-table audit, 2026-12-12 (verdicts on CODEBOOK_80_AUDIT.html; the page keeps them in the browser)
+User judged 22 candidates (Arnan t5 .. Keller t0); Claude judged the other 24 candidates and the 40 rejected
+tables of the seeded sample, by reading the cells. Each of Claude's verdicts carries "[claude]" in its note.
+
+CANDIDATES (46: nimble said yes in both orders, or the orders disagreed)
+  defines codes 17   partly 8   does not 21
+  precision: 17/46 = 37% strict, 25/46 = 54% with partly
+  of the 17, 3 are not about traits: MacDonald t0 and Mirzaee t2 (map colour legends), Mirzaee t3 (Bio 5 = ...)
+  false positives are data tables that USE codes (Arnan t5, Cappellari t3/t4, Cecala t2, Graf t8/t9, Oliveira
+  t14, Leong t4, Tonelli t7) and statistics tables (Laha t3/t4, Vidal t21/t23, Wijas t11, CamargoVanegas t19)
+
+REJECTED SAMPLE (40 of 672 tables nimble rejected in both orders, seed 20261212)
+  does not 34   partly 4   defines codes 2
+  the 2 missed: Chichorro2022 t4 and t6, column dictionaries in the same supplement
+    (IUCNName = name of the species ..., _FINAL = trait value, proxy = ...)
+  partly: Ji2024 t0 and Cajaiba2023 t10 (a header defines one abbreviation), Korosi2022 t5 (species abbreviation
+    column), Viza2023 t3 (taxon letter -> species list)
+  both misses come from one paper, so 2/40 cannot be scaled to the 672 rejected tables
+
+KNOWN TABLES (where the inventory lost table-held entries)
+  found: Kratschmer t8, Tonelli t5, Vidal t16 (592 of 666 lost rows)
+  missed: Vidal t17, same layout as t16 ("(0) Ground | (1) Wood ...") - 'no' at 0.70 in both orders
+
+VERDICTS (paper|table: verdict - note)
+  candidates, user: Cajaiba2022 t4 D, Cajaiba2023 t7 D, CamargoVanegas2024 t1 D, Cao2024 t2 D, Gathof2022 t0 D,
+    Eckert2023 t4 P, Eckert2023 t6 P, Gossner2013 t0 P, Gossner2013 t5 P, Ibarra2021 t2 P, Jones2015 t0 P,
+    Arnan2012 t5 N, CamargoVanegas2024 t29 N, Cappellari2022 t3 N, Cappellari2022 t4 N, Cecala2021 t2 N,
+    Espinosa2023 t7 N, Fontanilla2019 t4 N, GibbParr2013 t2 N, Graf2021 t8 N, Graf2021 t9 N, Keller1998 t0 N
+  candidates, claude: Kratschmer2019 t1 D (trait states with definitions, no short codes), t8 D, t9 D;
+    MacDonald2021 t0 D (map legend), Mirzaee2023 t2 D (map legend), t3 D (Bio variables), Noriega2023 t2 D (data
+    dictionary), Uemori2022 t1 D, Vidal2023 t16 D, Viza2023 t6 D, Wallon2024 t0 D, t1 D;
+    Raine2018 t0 P (defines ratios, no codes), Tonelli2021 t5 P (meanings inside trait names);
+    CamargoVanegas2024 t19 N, Laha2020 t3 N, t4 N, Leong2023 t4 N, Oliveira2022 t14 N, Tonelli2021 t0 N (uses
+    BM/MM, Quan, meaning not in cells), t7 N, Vidal2023 t21 N, t23 N, Wijas2021 t11 N
+  rejected, claude: Chichorro2022 t4 D, t6 D; Ji2024 t0 P, Korosi2022 t5 P, Viza2023 t3 P, Cajaiba2023 t10 P;
+    the other 34 N
+D = defines codes, P = partly (notes / one block), N = does not

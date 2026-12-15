@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where each step stands (2026-12-10)</title>
+<style>
+  :root {
+    --bg: #fafaf8; --card: #ffffff; --ink: #1d1d1b; --muted: #5f5e5a; --line: #e3e1db;
+    --accent: #2f5d8a; --good: #2e6b3a; --warn: #8a5a12; --na: #8b8a85; --tag: #eef2f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --card: #1f1f1d; --ink: #ecebe6; --muted: #a9a8a2; --line: #34332f;
+      --accent: #8fb6dc; --good: #7fbf8a; --warn: #d9a75a; --na: #8b8a85; --tag: #262a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 8px; font-size: 14px; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+          color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+          margin: 14px 0; }
+  .meta { display: grid; grid-template-columns: 130px 1fr; gap: 2px 12px; font-size: 14px; margin: 8px 0 10px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 6px 0 4px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .lab { color: var(--muted); font-size: 13px; }
+  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .model { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+  .model b { display: block; margin-bottom: 2px; }
+  .st { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+        background: var(--tag); margin-right: 6px; }
+  .st.done { color: var(--good); }
+  .st.todo { color: var(--warn); }
+  .st.na { color: var(--na); }
+  .src { color: var(--muted); font-size: 12.5px; margin-top: 8px; word-break: break-word; }
+  code { font-size: 12.5px; }
+  @media (max-width: 640px) { .models { grid-template-columns: 1fr; } .meta { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Where each step stands</h1>
+<p class="sub">Frozen v24 pipeline, as of 2026-12-10. Every number comes from a stored bench or score file, named under each section.</p>
+
+<div class="note">
+  <b>How to read this.</b> Each step is scored on its own bench: its own papers, its own key and its own date.
+  So steps can't be compared with each other, only each step's models with each other. The step benches use tuning papers
+  (dev + held_a); the test half is left out, as on the meeting page. The two boxes at the bottom of each step are the models
+  to test: <b>D3 Mini 4B</b> can only take nimble's place (it answers questions and writes no text), and
+  <b>Bonsai 2.5 27B (q2)</b> can only take gemma's (it writes text and can't answer the decision endpoint).
+  <b>H2O-Lightning 4B</b> (Apache 2.0, Q8_0 through Ollama) was also tried in nimble's place, on step 4 only. PPLX Decider Flash is set aside: its Ollama builds are Mac-only, and the community GGUF needs a local tag for long prompts.
+</div>
+
+<nav>
+  <a href="#e2e">Whole pipeline</a><a href="#models">Models</a><a href="#s1">1 PDF to text</a><a href="#s2">2 Head reader</a>
+  <a href="#s3">3 Trait names</a><a href="#s4">4 Column roles</a><a href="#s5">5 Table shape</a><a href="#s6">6 Species</a>
+  <a href="#s7">7 Legend list</a><a href="#s8">8 Decoding</a><a href="#s9">9 Tags and statistic</a><a href="#s10">10 Prose reader</a>
+  <a href="#next">Tests to run</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="e2e">Whole pipeline</h2>
+<p>Tables and prose together, repeatable scorer, GT of 2026-12-09. Jakub's papers are scored by his judge with vague names counted right.</p>
+<table>
+  <tr><th>Set</th><th class="n">Papers</th><th class="n">Mean F1</th><th class="n">Micro F1</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Papers at 0</th><th class="n">Papers ≥ 0.9</th></tr>
+  <tr><td>109 set</td><td class="n">109</td><td class="n">0.647</td><td class="n">0.873</td><td class="n">0.941</td><td class="n">0.814</td><td class="n">14</td><td class="n">43</td></tr>
+  <tr><td>grit set</td><td class="n">148</td><td class="n">0.606</td><td class="n">0.763</td><td class="n">0.800</td><td class="n">0.730</td><td class="n">21</td><td class="n">49</td></tr>
+  <tr><td>Jakub's spider papers</td><td class="n">99</td><td class="n">0.514</td><td class="n">0.608</td><td class="n">0.737</td><td class="n">0.518</td><td class="n">21</td><td class="n">16</td></tr>
+</table>
+<p class="src">Source: output/eval_split/MEETING_2026-12-09/whole_sets/summary.csv</p>
+
+<h3 style="margin-top:18px">Where the mean is lost</h3>
+<p>Tuning papers, tables only, frozen v24, GT of 2026-12-04 (80 papers, mean 0.678, micro 0.886). Gain to the mean if one cause were fixed in every paper; the causes overlap, so they don't add up.</p>
+<table>
+  <tr><th>Cause</th><th class="n">Gain to the mean</th></tr>
+  <tr><td>Trait missing</td><td class="n">+0.132</td></tr>
+  <tr><td>Values: other differences</td><td class="n">+0.083</td></tr>
+  <tr><td>Species not in our rows</td><td class="n">+0.061</td></tr>
+  <tr><td>Spurious rows</td><td class="n">+0.048</td></tr>
+  <tr><td>Values: codes not decoded</td><td class="n">+0.030</td></tr>
+</table>
+<p>The 10 papers at F1 0 hold 0.125 of the mean.</p>
+<p class="src">Source: output/eval_split/LOSS_frozen_v24_2026-12-04.txt</p>
+
+<!-- ============================================================ -->
+<h2 id="models">Models in the pipeline now</h2>
+<div class="tiles">
+  <div class="tile"><div class="lab">Decisions (yes/no, choices)</div><div class="big">nimble 9B</div>
+    <div class="lab"><code>nimble:9b-q4-gpu</code>, 4-bit, via <code>/v1/systemone</code></div></div>
+  <div class="tile"><div class="lab">Reading and writing text</div><div class="big">gemma4 e4b</div>
+    <div class="lab"><code>gemma4:e4b-it-qat</code>, via <code>/api/chat</code></div></div>
+  <div class="tile"><div class="lab">Candidate for nimble's role</div><div class="big">D3 Mini 4B</div>
+    <div class="lab"><code>turintech/d3-mini-artemis:q5_k_s</code>, Apache 2.0, 3.3 GB, same <code>/v1/systemone</code> endpoint</div></div>
+  <div class="tile"><div class="lab">Candidate for gemma's role</div><div class="big">Bonsai 27B</div>
+    <div class="lab"><code>bonsai2.5-27b</code> q2, already on the remote</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1">1 · PDF to text</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>MinerU turns each PDF (and supplement) into markdown with HTML tables.</dd>
+  <dt>Model</dt><dd>MinerU's own models; none of ours.</dd>
+  <dt>Bench</dt><dd>None. No score per step.</dd></dl>
+  <p>Known limit: some papers hold their GT where no table in the markdown carries it (supplements, data repositories, species descriptions in the text). The prose route reads the text for those.</p>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st na">does not apply</span></div>
+    <div class="model"><b>Bonsai 27B</b><span class="st na">does not apply</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2">2 · Head reader</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Reads each table's header: where the first record row is, and what each column is called (group labels joined in).</dd>
+  <dt>Model</dt><dd>nimble</dd>
+  <dt>Bench</dt><dd>71 tables from 30 papers that the GT draws on, 51 with a sure key (2026-10-07); plus the user's check by eye of 263 tables (2026-10-13).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Head reader</th><th class="n">Old gemma pipeline</th></tr>
+    <tr><td>First record row right</td><td class="n">49/51 (96%)</td><td class="n">43/51 (84%)</td></tr>
+    <tr><td>Column names match the GT trait</td><td class="n">134/181 (74%)</td><td class="n">139/181 (77%)</td></tr>
+    <tr><td>Tables right, checked by eye (263)</td><td class="n">84% → 90%</td><td class="n">–</td></tr>
+  </table>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> Same bench, model swapped.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st na">does not apply</span> Decision step.</div>
+  </div>
+  <p class="src">Source: output/header_tree_bench/summary.txt; the by-eye check is from the head-reader notes (rounds 2–3).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3">3 · Trait names</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Spells out each trait column's name (abbreviations, units and header parts).</dd>
+  <dt>Model</dt><dd>nimble</dd>
+  <dt>Bench</dt><dd>181 GT-trait columns in held-out tables (2026-10-10).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Now</th></tr>
+    <tr><td>Name matches the GT trait directly</td><td class="n">160/181 (88%)</td></tr>
+    <tr><td>Name matches with the synonym judge (2-way)</td><td class="n">169/181 (93%)</td></tr>
+  </table>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> Same bench, model swapped.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st na">does not apply</span> Decision step.</div>
+  </div>
+  <p class="src">Source: output/meaning_bench_v4/summary.txt</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s4">4 · Column roles</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>The column tree: is each column a trait, the species, a tag (sex, caste, statistic…) or something else.</dd>
+  <dt>Model</dt><dd>nimble</dd>
+  <dt>Bench</dt><dd>736 columns the GT draws on, tuning papers (frozen 2026-11-21).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Frozen (2026-11-21)</th><th class="n">nimble again (2026-12-10)</th><th class="n">D3 Mini (2026-12-10)</th><th class="n">H2O-Lightning (2026-12-10)</th></tr>
+    <tr><td>Columns the GT uses, role right</td><td class="n">96.7% (24 wrong)</td><td class="n">710/739 (96.1%)</td><td class="n">704/739 (95.3%)</td><td class="n">706/739 (95.5%)</td></tr>
+    <tr><td>Columns the GT doesn't use, called “none”</td><td class="n">–</td><td class="n">262/820 (32.0%)</td><td class="n">356/820 (43.4%)</td><td class="n">292/820 (35.6%)</td></tr>
+    <tr><td>Time for the whole bench</td><td class="n">–</td><td class="n">10.2 min</td><td class="n">9.9 min</td><td class="n">7.5 min</td></tr>
+  </table>
+  <p>The two models give the same tag on 83.5% of columns. On used columns, only nimble is right on 16 and only D3 Mini on 10; 11 of D3 Mini's 16 misses are real GT trait columns it called “none”. H2O-Lightning (Q8_0 through Ollama) agrees with nimble on 85.0%; on used columns only nimble is right on 14 and only H2O on 10. All three are within about one point, about the size of nimble's own drift between sessions, so this bench can't rank them. The GT changed slightly since the frozen run (736 → 739 columns).</p>
+  <p>Columns the GT doesn't use aren't a reliable key: many of them are real traits the GT lacks, so they're left out.</p>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st done">done</span> 95.3% of used columns (nimble re-read the same day: 96.1%); says “not a trait column” far more often on columns the GT doesn't use (43.4% vs 32.0%).</div>
+    <div class="model"><b>H2O-Lightning 4B</b><span class="st done">done</span> 95.5% of used columns, 35.6% “none” on unused ones; fastest of the three. Its confidence sits at 0.93–0.95 on every answer, so it isn't comparable with nimble's.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st na">does not apply</span> Decision step.</div>
+  </div>
+  <p class="src">Source: output/prompt_ab/TREE_AB_6.txt, DIAGNOSTICS_2026-11-21.md; output/eval_split/MODEL_TEST_ROLES_nimble_vs_d3mini_2026-12-10.txt</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5">5 · Table shape</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Long, wide or no rows per table, so the rows are built the right way.</dd>
+  <dt>Model</dt><dd>nimble</dd>
+  <dt>Bench</dt><dd>Keyed tables, two halves (2026-10-19).</dd></dl>
+  <table>
+    <tr><th>Half</th><th class="n">Shape right</th></tr>
+    <tr><td>First half (38 tables)</td><td class="n">36/38 (95%)</td></tr>
+    <tr><td>Second half (35 tables)</td><td class="n">31/35 (89%)</td></tr>
+  </table>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> Same key, model swapped.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st na">does not apply</span> Decision step.</div>
+  </div>
+  <p class="src">Source: output/eval_split/RESULTS_structure.md</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6">6 · Species</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>For tables with no species column: reads the species names around the table, then decides which one the table is about.</dd>
+  <dt>Models</dt><dd>gemma reads the names; nimble decides.</dd>
+  <dt>Bench</dt><dd>72 tuning papers, tables the species step had to settle (2026-11-18).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Now</th></tr>
+    <tr><td>Tables with one GT species: right name</td><td class="n">36/37 (97%)</td></tr>
+    <tr><td>Wrong names given</td><td class="n">0</td></tr>
+    <tr><td>Tables with several GT species: name given</td><td class="n">0/255 (left to the species column and account steps)</td></tr>
+  </table>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> nimble's part.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st todo">not run</span> gemma's part (reading the names).</div>
+  </div>
+  <p class="src">Source: output/species_ab/SCORE.txt</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7">7 · Legend list</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Lists every code key the paper prints (“1 = nocturnal”), so codes can be read later.</dd>
+  <dt>Model</dt><dd>gemma</dd>
+  <dt>Bench</dt><dd>Coded pairs whose legend is printed, 29 tuning papers, 5,824 rows (2026-11-18); plus an audit of 153 printed pairs in 25 papers (2026-11-24).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Now</th></tr>
+    <tr><td>Code's meaning captured, by rows</td><td class="n">5,601/5,824 (96.2%)</td></tr>
+    <tr><td>Pairs captured</td><td class="n">93/106</td></tr>
+    <tr><td>Entry named exactly as the GT value</td><td class="n">83.6% of rows</td></tr>
+    <tr><td>Audit: printed pairs captured</td><td class="n">97/153 pairs, 5,626/6,468 rows (87%)</td></tr>
+  </table>
+  <p>The audit's misses sit mostly in table bodies and long passages (Tonelli, Vidal, Chichorro).</p>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st na">does not apply</span> Writing step.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st todo">not run</span> Same key (<code>legend_ab</code>), model swapped.</div>
+  </div>
+  <p class="src">Source: output/legend_ab/SCORE.txt, output/inventory_audit/AUDIT_2026-11-24.txt</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8">8 · Decoding codes into meanings</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Turns coded cells into their meaning from the legend (success = the right meaning, never a code).</dd>
+  <dt>Models</dt><dd>In the pipeline: v24's decoder (nimble). On the bench: the column reader (a text model).</dd>
+  <dt>Bench</dt><dd>Column reader bench: 73 coded columns, 7,725 rows with a printed meaning, 34 undefined codes (2026-12-04 to 2026-12-08).</dd></dl>
+  <table>
+    <tr><th>Reader, prompt</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Left coded</th></tr>
+    <tr><td>gemma4 e4b, A (pipeline's text model)</td><td class="n">82.4%</td><td class="n">2.4%</td><td class="n">15.2%</td></tr>
+    <tr><td>gemma4 12b, A</td><td class="n">83.5%</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>granite4.2 8b, D</td><td class="n">75.1%</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td><b>Bonsai 27B, A</b></td><td class="n"><b>89.9%</b></td><td class="n">2.4%</td><td class="n">7.7%</td></tr>
+  </table>
+  <p>In the full pipeline (2026-12-08), Bonsai put on top of v24's decoder moved micro F1 0.886 → 0.897 and left the mean flat (0.678). v24's decoder already gets most coded cells right.</p>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> v24 decoder's nimble questions, on the decoding key.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st done">done</span> 89.9% on the bench; mean flat end to end.</div>
+  </div>
+  <p class="src">Source: output/decoding_bench/READER_TESTS_E_CTX_2026-12-08.txt, E2E_READER_2026-12-08.txt; gemma 12b and granite from the 2026-12-04/06 reader reports (the "–" cells were not in the copied summary).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9">9 · Tags and statistic</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Fills the listed tags (sex, caste, life stage…) and the statistic (mean, range, count…) from cells, labels, captions and text.</dd>
+  <dt>Models</dt><dd>gemma reads; nimble decides.</dd>
+  <dt>Bench</dt><dd>GT statistic on tuning papers (v15, 2026-10-30).</dd></dl>
+  <table>
+    <tr><th>Measure</th><th class="n">Now</th></tr>
+    <tr><td>Statistic right, tuning papers (dev + held_a)</td><td class="n">90.5%</td></tr>
+  </table>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> nimble's part.</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st todo">not run</span> gemma's part.</div>
+  </div>
+  <p class="src">Source: output/eval_split/DESIGN_listed_tags_v14.md (v15 section)</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10">10 · Prose reader</h2>
+<div class="card">
+  <dl class="meta"><dt>What it does</dt><dd>Traits printed in the running text: abbreviations, reading passages, tracking whose species account the text is in, checking each fact.</dd>
+  <dt>Models</dt><dd>gemma reads; nimble tracks species and checks.</dd>
+  <dt>Bench</dt><dd>On the 109 prose papers the rows are judged side by side against the text, not by F1. Measured: 6 of Jakub's papers, by his judge (2026-12-08).</dd></dl>
+  <table>
+    <tr><th>Reader (6 Jakub papers, 496 GT rows)</th><th class="n">Our rows</th><th class="n">Exact</th><th class="n">Vague</th><th class="n">Matched</th><th class="n">False</th></tr>
+    <tr><td>gemma (stored t2 rows)</td><td class="n">724</td><td class="n">100</td><td class="n">182</td><td class="n">282</td><td class="n">34</td></tr>
+    <tr><td><b>Bonsai</b></td><td class="n">835</td><td class="n">256</td><td class="n">101</td><td class="n">357</td><td class="n">43</td></tr>
+  </table>
+  <p>The run was stopped after 6 of 37 papers. Bonsai keeps the dimension and the leg segment in the names, which is where the exact matches come from.</p>
+  <div class="models">
+    <div class="model"><b>D3 Mini 4B</b><span class="st todo">not run</span> nimble's part (species tracking, checks).</div>
+    <div class="model"><b>Bonsai 27B</b><span class="st done">partly done</span> 6 of 37 Jakub tune papers.</div>
+  </div>
+  <p class="src">Source: output/PROSE_BONSAI_2026-12-08.txt</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="next">Tests to run</h2>
+<table>
+  <tr><th>Step</th><th>D3 Mini 4B (in nimble's place)</th><th>Bonsai 27B (in gemma's place)</th></tr>
+  <tr><td>2 Head reader</td><td>51-table bench</td><td>–</td></tr>
+  <tr><td>3 Trait names</td><td>181-column bench</td><td>–</td></tr>
+  <tr><td>4 Column roles</td><td>done</td><td>–</td></tr>
+  <tr><td>5 Table shape</td><td>structure key</td><td>–</td></tr>
+  <tr><td>6 Species</td><td>species key</td><td>species key</td></tr>
+  <tr><td>7 Legend list</td><td>–</td><td>legend key</td></tr>
+  <tr><td>8 Decoding</td><td>decoding key</td><td>done</td></tr>
+  <tr><td>9 Tags and statistic</td><td>statistic key</td><td>statistic key</td></tr>
+  <tr><td>10 Prose reader</td><td>after the benches</td><td>rest of the 37 Jakub tune papers</td></tr>
+</table>
+<p>One model at a time on the remote. Each bench is compared with nimble or gemma read again in the same session, so the drift between sessions shows.</p>
+</main>
+</body>
+</html>
